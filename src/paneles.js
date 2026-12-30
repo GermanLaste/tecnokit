@@ -69,6 +69,33 @@ function mostrarUtilidad(u) {
     };
   }
 }
+// Las mediciones se transcriben a mano. No intercambiamos datos con los tests externos.
+let muestrasRed={};
+function panelRed() {
+  return `<details id="compare">
+    <summary>Comparar cable y Wi-Fi</summary>
+    <p>Repetí cada prueba con el mismo servidor y ajustes. Ingresá pares de valores. Podés dejar filas vacías.</p>
+    <div class="row">${external(get("meter"),false,"Ping y jitter","btn")}${external(get("packetloss"),false,"Pérdida de paquetes","btn")}</div>
+    <form id="samples" autocomplete="off">
+      <span></span><b>Cable</b><b>Wi-Fi</b>
+      ${taller.metricas.map(([name,unit],i)=>`<span>${name} (${unit})</span>${["cable","wifi"].map(tipo=>
+        `<input inputmode="decimal" maxlength="10" name="${tipo}${i}" aria-label="${name} en ${tipo==="wifi"?"Wi-Fi":"cable"} (${unit})" value="${escapeHTML(muestrasRed[tipo+i])}">`
+      ).join("")}`).join("")}
+    </form>
+    <output id="difference" aria-live="polite"></output>
+    <small>El jitter indica cuánto varía la latencia. Si solo empeora por Wi-Fi, compará cerca del router y en el puesto habitual. Repetí antes de atribuir la causa.</small>
+  </details>`;
+}
+function activarComparacion() {
+  const samples=$("#samples");
+  samples.onsubmit=e=>e.preventDefault();
+  samples.oninput=()=>{
+    muestrasRed=Object.fromEntries(new FormData(samples));
+    const {error,texto}=taller.compararRed(muestrasRed);
+    $("#difference").textContent=error||texto;
+  };
+  samples.oninput();
+}
 function truco(t) {
   const r=get(t.source);
   return `<article class="tip">

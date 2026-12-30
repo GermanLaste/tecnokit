@@ -92,9 +92,17 @@ async function run() {
     await click(".network a[href='#guia/wifi']");
     await el("#answer").selectOption("1");
     assert.match(await text("#nextStep"),/DHCP/);
+    await click("#compare summary");
+    await el("#samples [name=cable0]").fill("12");
+    await el("#samples [name=wifi0]").fill("24,5");
+    assert.match(await text("#difference"),/\+12,5 ms/);
+    assert.equal(await text(".progress span"),"0 de 4 pasos");
+    await shot("guia-red");
     await act("summary");
     assert.match(await page.evaluate(()=>window.copied),/169.254/);
-    await shot("guia-red");
+    assert.match(await page.evaluate(()=>window.copied),/\+12,5 ms/);
+    await act("restart");
+    assert.equal(await el("#samples [name=wifi0]").inputValue(),"");
     await act("close");
     await page.keyboard.press("Control+k");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"buscar");
@@ -223,6 +231,8 @@ async function run() {
       await click(".suggestion");
       await el("#answer").selectOption("2");
       assert.match(await text("#nextStep"),/DNS/);
+      await click("#compare summary");
+      await noOverflow();
       await act("summary");
       assert.match(await page.evaluate(()=>window.copied),/Pendiente/);
       assert.equal(await el("[data-do=share]").count(),0);

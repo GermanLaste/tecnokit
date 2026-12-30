@@ -348,7 +348,7 @@ function showGuide(g) {
         ${g.choices.map(([label],i)=>`<option value="${i}">${escapeHTML(label)}</option>`).join("")}</select></label>
       <div id="nextStep" role="status"></div>
     </div>
-    <div id="guideWork"><ol>${g.steps.map(([step,desc,...ids],i)=>`<li>
+    <div id="guideWork">${g.id==="wifi"?panelRed():""}<ol>${g.steps.map(([step,desc,...ids],i)=>`<li>
       <label><input type="checkbox" value="${i}" ${marked.has(i)?"checked":""}>${i+1}. ${step}</label>
       <p>${desc}</p><div class="row">${ids.map(id=>external(get(id),false,escapeHTML(get(id).title),"btn")).join("")}</div>
     </li>`).join("")}</ol></div>
@@ -378,7 +378,8 @@ function showGuide(g) {
       ${go?`<a class="text-btn" href="#guia/${go}">${guias.find(other=>other.id===go).title} ${icon("arrow-right")}</a>`:""}`:"";
   };
   answer.onchange();
-  for (const box of $$("#modal input")) box.onchange=()=>{
+  if (g.id==="wifi") activarComparacion();
+  for (const box of $$('#modal input[type="checkbox"]')) box.onchange=()=>{
     const i=Number(box.value);
     if (box.checked) marked.add(i);
     else marked.delete(i);
@@ -488,13 +489,25 @@ const actions = {
     }
   },
   details:(_,r)=>details(r), close:closeModal,
-  restart:()=>{checks.delete(activeGuide.id);decisionesTomadas.delete(activeGuide.id);showGuide(activeGuide);},
+  restart:()=>{
+    if (activeGuide.id==="wifi") muestrasRed={};
+    checks.delete(activeGuide.id);
+    decisionesTomadas.delete(activeGuide.id);
+    showGuide(activeGuide);
+  },
   share:btn=>copyLink(location.origin+location.pathname+"#guia/"+activeGuide.id,btn),
   summary:btn=>{
     const {id,title,steps}=activeGuide;
     const choice=activeGuide.choices[decisionesTomadas.get(id)];
     const lines=steps.flatMap(([step],i)=>checks.get(id).has(i)?["[Hecho] "+step]:choice?.[3]?[]:["[Pendiente] "+step]);
-    copyLink(["TecnoKit · "+title,...(choice?[activeGuide.question,choice[0],choice[1]]:[]),...lines].join("\n"),btn);
+    const datos=id==="wifi"?taller.compararRed(muestrasRed):{};
+    if (datos.error) {
+      $("#compare").open=true;
+      $("#difference").scrollIntoView({block:"center"});
+      return;
+    }
+    copyLink(["TecnoKit · "+title,...(choice?[activeGuide.question,choice[0],choice[1]]:[]),
+      ...(datos.texto?[datos.texto]:[]),...lines].join("\n"),btn);
   },
   copy:(btn,r)=>copyLink(r.url,btn),
   settings:()=>{menu(false);settings();},

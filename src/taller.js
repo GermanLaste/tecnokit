@@ -24,6 +24,24 @@ const taller = (() => {
     return "Tiempo estimado · "+Math.floor(seconds/3600)+" h "+Math.floor(seconds/60)%60+" min "+seconds%60+" s";
   }
 
+  const metricas = [["Ping","ms"],["Jitter","ms"],["Pérdida","%"]];
+  function compararRed(valores) {
+    const lineas=[];
+    const formato=n=>n.toLocaleString("es-AR",{maximumFractionDigits:3});
+    for (const [i,[nombre,unidad]] of metricas.entries()) {
+      const par=[valores["cable"+i],valores["wifi"+i]].map(s=>String(s??"").trim().replace(",","."));
+      if (par.every(s=>!s)) continue;
+      if (par.some(s=>!/^\d{1,6}(\.\d{1,3})?$/.test(s) || (unidad==="%" && +s>100))) {
+        return {error:"Completá ambos valores de "+nombre.toLowerCase()+" con hasta tres decimales. La pérdida va de 0 a 100 %."};
+      }
+      const [cable,wifi]=par.map(Number);
+      const delta=Math.round((wifi-cable)*1000)/1000;
+      const diferencia=!delta?"sin diferencia":(delta>0?"+":"−")+formato(Math.abs(delta))+(unidad==="%"?" puntos porcentuales":" ms")+" en Wi-Fi";
+      lineas.push(`${nombre} · Cable ${formato(cable)} ${unidad} · Wi-Fi ${formato(wifi)} ${unidad} · ${diferencia}`);
+    }
+    return {texto:lineas.join("\n")};
+  }
+
   // Material editorial de TecnoKit. Para aportes externos se puede agregar credit.
   const trucos=[
     ["adaptador","El adaptador USB puede ocultar SMART","hard-drive","disco salud carcasa sata nvme","Si no ves atributos, probá el adaptador con un disco sano de referencia. Si tampoco informa, cambiá el adaptador por uno compatible antes de interpretar el resultado.","Un informe vacío deja el estado sin determinar. Si el disco se desconecta o hace clics, detené la prueba.","gsmart","datos"],
@@ -37,6 +55,6 @@ const taller = (() => {
     ["arranque","El pendrive que arranca en una sola máquina","usb","instalar windows boot uefi","Probá que el USB llegue al menú del instalador en otra PC compatible. Salí sin tocar particiones. En el equipo afectado probá un puerto directo, sin concentrador.","Si falla en ambos, revisá la imagen y el medio antes de cambiar el firmware del cliente.","rufus","instalar"],
     ["sonido","El monitor se quedó con el audio","volume-x","audio sin sonido hdmi dock","Compará el dispositivo de salida con y sin el dock. Si Windows reproduce la prueba pero la llamada sigue muda, revisá la salida elegida dentro de la app.","Reconectá el dock y repetí la llamada. Algunas aplicaciones fijan una salida distinta de la del sistema.","audio","audio"],
   ].map(([id,title,icon,tags,desc,lectura,source,guide,credit])=>({id,title,icon,tags,desc,lectura,source,guide,credit}));
-  return {utilidades,trucos,calcular};
+  return {utilidades,trucos,calcular,metricas,compararRed};
 })();
 if (typeof module!=="undefined") module.exports=taller;

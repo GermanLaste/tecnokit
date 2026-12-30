@@ -13,7 +13,7 @@
 1. Abrí la [guía de conexión](https://tecnokit-pi.vercel.app/#guia/wifi) y elegí qué observás en el adaptador activo.
 2. Compará [ping y variación](https://www.meter.net/ping-test/) y [pérdida de paquetes](https://packetlosstest.com/) por cable y Wi-Fi. Repetí cada prueba con el mismo servidor y los mismos ajustes.
 3. Si el problema aparece al subir archivos, revisá la [latencia bajo carga](https://speed.cloudflare.com/). Pedí permiso antes de abrir esa prueba. Puede empezar sola y consumir hasta 200 MB.
-4. Repetí la llamada desde el puesto habitual. Marcá los pasos realizados y copiá el resumen en la orden de trabajo.
+4. Desplegá **Comparar cable y Wi-Fi** en la guía. Ingresá los valores de cada prueba para ver la diferencia. Repetí la llamada desde el puesto habitual y copiá el resumen con las mediciones en la orden de trabajo.
 
 La portada enlaza las pruebas externas en otra pestaña. Abrir TecnoKit no inicia mediciones. La latencia hasta un servidor de prueba no identifica por sí sola dónde está la falla.
 

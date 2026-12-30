@@ -2,7 +2,7 @@ const {test}=require("node:test");
 const assert=require("node:assert/strict");
 const {lista,categorias,grupos}=require("../src/catalogo");
 const guias=require("../src/guias");
-const {trucos,calcular}=require("../src/taller");
+const {trucos,calcular,compararRed}=require("../src/taller");
 const {buscar}=require("../src/busqueda");
 const comunidad=require("../src/comunidad");
 
@@ -41,6 +41,14 @@ test("Las calculadoras distinguen MB/s de Mbps y validan capacidades",()=>{
   assert.match(calcular("copia","1,5","10","MB"),/2 min 30 s/);
   assert.match(calcular("copia","1.5","10","Mbps"),/20 min 0 s/);
   for (const n of ["","0","-40","1.2.3","1e10","Infinity"]) assert.match(calcular("copia",1,n),/positivos/);
+});
+test("La comparación de red acepta ceros, decimales y pares opcionales",()=>{
+  const {texto}=compararRed({cable0:"30",wifi0:"28,5",cable1:"4",wifi1:"4",cable2:"0",wifi2:"2.5"});
+  assert.match(texto,/−1,5 ms/);
+  assert.match(texto,/sin diferencia/);
+  assert.match(texto,/\+2,5 puntos porcentuales/);
+  assert.equal(compararRed({}).texto,"");
+  for(const item of [{wifi0:"1"},{cable2:"101",wifi2:"2"},{cable0:"-1",wifi0:"3"}]) assert.ok(compararRed(item).error);
 });
 test("La propuesta mantiene crédito, enlace y texto sin permitir otros protocolos",()=>{
   const propuesta={tipo:"Recurso",titulo:"Caso #2 & más",fuente:"https://example.org/",uso:"Prueba",credito:"Autor"};
