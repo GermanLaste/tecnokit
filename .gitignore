@@ -1,0 +1,29 @@
+# Datos locales
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+privado/
+privados/
+secrets/
+credenciales/
+*.sqlite*
+*.db
+# Cachés y dependencias
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+node_modules/
+.next/
+coverage/
+dist/
+/build/
+*.log
+.DS_Store
+Thumbs.db
