@@ -32,17 +32,22 @@ node portatil.js
 
 El primer comando genera únicamente el HTML. El segundo lo regenera y crea `dist/TecnoKit-web.zip`, con 22 archivos públicos verificados contra los originales.
 
-## Publicación en Vercel
+## Publicación automática en Vercel
 
-El [proyecto tecnokit](https://vercel.com/germanlastes-projects/tecnokit) se publicó manualmente. Los cambios locales no se suben solos. Para actualizar la web, regenerá el ZIP, revisá el contenido de la carpeta de publicación y usá la cuenta de Vercel del proyecto. La carpeta `dist/tecnokit/.vercel/` guarda la vinculación local y queda fuera del repositorio.
+El [proyecto tecnokit](https://vercel.com/germanlastes-projects/tecnokit) está conectado al [repositorio privado de GitHub](https://github.com/GermanLaste/tecnokit). Cada push a `main`, incluida la fusión de una solicitud de cambios, inicia una publicación en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Si trabajás en otra rama, Vercel genera una vista previa. Los archivos que solo cambian en tu equipo siguen siendo locales.
+
+Después de crear un commit en `main`, alcanza con ejecutar lo siguiente desde esta carpeta.
 
 ```powershell
-./empaquetar.ps1
-Expand-Archive -LiteralPath dist/TecnoKit-web.zip -DestinationPath dist/tecnokit -Force
-Push-Location dist/tecnokit
-try {
-    vercel.cmd deploy --prod --yes --scope germanlastes-projects --non-interactive
-} finally { Pop-Location }
+git push origin main
+```
+
+[vercel.json](vercel.json) ejecuta las pruebas y prepara `dist/web/` desde [publicos.json](publicos.json). El ZIP usa esa misma lista. Si falla la preparación, la última versión publicada sigue en línea. Consultá el resultado en [Deployments](https://vercel.com/germanlastes-projects/tecnokit/deployments).
+
+Para comprobar la preparación localmente, usá el mismo comando que ejecuta Vercel.
+
+```powershell
+node --test && node preparar-web.js
 ```
 
 ## Comprobaciones
@@ -71,5 +76,5 @@ El control de enlaces requiere acceso a Internet, PowerShell 7, Node.js, curl.ex
 
 - [Catálogo](src/catalogo.js) agrupa los enlaces por tarea. Cada ID debe permanecer estable porque identifica favoritos y referencias de las guías. Revisá los enlaces a versiones específicas antes de redistribuir el paquete.
 - [Guías](src/guias.js) contiene los pasos y sus recursos. [Búsqueda](src/busqueda.js) reúne la normalización y la validación de datos propios.
-- [Aplicación](src/app.js), [estilos](src/estilos.css) e [íconos](src/iconos.js) se sirven sin dependencias externas. Al incorporar archivos nuevos actualizá la lista de empaquetado y la variante portátil.
+- [Aplicación](src/app.js), [estilos](src/estilos.css) e [íconos](src/iconos.js) se sirven sin dependencias externas. Si agregás archivos públicos, incluilos en [publicos.json](publicos.json) y revisá la [variante portátil](portatil.js).
 - [Créditos gráficos](assets/licencias/index.txt) y [presentación para portfolio](docs/PORTFOLIO.md).
