@@ -2,9 +2,21 @@
 
 **Una caja de herramientas en español para reparar PC.** Buscá el síntoma, elegí qué probar y llevate un resumen de lo que hiciste. Podés usarla en el taller, en la computadora del cliente o desde un pendrive.
 
-[**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) · [Pruebas sin instalar](https://tecnokit-pi.vercel.app/#pruebas) · [Proponer un aporte](CONTRIBUTING.md)
+[**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Descargas](https://tecnokit-pi.vercel.app/#descargas) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) · [Pruebas sin instalar](https://tecnokit-pi.vercel.app/#pruebas) · [Proponer un aporte](CONTRIBUTING.md)
 
 ![TecnoKit con accesos a pruebas de red, recursos de diagnóstico y filtro de código abierto](docs/biblioteca.png)
+
+## Encontrá el archivo para el equipo que tenés delante
+
+En [Descargas](https://tecnokit-pi.vercel.app/#descargas) hay **77 recursos y 164 opciones** de archivo. Filtrá por sistema y elegí la arquitectura o edición en la misma tarjeta. Por ejemplo, en [Programas](https://tecnokit-pi.vercel.app/#descargas/apps) elegí Linux y buscá Brave para descargar el paquete DEB. Para otra distribución, consultá **Ver versiones**.
+
+| Trabajo | Acceso |
+| --- | --- |
+| Preparar una instalación | [Windows](https://tecnokit-pi.vercel.app/#sistemas/windows) · [Linux](https://tecnokit-pi.vercel.app/#sistemas/linux) · [macOS](https://tecnokit-pi.vercel.app/#sistemas/macos) |
+| Diagnosticar desde un USB | [Testeo y rescate](https://tecnokit-pi.vercel.app/#sistemas/testeo) · [Herramientas de taller](https://tecnokit-pi.vercel.app/#descargas/taller) |
+| Dejar lista la PC | [Programas básicos](https://tecnokit-pi.vercel.app/#software/basicos) con Brave, Firefox, uBlock Origin, qBittorrent, 7-Zip y lectores de documentos |
+
+**Descargar** abre el archivo indicado. Si el editor pide un modelo, una cuenta o una tienda, la tarjeta indica dónde continuar. Los EXE de Windows 10 y 11 permiten crear un USB o guardar una ISO. Las copias de Enterprise LTSC en [Internet Archive](https://tecnokit-pi.vercel.app/#sistemas/archivo) son comunitarias. Verificá su procedencia, integridad y licencia antes de usarlas. La evaluación de Microsoft tiene su propia ficha.
 
 ## Probalo con una falla
 
@@ -21,8 +33,8 @@ La portada enlaza las pruebas externas en otra pestaña. Abrir TecnoKit no inici
 
 | Para qué | Dónde empezar |
 | --- | --- |
-| Orientar el diagnóstico | [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) con decisiones, alertas, pasos y enlaces. Probá «no arranca Windows» o «no detecta el SSD». |
-| Elegir software | 139 recursos en 12 categorías. El filtro **Código abierto** reúne 19 fichas con enlace al código y licencia identificada. |
+| Orientar el diagnóstico | [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) con una consulta, una respuesta técnica y cómo confirmar el resultado. Probá [Windows no arranca](https://tecnokit-pi.vercel.app/#guia/no-arranca) o [recuperar archivos](https://tecnokit-pi.vercel.app/#guia/datos). |
+| Elegir software | 151 recursos en 12 categorías. El filtro **Código abierto** reúne 34 fichas con enlace al código y datos de licencia. |
 | Probar sin instalar | [Pantalla](https://tecnokit-pi.vercel.app/#probar/pantalla), [mouse](https://tecnokit-pi.vercel.app/#probar/mouse), [capacidad de batería](https://tecnokit-pi.vercel.app/#probar/bateria) y [tiempo de copia](https://tecnokit-pi.vercel.app/#probar/copia). Estas cuatro herramientas funcionan sin red. |
 | Contrastar una sospecha | [10 trucos de taller](https://tecnokit-pi.vercel.app/#trucos), desde detectar un lector de SD defectuoso hasta probar si un SSD clonado realmente arranca solo. |
 
@@ -55,7 +67,7 @@ Abrí [127.0.0.1:4173](http://127.0.0.1:4173/) y cerrá el servidor con Ctrl + C
 
 | Comando | Resultado |
 | --- | --- |
-| `node --test` | Comprueba catálogo, búsqueda, decisiones, cálculos, propuestas y archivos de publicación. |
+| `node --test` | Comprueba catálogo, variantes de descarga, filtros, búsqueda, decisiones, cálculos, propuestas y archivos de publicación. |
 | `node portatil.js` | Genera `dist/TecnoKit.html` para llevar en un USB. |
 | `./empaquetar.ps1` | Regenera el HTML y crea `dist/TecnoKit-web.zip` con los archivos de [publicos.json](publicos.json) verificados. Requiere PowerShell 7. |
 | `node --test && node preparar-web.js` | Ejecuta la preparación de [Vercel](vercel.json) en `dist/web/`. |
@@ -75,6 +87,7 @@ Con Internet, comprobá la interfaz de los tres tests de red y las respuestas de
 ```powershell
 node tests/pruebas-red.js
 ./tests/enlaces.ps1 | Export-Csv build/estado-final.csv -NoTypeInformation
+./tests/enlaces.ps1 -Ids supergrub,dotnet
 ```
 
 ### Publicación

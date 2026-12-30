@@ -8,6 +8,14 @@ $links = foreach ($item in $items) {
             [pscustomobject]@{ Id=$item.id; Tipo=$type; Enlace=$item.$type }
         }
     }
+    if ($item.variants) {
+        $n=1
+        foreach ($v in ($item.variants | Select-Object -Skip 1)) {
+            $n++
+            if ($v.url -ne $item.url) { [pscustomobject]@{ Id=($item.id+'-'+$n); Tipo='url'; Enlace=$v.url } }
+            [pscustomobject]@{ Id=($item.id+'-'+$n); Tipo='direct'; Enlace=$v.direct }
+        }
+    }
 }
 $links | ForEach-Object -Parallel {
     $argsCurl = @('--silent','--location','--max-time','20','--proto','=https','--max-redirs','7',

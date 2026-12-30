@@ -126,7 +126,7 @@ h3,.guide strong{font-size:17px;line-height:1.32;font-weight:680;letter-spacing:
 .bookmark{color:#838fa4}
 .bookmark:hover,.bookmark[aria-pressed=true]{color:var(--accent);background:var(--soft)}
 .bookmark[aria-pressed=true] svg{fill:currentColor}
-.card-foot{margin-top:auto;justify-content:space-between;gap:8px}
+.card-foot{margin-top:auto;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .badge{display:inline-flex;line-height:1.35;font-size:11.8px;letter-spacing:-.12px;font-weight:570;border-radius:6px;padding:4px 9px}
 .badge:hover{filter:saturate(1.35) brightness(.97)}
 .blue{color:#235cce;background:#e8f0ff}
@@ -187,9 +187,6 @@ textarea{resize:vertical;max-height:200px}
 .note svg{color:var(--accent)}
 .source{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 16px;margin:20px 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:550;overflow-wrap:anywhere}
 button:disabled{opacity:.6;cursor:default}
-.steps{width:min(660px,94vw);padding-top:0}
-.guide-head{position:sticky;top:0;z-index:1;background:var(--paper);padding:20px 0 12px;border-bottom:1px solid var(--line)}
-.steps header{margin:0 0 10px}
 .progress{gap:15px;color:var(--accent);font-weight:600;font-size:13px;white-space:nowrap}
 progress{accent-color:var(--accent);flex:1;height:10px;min-width:0}
 ol{list-style:none;padding:0;margin:8px 0 14px}
@@ -197,7 +194,7 @@ li{padding:17px 0;border-bottom:1px solid var(--line)}
 li label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
 li input{width:18px;height:18px;accent-color:var(--accent);margin:0;cursor:pointer;flex:none}
 li:has(:checked) label{color:var(--accent)}
-.steps li p{margin:7px 0 10px 28px;font-size:13.5px}
+.worklog li p{margin:7px 0 10px 28px;font-size:14px}
 li .row{margin:0 0 0 28px;gap:6px}
 li .btn{height:auto;white-space:normal;padding:7px 9px;font-size:12px;border-radius:7px}
 li .btn .icon{height:14px;width:14px}
@@ -308,9 +305,9 @@ li .btn .icon{height:14px;width:14px}
   #filterBox select{font-size:12px;padding:9px 5px}
   #notice{min-width:0;width:max-content}
   dialog{padding:19px}
-  .steps .row.end{gap:8px}
-  .steps .row.end .text-btn{margin-right:auto}
-  .steps li p,.steps li .row{margin-left:0}
+  .worklog .row.end{gap:8px}
+  .worklog .row.end .text-btn{margin-right:auto}
+  .worklog li p,.worklog li .row{margin-left:0}
   .row{gap:7px}
   .row>.btn{padding-inline:10px;font-size:12px}
   .source{grid-template-columns:1fr;gap:4px}
@@ -440,5 +437,102 @@ dialog.testing{height:100dvh;width:100vw;max-height:none;max-width:none;overflow
   #calc .pair{grid-template-columns:1fr}
   .diagnosis{padding:12px}
   .diagnosis select{font-size:13px}
+}
+/* Descargas y filtros por familia */
+.launch,.families,.reader-bar,.byline,.author,.tool-list>div{display:flex;align-items:center}
+.launch,.families{gap:8px;flex-wrap:wrap}
+.launch{margin-top:15px}
+.launch a,.families a{font-size:13px;font-weight:560;gap:7px;border:1px solid var(--line);padding:9px 13px;border-radius:9px;background:var(--paper);color:var(--muted)}
+.launch a:first-child,.families a[aria-current]{background:#305bf4;color:white;border-color:#305bf4}
+.launch a:hover,.families a:hover{border-color:var(--accent)}
+.launch .icon{width:16px;height:16px}
+#facets{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#facets:has(.families){margin-bottom:18px}
+#facets label{display:flex;align-items:center;color:var(--muted)}
+#facets select{width:auto;font-size:13px;padding:8px;color:var(--ink)}
+.format{font-size:11.5px;line-height:1.4;font-weight:560;padding:4px 7px;border-radius:6px}
+.go.download{background:var(--soft);padding:7px 10px;border-radius:8px;font-size:13px;text-decoration:none}
+.go.download:hover{color:white;background:#305bf4}
+.variant{margin-bottom:14px;display:grid;gap:7px;min-width:0}
+.grid .card .variant{margin-top:auto}
+.grid .card .variant+.card-foot{margin-top:0}
+.variant select{font-size:13px;padding:8px}
+.variant .text-btn{font-size:12px;justify-self:start;margin:0}
+.variant .icon{width:14px;height:14px}
+.grid .card:has(.variant) p{display:block;overflow:visible;margin-bottom:11px}
+.list .card:has(.variant) .variant{grid-column:1/-1;grid-row:3;margin:0;grid-template-columns:minmax(140px,260px) 1fr;align-items:center}
+.list .card:has(.variant) p{display:block;-webkit-line-clamp:unset}
+.guides{display:grid;gap:10px}
+.guides .guide{border-radius:12px;padding:18px 22px;gap:18px}
+.guides .guide small{font-size:14px;line-height:1.55}
+.guides .guide strong{font-size:17px}
+/* Lectura continua del caso y registro opcional */
+#reader{max-width:1190px;margin:auto}
+.reading{display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,29%);gap:22px;align-items:start}
+.reader-bar{justify-content:space-between;margin-bottom:20px}
+.reader-bar .icon,.reply .icon{width:17px;height:17px}
+.thread,.reading-aside{min-width:0}
+.thread>header,.reply,.worklog,.tool-list{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shade);padding:clamp(20px,2.3vw,36px);margin-bottom:16px}
+.thread>header{background:var(--soft);border-color:transparent}
+.byline,.author{font-size:13px;font-weight:650;gap:9px;color:var(--accent)}
+.author{margin-bottom:17px;color:var(--ink)}
+.author span{color:var(--muted);font-size:12.5px;font-weight:480;border-left:1px solid var(--line);padding-left:10px}
+.author img{width:28px;height:28px}
+.thread h1{color:var(--ink);font-size:clamp(27px,2.6vw,39px);line-height:1.15;margin:16px 0 10px;outline:0;letter-spacing:-.05em}
+.thread p,.tool-list p,.thread small{font-size:15px;line-height:1.72;color:var(--muted);overflow-wrap:anywhere}
+.thread .case{font-size:clamp(16px,1.33vw,19px);line-height:1.55;color:var(--ink)}
+.thread h2{font-size:20px;letter-spacing:-.5px;margin:24px 0 10px}
+.reply>p+p,.reply>.text-btn{margin-top:14px}
+.paths section{border-left:3px solid var(--line);padding-left:15px;margin:20px 0}
+.paths h3{font-size:15px;letter-spacing:-.15px;margin-bottom:5px}
+.paths section.stop{border-color:#d34d5c}
+.paths .stop h3{color:#bc2540}
+.dark .paths .stop h3{color:#ff9eb0}
+.paths .text-btn{margin-top:6px}
+.worklog h2{margin-top:0}
+.worklog small{font-size:13px;line-height:1.5}
+.worklog .diagnosis{background:var(--bg)}
+.worklog .diagnosis select{min-width:0}
+.tool-list{padding:19px}
+.tool-list>div{gap:8px;border-top:1px solid var(--line);padding:12px 0;flex-wrap:wrap}
+.tool-list div.variant{flex:1 1 100%;margin:0}
+.tool-list small{color:var(--muted);font-size:12px}
+.tool-list .title{flex:1 1 calc(100% - 36px)}
+.tool-list .title:has(+.go:not(.download)){flex-basis:90px}
+.tool-list>div:last-child{padding-bottom:0}
+.tool-list h2{font-size:16px;margin:0 0 13px;letter-spacing:-.3px}
+.tool-list .logo{width:24px;height:24px}
+.tool-list .icon{width:15px;height:15px}
+.tool-list .fallback{border-radius:6px}
+.tool-list .title{font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.tool-list .go{font-size:12px}
+.tool-list p{font-size:13.5px;margin-bottom:13px}
+@media(max-width:1160px){
+  .reading{grid-template-columns:1fr;gap:0}
+  .reading-aside{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}
+}
+@media(max-width:720px){
+  .reading,.reading-aside{grid-template-columns:minmax(0,1fr)}
+  .launch,.families{gap:6px}
+  .launch a,.families a{padding:8px 10px;font-size:12px}
+  .thread>header,.reply,.worklog{padding:17px}
+  .thread p,.thread li p{font-size:14px}
+  .thread .case{font-size:16px}
+  .thread h2{font-size:18px}
+  .thread .row>.btn{white-space:normal;height:auto;padding:8px}
+  .reader-bar .btn{padding:0 9px;font-size:12px}
+  .guides .guide{padding:15px;gap:11px;align-items:flex-start}
+  .guides .guide small{font-size:13px}
+  .guides .guide .fallback{width:32px;height:32px}
+  .guides .guide .icon{width:17px;height:17px}
+  .guides .guide>.icon{align-self:center}
+}
+@media(max-width:650px){
+  .list .card:has(.variant) .variant{grid-template-columns:1fr;grid-row:3}
+  .list .card:has(.variant) p{grid-column:1/-1;grid-row:2;margin:0}
+  .list .card:has(.variant) .card-foot{grid-row:4;margin:0}
+  .list .card:has(.variant){gap:12px}
+  .list .card-foot{margin-left:0}
+  .go.download{font-size:12.5px;padding-inline:8px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -11,7 +11,7 @@ const storageKey = "tecnokit-v1";
 const clientMode = new URLSearchParams(location.search).has("cliente");
 const localFile = location.protocol === "file:";
 const sections = {
-  inicio:["Recursos por tarea","layout-grid"], guias:["Guías por falla","route"],
+  inicio:["Recursos por tarea","layout-grid"], descargas:["Descargas","download"], guias:["Guías por falla","route"],
   pruebas:["Sin instalar","activity"], trucos:["Trucos de taller","wrench"],
   comunidad:["Comunidad","share-2"], favoritos:["Favoritos","bookmark"], recientes:["Recientes","history"],
 };
@@ -20,6 +20,19 @@ let page = "inicio", limit = 24, timeout, activeGuide, memoryOnly = false;
 const checks = new Map();
 const decisionesTomadas = new Map();
 let soloAbierto=false;
+let subgrupo="", lecturaScroll=0;
+const variantes=new Map();
+const filtros=$$("#filterBox select");
+function opcionesArchivo(r) {
+  return descargas.disponibles(r,$("#os").value,activeGuide?"":search.value);
+}
+function enlacesDe(r) {
+  const opciones=opcionesArchivo(r);
+  const elegido=variantes.get(r.id);
+  if (opciones.includes(elegido)) return elegido;
+  const consulta=activeGuide?"":search.value;
+  return descargas.preferida(opciones,consulta)||{url:r.url};
+}
 
 function unpack(data) {
   if (!Array.isArray(data.custom) || !Array.isArray(data.favorites)) throw Error();
@@ -64,9 +77,9 @@ function theme() {
 }
 function navigation() {
   function link(id, [label, symbol]) {
-    const amount = id==="guias"?guias.length:id==="favoritos"?state.favorites.length:id==="trucos"?taller.trucos.length:0;
+    const amount = id==="descargas"?catalogo.coleccion(id).length:id==="guias"?guias.length:id==="favoritos"?state.favorites.length:id==="trucos"?taller.trucos.length:0;
     const count = amount ? `<small>${amount}</small>` : "";
-    return `<a href="#${id}" ${id===page?'aria-current="page"':""}>${icon(symbol)}${label}${count}</a>`;
+    return `<a href="#${id}" ${id===(activeGuide?"guias":page)?'aria-current="page"':""}>${icon(symbol)}${label}${count}</a>`;
   }
   $("#mainNav").innerHTML = Object.entries(sections).map(([id,info])=>link(id,info)).join("");
   $("#categories").innerHTML = Object.entries(categorias).map(([id,info])=>link(id,info)).join("");
@@ -78,15 +91,22 @@ const brands = {
   macos:"apple",appletest:"apple",macusb:"apple",macboot:"apple",macrecovery:"apple",
   adw:"malwarebytes",fast:"",libreoffice:"libreoffice",vlc:"vlcmediaplayer",notepad:"notepadplusplus",
   node:"nodedotjs",ddrescue:"gnu",ifixmac:"ifixit",swollen:"ifixit",cloudflare:"cloudflare",
+  ltsc10:"internetarchive",ltsc11:"internetarchive","ubuntu-server":"ubuntu",
 };
 const windows = new Set(["win11","win10","winarm","eval","media","startup","update","reinstall","winre","activate","catalog"]);
+const simbolos={
+  brave:["globe","orange"],ublock:["shield","rose"],"ublock-lite":["shield-check","rose"],
+  qbittorrent:["download","blue"],sumatra:["file-text","amber"],localsend:["share-2","teal"],
+  photorec:["archive-restore","indigo"],czkawka:["files","violet"],restic:["database","blue"],dust:["terminal","orange"],
+  syncthing:["rotate-ccw","cyan"],sharex:["view","indigo"],power:["wrench","violet"],
+};
 const mark = (body, cls="") => `<svg aria-hidden="true" viewBox="0 0 40 40" class="art ${cls}">${body}</svg>`;
 function logo(item) {
   const id = item.id;
   let body;
   if (png.includes(id)) {
     body = `<img class="pic-${id}" alt="" src="assets/marcas/${id}.png">`;
-  } else if (windows.has(id)) {
+  } else if (windows.has(id)||id==="eval-ltsc"||id==="winarm") {
     body = mark('<path fill="#0786ef" d="M2 2h17v17H2zm19 0h17v17H21zM2 21h17v17H2zm19 0h17v17H21z"/>');
   } else if (id==="crystal" || id==="speed") {
     body = mark(`<rect x="2" y="1" width="36" height="38" rx="6" fill="${id==="crystal"?"#169bef":"#27a567"}"/><rect x="4" y="3" width="32" height="34" rx="5" fill="#fff" opacity=".2"/><circle cx="20" cy="18" r="12.8" fill="#e1f6ff"/><path d="m20 18-2-13q-8 1-10 9zm0 0 3 13q7-2 9-8Z" fill="#fff"/><circle cx="20" cy="18" r="4.5" fill="#2978bf"/><circle cx="20" cy="18" r="2" fill="white"/><path d="m10 34 11-11-7 13z" fill="#12386d"/><circle cx="12" cy="34" r="3" fill="#fff"/>`);
@@ -99,7 +119,8 @@ function logo(item) {
     const color = ["000000","666666","111111","181717","555555"].includes(hex)?"var(--ink)":"#"+hex;
     body = `<svg class="art" aria-hidden="true" viewBox="0 0 24 24" fill="${color}">${path}</svg>`;
   } else {
-    body = `<span class="fallback ${categorias[item.cat][2]}">${icon(item.custom?"link-2":categorias[item.cat][1])}</span>`;
+    const [simbolo,color]=simbolos[id]||categorias[item.cat].slice(1);
+    body = `<span class="fallback ${color}">${icon(item.custom?"link-2":simbolo)}</span>`;
   }
   return `<span class="logo">${body}</span>`;
 }
@@ -113,21 +134,77 @@ function badge(item) {
   return `<a class="badge ${color}" href="#${item.cat}">${title}</a>`;
 }
 function external(r, direct=false, label="", cls="go") {
-  const url = direct?r.direct:r.url;
+  const archivo=enlacesDe(r);
+  const url = direct?archivo.direct:archivo.url;
   const action = label || (direct?"Descargar":"Abrir sitio");
-  return `<a class="${cls}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" data-track="${r.id}" title="${escapeHTML(action+" · "+url)}" aria-label="${escapeHTML(action+" · "+r.title)}">${action}${icon(direct?"download":"arrow-up-right")}</a>`;
+  const nombre=[action,r.title,direct?archivo.label:""].filter(Boolean).join(" · ");
+  return `<a class="${cls}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" data-track="${r.id}" title="${escapeHTML(action+" · "+url)}" aria-label="${escapeHTML(nombre)}">${action}${icon(direct?"download":"arrow-up-right")}</a>`;
+}
+function nombreFuente(r) {
+  if (r.url.startsWith("https://archive.org/")) return "Internet Archive";
+  if (r.id==="win11"||r.id==="win10") return "Ir a Microsoft";
+  return "Ver versiones";
+}
+function elegirArchivo(r,conFuente=false) {
+  const opciones=opcionesArchivo(r);
+  if (!opciones.length || (!conFuente && opciones.length<2)) return "";
+  const actual=enlacesDe(r);
+  const selector=opciones.length<2?"":`<select data-variant="${r.id}" aria-label="Versión de ${escapeHTML(r.title)}">
+    ${opciones.map((v,i)=>`<option value="${i}" ${v===actual?"selected":""}>${escapeHTML(v.label)}</option>`).join("")}
+  </select>`;
+  return `<div class="variant">${selector}${conFuente?external(r,false,nombreFuente(r),"text-btn"):""}</div>`;
+}
+const destinos={
+  ublock:"Para Firefox","ublock-lite":"Para Chrome",winarm:"Elegir idioma",archive:"Explorar","archive-soft":"Explorar",
+  macos:"Elegir versión",chromeos:"Ver requisitos",ninite:"Elegir apps",office:"Ir a Microsoft",
+  hwinfo:"Ver versiones",gpuz:"Elegir servidor",occt:"Ver ediciones",memtest:"Ver versiones",
+  intelcenter:"Buscar driver",catalog:"Buscar driver",kingston:"Elegir modelo",ark:"Buscar CPU",
+  eizo:"Probar",meter:"Probar",packetloss:"Probar",fast:"Probar",cloudflare:"Probar",virustotal:"Analizar",
+  mas:"Repositorio",f3:"Ver proyecto",iperf:"Ver proyecto",ddrescue:"Ver manual",pcpart:"Armar PC",
+};
+function accionExterna(r) {
+  return destinos[r.id]||(r.custom?"Abrir sitio":r.cat==="drivers"&&r.id!=="rst"?"Elegir modelo":"Ver guía");
+}
+function accionArchivo(r) {
+  const formato=enlacesDe(r).format;
+  return formato?.startsWith("ISO ") && !formato.includes("ZIP")?"Descargar ISO":"Descargar";
+}
+function acceso(r) {
+  if (enlacesDe(r).direct) return external(r,true,accionArchivo(r),"go download");
+  return external(r,false,r.direct?"Otras versiones":accionExterna(r));
 }
 function card(item) {
   const {id,title,desc,url} = item;
+  const archivo=enlacesDe(item);
+  const formato=opcionesArchivo(item).length>1 && archivo.label===archivo.format?badge(item):
+    `<a href="#${item.cat}" class="format ${categorias[item.cat][2]}" title="${categorias[item.cat][0]}">${escapeHTML(archivo.format)}</a>`;
   return `<article class="card" data-card="${id}">
     <div class="card-head">${logo(item)}<h3><button class="title" data-do="details" data-id="${id}">${escapeHTML(title)}</button>
     ${item.code?`<a class="license" href="${item.code}" target="_blank" rel="noopener noreferrer" aria-label="Código de ${escapeHTML(title)} · ${item.license}">${icon("code-xml")}${item.license}</a>`:""}</h3></div>
     ${bookmark(item)}<p>${escapeHTML(desc || new URL(url).hostname)}</p>
-    <div class="card-foot">${badge(item)}${external(item,!!item.direct)}</div>
+    ${elegirArchivo(item,true)}
+    <div class="card-foot">${archivo.direct?formato:badge(item)}${acceso(item)}</div>
   </article>`;
 }
 function guideCard(g) {
-  return `<a class="guide" href="#guia/${g.id}"><span class="fallback blue">${icon(g.icon)}</span><span><strong>${g.title}</strong><small>${g.steps.length} pasos</small></span>${icon("chevron-right")}</a>`;
+  return `<a class="guide" href="#guia/${g.id}"><span class="fallback blue">${icon(g.icon)}</span>
+    <span><strong>${g.title}</strong><small>${escapeHTML(g.caso)}</small></span>${icon("chevron-right")}</a>`;
+}
+function accesosRapidos() {
+  return `<div class="launch">
+    <a href="#descargas">${icon("download")}Descargas</a>
+    <a href="#sistemas/windows">${icon("monitor")}Windows</a>
+    <a href="#sistemas/linux">${icon("terminal")}Linux</a>
+    <a href="#sistemas/testeo">${icon("usb")}Testeo y rescate</a>
+    <a href="#software/basicos">${icon("blocks")}Programas básicos</a>
+  </div>`;
+}
+function filtrosDeSeccion() {
+  const opciones=catalogo.familias[page];
+  if (!opciones) return "";
+  const items=[["",["Todos"]],...Object.entries(opciones)];
+  const tabs=items.map(([id,[name]])=>`<a href="#${page}${id?"/"+id:""}" ${subgrupo===id?'aria-current="page"':""}>${name}</a>`);
+  return `<div class="families" role="group" aria-label="Filtrar por grupo">${tabs.join("")}</div>`;
 }
 
 const red = [
@@ -166,10 +243,13 @@ function results() {
   const pruebas=page==="pruebas";
   const utilidades=buscar(taller.utilidades,query);
   const tests=red.filter(([id,title])=>buscar([{...get(id),title:title+" "+get(id).title}],query).length);
-  $("#shortcuts").innerHTML=inicio||pruebas?pruebasRed(tests):"";
-  search.placeholder=page==="trucos"?"Buscar un truco de taller…":pruebas?"Buscar pruebas o calculadoras…":guidesPage?"Buscar una falla…":"Buscar herramientas, fallas o categorías…";
+  $("#shortcuts").innerHTML=(inicio?accesosRapidos():"")+(inicio||pruebas?pruebasRed(tests):"");
+  $("#collections").innerHTML=filtrosDeSeccion();
+  search.placeholder=({sistemas:"Windows LTSC, Ubuntu, rescate…",descargas:"Buscar un instalador o una ISO…",software:"Brave, uBlock Origin, qBittorrent…",trucos:"Buscar un truco de taller…",pruebas:"Buscar pruebas o calculadoras…",guias:"Buscar una falla…"})[page]||"Buscar herramientas, fallas o categorías…";
   $(".hero .search").hidden=page==="comunidad";
-  $(".actions").hidden=["comunidad","trucos","pruebas"].includes(page);
+  $(".actions").hidden=["comunidad","trucos","pruebas","guias"].includes(page);
+  $("#type").closest("label").hidden=page==="descargas";
+  $("#os").closest("label").hidden=page==="sistemas";
   $("kbd").hidden = !!search.value;
   $('[data-do="clear"]').hidden = !search.value;
   $("#filters").hidden = $("#openCode").hidden = !soloRecursos;
@@ -180,9 +260,13 @@ function results() {
     $(`[data-do="${view}"]`).setAttribute("aria-pressed",state.view===view);
   }
   const guides = buscar(guias,query);
-  const source = page==="favoritos"?state.favorites.map(get):page==="recientes"?state.recent.map(get):[...state.custom,...lista];
-  const pool = source.filter(r=>r && (!soloAbierto||r.code) && (!categorias[page]||r.cat===page) && (!os||r.os.includes(os))
-    && (!type|| (type==="direct"?r.direct:type==="personal"?r.custom:!r.direct)));
+  const collection=catalogo.coleccion(page,subgrupo);
+  const source = collection?[...state.custom.filter(r=>r.cat===page && !subgrupo),...collection.map(get)]:
+    page==="favoritos"?state.favorites.map(get):page==="recientes"?state.recent.map(get):[...state.custom,...lista];
+  const pool = source.filter(r=>r && (!soloAbierto||r.code) && (collection||!categorias[page]||r.cat===page)
+    && (!os||r.os.includes(os))
+    && (page!=="descargas"||opcionesArchivo(r).length)
+    && (!type|| (type==="direct"?opcionesArchivo(r).length:type==="personal"?r.custom:!opcionesArchivo(r).length)));
   let items = buscar(pool, query,categorias);
   const suggest = page==="inicio" && query.length>=3 && guides.length>0 && !filters && !soloAbierto &&
     (/\s/.test(query) || !items.length || /^(wifi|virus|bsod|lenta?|lento|ransomware|impresora|calor)$/i.test(query));
@@ -204,7 +288,7 @@ function results() {
     page==="recientes" && state.recent.length ? '<button class="text-btn clear-recent" data-do="clearRecent">Borrar historial</button>':"";
   const target = $("#results");
   if (extras.length) $("#context").insertAdjacentHTML("beforeend",`<div class="row related">${extras.join("")}</div>`);
-  target.className = state.view + (guidesPage?" guides":"");
+  target.className = guidesPage?"guides":state.view;
   if (page==="comunidad") {
     target.className="grid special";
     target.innerHTML=foro();
@@ -213,8 +297,7 @@ function results() {
     target.innerHTML=pruebas ? utilidades.map(u=>`<article class="tip">${enlaceUtilidad(u)}<p>${u.desc}</p></article>`).join("") : tips.map(truco).join("");
   } else if (guidesPage) target.innerHTML=guides.map(guideCard).join("");
   else target.innerHTML=inicio?portada():items.slice(0,limit).map(card).join("");
-  if (page==="pruebas" && tests.length && !count) $(".toolbar").hidden=true;
-  else $(".toolbar").hidden=false;
+  $(".toolbar").hidden=page==="pruebas" && tests.length>0 && !count;
   if (!count && page!=="comunidad" && !extras.length && !(pruebas && tests.length)) {
     const message = query||filters||soloAbierto ? "Probá con otro término o quitá los filtros." :
       page==="favoritos" ? "Usá el marcador de cada recurso para tenerlo a mano acá." : "Los recursos que abras en este navegador van a aparecer acá.";
@@ -229,7 +312,7 @@ function filtersOpen(open) {
 }
 function resetFilters() {
   soloAbierto=false;
-  for (const select of $$("#filterBox select")) select.selectedIndex = 0;
+  for (const select of filtros) select.selectedIndex = 0;
   limit = 24;
 }
 function menu(open) {
@@ -240,11 +323,22 @@ function menu(open) {
   if (open) $("#sidebar .brand").focus();
   else if (document.activeElement.closest("#sidebar") && matchMedia("(max-width: 820px)").matches) $('#mobile [data-do=menu]').focus();
 }
-function changePage(id) {
+function changePage(id,sub="") {
+  activeGuide=null;
+  $("#reader").replaceChildren();
+  $("#reader").hidden=true;
+  $("#library").hidden=false;
+  const mantenerSistema=page==="descargas" && id===page;
+  const sistema=$("#os");
+  const plataforma=mantenerSistema?sistema.value:"";
+  if (id==="descargas") $("#facets").append(sistema.closest("label"));
+  else $("#filterBox").prepend(sistema.closest("label"));
   page = id;
+  subgrupo=sub;
   menu(false);
   search.value = "";
   resetFilters();
+  sistema.value=plataforma;
   filtersOpen(false);
   navigation();
   results();
@@ -255,18 +349,34 @@ function route() {
   const guide = guias.find(g=>"guia/"+g.id === hash);
   const utility = taller.utilidades.find(u=>"probar/"+u.id === hash);
   if (modal.open) modal.close();
+  const wasReading=!!activeGuide;
+  if (!wasReading && guide) lecturaScroll=window.scrollY;
+  $("#reader").hidden=!guide;
+  $("#library").hidden=!!guide;
+  if (!guide) {
+    $("#reader").replaceChildren();
+    document.title=clientMode?"Modo cliente · TecnoKit":"TecnoKit · Biblioteca técnica";
+  }
   activeGuide = null;
   if (utility) {
     if (!$("#results").hasChildNodes()) changePage("pruebas");
     mostrarUtilidad(utility);
   } else if (guide) {
     if (!$("#results").hasChildNodes()) changePage("guias");
+    menu(false);
     showGuide(guide);
   } else if (hash==="buscar") {
-    if (!$("#results").hasChildNodes()) changePage("inicio");
+    if (page==="comunidad"||!$("#results").hasChildNodes()) changePage("inicio");
     search.focus();
   }
-  else changePage(Object.hasOwn(sections,hash)||Object.hasOwn(categorias,hash)?hash:"inicio");
+  else {
+    const [id,sub]=hash.split("/");
+    const dest=Object.hasOwn(sections,id)||Object.hasOwn(categorias,id)?id:"inicio";
+    const filter=Object.hasOwn(catalogo.familias[dest]||{},sub)?sub:"";
+    if (wasReading && dest===page && filter===subgrupo) {
+      menu(false);navigation();results();window.scrollTo(0,lecturaScroll);
+    } else changePage(dest,filter);
+  }
 }
 
 function show(title,html,kind="") {
@@ -277,26 +387,29 @@ function show(title,html,kind="") {
 }
 function closeModal() {
   modal.close();
-  if (activeGuide || location.hash.startsWith("#probar/")) {
-    activeGuide=null;
+  if (location.hash.startsWith("#probar/")) {
     history.replaceState(null,"","#"+page);
   }
 }
 function details(r) {
   const info = r.note || (r.cat==="drivers"?"Verificá modelo, revisión y sistema operativo antes de instalar.":"");
-  const file = r.direct ? new URL(r.direct).pathname.split("/").pop() : "";
+  const archivo=enlacesDe(r);
+  const file = archivo.direct ? new URL(archivo.direct).pathname.split("/").pop() : "";
   show(logo(r)+escapeHTML(r.title),`
     <div class="tags">${badge(r)} <span>${r.os==="Windows Linux macOS"?"Windows · Linux · macOS":r.os}</span></div>
     <p>${escapeHTML(r.desc)}</p>
+    ${r.example?`<h3>${escapeHTML(r.example[0])}</h3><p>${escapeHTML(r.example[1])}</p>
+      <a class="text-btn" href="#guia/${r.example[2]}">${icon("book-open")}${guias.find(g=>g.id===r.example[2]).title}</a>`:""}
+    ${elegirArchivo(r)}
     ${r.id==="archive"?`<form id="archiveForm"><label>Buscar software en Internet Archive<input type="search" required maxlength="100" placeholder="Ej. Windows XP, MS-DOS, OS/2"></label>
       <button class="btn" type="submit">${icon("search")} Buscar en el archivo ${icon("arrow-up-right")}</button></form>`:""}
     ${info?`<div class="note">${icon("info")}<span>${escapeHTML(info)}</span></div>`:""}
     <div class="source"><small>${r.custom?"Recurso personal":"Fuente"}</small><span>${escapeHTML(new URL(r.url).hostname)}</span>
     ${r.code?`<small>Código abierto</small><a class="text-btn" href="${r.code}" target="_blank" rel="noopener noreferrer">${escapeHTML(r.code.split("/")[3])} · ${r.license} ${icon("arrow-up-right")}</a>`:""}
     ${r.credit?`<small>Aporte</small><span>${escapeHTML(r.credit)}</span>`:""}
-    ${file?`<small>Descarga directa</small><span>${escapeHTML(file)}</span>`:""}</div>
-    <div class="row">${external(r,false,"Abrir sitio","btn"+(!r.direct?" primary":""))}
-    ${r.direct?external(r,true,"Descargar","btn primary"):""}
+    ${archivo.direct?`<small>${archivo.format}</small><span>${escapeHTML(file&&file.includes(".")?file:new URL(archivo.direct).hostname)}</span>`:""}</div>
+    <div class="row">${external(r,false,r.direct?nombreFuente(r):accionExterna(r),"btn"+(!archivo.direct?" primary":""))}
+    ${archivo.direct?external(r,true,accionArchivo(r),"btn primary"):""}
     <button data-do="copy" data-id="${r.id}" class="icon-btn btn" aria-label="Copiar enlace al sitio" title="Copiar enlace al sitio">${icon("copy")}</button>${bookmark(r)}</div>
     ${r.custom?`<div class="row manage"><button data-do="edit" class="text-btn" data-id="${r.id}">Editar</button><button data-do="delete" data-id="${r.id}" class="danger text-btn">Eliminar</button></div>`:""}
   `);
@@ -338,11 +451,44 @@ function editor(r) {
   };
 }
 
+function recursoDeGuia(r) {
+  const archivo=enlacesDe(r);
+  const formato=archivo.direct && opcionesArchivo(r).length===1?`<small>${escapeHTML(archivo.format)}</small>`:"";
+  return `${logo(r)}<button class="title" data-do="details" data-id="${r.id}">${r.title}</button>
+    ${formato}${elegirArchivo(r)}${acceso(r)}`;
+}
 function showGuide(g) {
   activeGuide=g;
+  navigation();
+  $("#reader").hidden=false;
+  $("#library").hidden=true;
+  document.title=g.title+" · TecnoKit";
   if (!checks.has(g.id)) checks.set(g.id,new Set());
   const marked=checks.get(g.id);
-  show(g.title,`<div class="progress"><progress max="${g.steps.length}" value="${marked.size}"></progress><span></span></div>
+  const volver=page+(subgrupo?"/"+subgrupo:"");
+  const recursos=[...new Set(g.steps.flatMap(s=>s.slice(2)))].map(get);
+  const related=taller.trucos.filter(t=>t.guide===g.id);
+  $("#reader").innerHTML=`<div class="reader-bar">
+    <a class="text-btn" href="#${volver}">${icon("arrow-left")}${page==="guias"?"Todas las guías":"Volver"}</a>
+    ${localFile?"":`<button class="btn" data-do="share">${icon("link-2")} Copiar enlace</button>`}</div>
+    <div class="reading"><article class="thread">
+    <header><span class="byline">${icon(g.icon)} Guías por falla</span>
+      <h1 tabindex="-1">${escapeHTML(g.title)}</h1>
+      <p class="case">${escapeHTML(g.caso)}</p></header>
+    <div class="reply">
+      <div class="author"><img src="${escapeHTML($(".brand img").src)}" alt="">${escapeHTML(g.credit||"TecnoKit")}<span>Respuesta técnica</span></div>
+      <p>${escapeHTML(g.explicacion)}</p>
+      <p>${escapeHTML(g.criterio)}</p>
+      <h2>${escapeHTML(g.question)}</h2>
+      <div class="paths">${g.choices.map(([label,next,go,stop])=>`<section class="${stop?"stop":""}">
+        <h3>${escapeHTML(label)}</h3><p>${escapeHTML(next)}</p>
+        ${go?`<a class="text-btn" href="#guia/${go}">${guias.find(other=>other.id===go).title} ${icon("arrow-right")}</a>`:""}
+      </section>`).join("")}</div>
+      <h2>Cómo confirmar el resultado</h2><p>${escapeHTML(g.cierre)}</p>
+      <a href="#comunidad" class="text-btn">${icon("share-2")} Aportar otra solución</a>
+    </div>
+    <section class="worklog"><h2>Registro de trabajo</h2>
+    <div class="progress"><progress max="${g.steps.length}" value="${marked.size}"></progress><span></span></div>
     <div class="diagnosis">
       <label>${escapeHTML(g.question)}<select id="answer"><option value="">Elegí lo que observaste…</option>
         ${g.choices.map(([label],i)=>`<option value="${i}">${escapeHTML(label)}</option>`).join("")}</select></label>
@@ -350,21 +496,25 @@ function showGuide(g) {
     </div>
     <div id="guideWork">${g.id==="wifi"?panelRed():""}<ol>${g.steps.map(([step,desc,...ids],i)=>`<li>
       <label><input type="checkbox" value="${i}" ${marked.has(i)?"checked":""}>${i+1}. ${step}</label>
-      <p>${desc}</p><div class="row">${ids.map(id=>external(get(id),false,escapeHTML(get(id).title),"btn")).join("")}</div>
+      <p>${desc}</p><div class="row">${ids.map(id=>get(id).direct?
+        `<button class="btn" data-do="details" data-id="${id}">${escapeHTML(get(id).title)} ${icon("download")}</button>`:
+        external(get(id),false,escapeHTML(get(id).title),"btn")).join("")}</div>
     </li>`).join("")}</ol></div>
     <small>El resumen incluye la respuesta y los pasos marcados. Se borran al recargar.${localFile?"":" El enlace solo comparte la guía."}</small>
-    ${g.credit?`<small>Aporte de ${escapeHTML(g.credit)}</small>`:""}
     <div class="row end"><button class="text-btn" data-do="restart">Reiniciar</button>
-    <button class="btn ${localFile?"primary":""}" data-do="summary">${icon("copy")} Copiar resumen</button>
-    ${localFile?"":`<button class="btn primary" data-do="share">${icon("link-2")} Copiar enlace</button>`}</div>`, "steps");
+    <button class="btn primary" data-do="summary">${icon("copy")} Copiar resumen</button></div></section>
+    </article>
+    <aside class="reading-aside">
+      <div class="tool-list"><h2>Recursos de la guía</h2>${recursos.map(r=>`<div data-tool="${r.id}">${recursoDeGuia(r)}</div>`).join("")}</div>
+      ${related.length?`<div class="tool-list"><h2>Truco de taller</h2><p>${escapeHTML(related[0].desc)}</p>
+        <a href="#trucos" class="text-btn">Más trucos ${icon("arrow-right")}</a></div>`:""}
+    </aside></div>`;
+  window.scrollTo(0,0);
+  $("#reader h1").focus({preventScroll:true});
   const update = () => {
     $("progress").value = marked.size;
     $(".progress span").textContent = marked.size===g.steps.length ? "Guía completa" : marked.size+" de "+g.steps.length+" pasos";
   };
-  const top = document.createElement("div");
-  top.className = "guide-head";
-  top.append($("#modal header"),$(".progress"));
-  modal.prepend(top);
   const answer=$("#answer");
   answer.value=decisionesTomadas.get(g.id)??"";
   answer.onchange=()=>{
@@ -379,7 +529,7 @@ function showGuide(g) {
   };
   answer.onchange();
   if (g.id==="wifi") activarComparacion();
-  for (const box of $$('#modal input[type="checkbox"]')) box.onchange=()=>{
+  for (const box of $$('#reader input[type="checkbox"]')) box.onchange=()=>{
     const i=Number(box.value);
     if (box.checked) marked.add(i);
     else marked.delete(i);
@@ -432,13 +582,15 @@ async function copyLink(value,btn) {
     btn.innerHTML=icon("check")+(btn.dataset.do==="copy"?"":" Copiado");
     setTimeout(()=>btn.innerHTML=old,1600);
   } catch {
-    let input=$("#manualCopy");
+    const destino=modal.open?modal:$("#reader");
+    let input=destino.querySelector("#manualCopy");
     if (!input) {
+      $("#manualCopy")?.remove();
       input=document.createElement("textarea");
       input.id="manualCopy";
       input.readOnly=true;
       input.setAttribute("aria-label","Texto para copiar");
-      modal.append(input);
+      destino.append(input);
     }
     input.value=value;
     input.select();
@@ -494,6 +646,7 @@ const actions = {
     checks.delete(activeGuide.id);
     decisionesTomadas.delete(activeGuide.id);
     showGuide(activeGuide);
+    $(".worklog").scrollIntoView();
   },
   share:btn=>copyLink(location.origin+location.pathname+"#guia/"+activeGuide.id,btn),
   summary:btn=>{
@@ -509,7 +662,7 @@ const actions = {
     copyLink(["TecnoKit · "+title,...(choice?[activeGuide.question,choice[0],choice[1]]:[]),
       ...(datos.texto?[datos.texto]:[]),...lines].join("\n"),btn);
   },
-  copy:(btn,r)=>copyLink(r.url,btn),
+  copy:(btn,r)=>copyLink(enlacesDe(r).url,btn),
   settings:()=>{menu(false);settings();},
   clearRecent:()=>{
     state.recent=[];persist("Historial de TecnoKit borrado");
@@ -519,11 +672,23 @@ const actions = {
   export:exportData, import:()=>$("#inputFile").click(),
   about:()=>show("Fuentes y uso responsable",`
     <p>TecnoKit reúne ${lista.length} recursos y ${guias.length} guías. Hacé clic en una ficha para consultar el origen y las alternativas de descarga.</p>
-    <p>«Descargar» apunta a un archivo. «Abrir sitio» te lleva a la fuente para consultar la guía o elegir la versión correcta. Los enlaces pueden cambiar. Si falla una descarga, abrí el sitio desde la ficha.</p>
+    <p>«Descargar» apunta al archivo seleccionado. Revisá el sistema y el formato antes de bajarlo. Si el enlace falla, abrí la fuente desde la ficha para buscar otra versión.</p>
     <p>Confirmá arquitectura, firma, licencia de uso profesional y autorización del titular. Hacé una copia antes de intervenir. Internet Archive incluye aportes comunitarios y MAS es un proyecto de terceros.</p>
     <p>Las marcas pertenecen a sus titulares. Tipografías Inter y Space Grotesk. Íconos de Lucide y Simple Icons.</p><a class="text-btn" href="assets/licencias/index.txt" target="_blank" rel="noopener">Créditos y licencias</a>`),
 };
 function setView(view) {state.view=view;persist();results();}
+document.addEventListener("change",e=>{
+  const select=e.target.closest("[data-variant]");
+  if (!select) return;
+  const id=select.dataset.variant;
+  variantes.set(id,opcionesArchivo(get(id))[Number(select.value)]);
+  const inModal=modal.open;
+  if(!activeGuide) results();
+  const tool=$(`[data-tool="${id}"]`);
+  if(tool) tool.innerHTML=recursoDeGuia(get(id));
+  if(inModal) details(get(id));
+  $(`${inModal?"#modal":activeGuide?"#reader":"#results"} [data-variant="${id}"]`)?.focus({preventScroll:true});
+});
 document.addEventListener("click",e=>{
   const action=e.target.closest("[data-do]");
   if (action) return actions[action.dataset.do](action,get(action.dataset.id));
@@ -539,18 +704,19 @@ document.addEventListener("click",e=>{
     return;
   }
   const card=e.target.closest("[data-card]");
-  if (card && !window.getSelection().toString()) details(get(card.dataset.card));
+  if (card && !e.target.closest("select,option") && !window.getSelection().toString()) details(get(card.dataset.card));
 });
 document.addEventListener("keydown",e=>{
   if (modal.open) return;
   if (e.key==="Escape") {
     if (!$("#overlay").hidden) menu(false);
+    else if (activeGuide) $(".reader-bar a").click();
     else if (document.activeElement===search && search.value) actions.clear();
     else filtersOpen(false);
   }
-  if ((e.key.toLowerCase()==="k" && (e.ctrlKey||e.metaKey)) || (e.key==="/" && !e.ctrlKey && e.target!==search)) {
+  if ((e.key.toLowerCase()==="k" && (e.ctrlKey||e.metaKey)) || (e.key==="/" && !e.ctrlKey && !e.target.closest("input,textarea,select"))) {
     e.preventDefault();menu(false);
-    if (page==="comunidad") { history.replaceState(null,"","#inicio"); changePage("inicio"); }
+    if (page==="comunidad" || activeGuide) { history.replaceState(null,"","#inicio"); changePage("inicio"); }
     search.focus();search.select();
   }
 });
@@ -560,8 +726,8 @@ modal.addEventListener("click",e=>{
   const b=modal.getBoundingClientRect();
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeModal();
 });
-search.oninput=()=>{limit=24;results();};
-for (const select of $$("#filterBox select")) select.onchange=()=>{limit=24;results();};
+search.oninput=()=>{limit=24;variantes.clear();results();};
+for (const select of filtros) select.onchange=()=>{limit=24;results();};
 window.addEventListener("hashchange",route);
 matchMedia("(max-width: 820px)").onchange=()=>menu(false);
 for (const el of $$("[data-icon]")) el.outerHTML=icon(el.dataset.icon);

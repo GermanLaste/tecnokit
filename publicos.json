@@ -6,6 +6,7 @@
   "src/comunidad.js",
   "src/paneles.js",
   "src/catalogo.js",
+  "src/descargas.js",
   "src/estilos.css",
   "src/guias.js",
   "src/iconos.js",

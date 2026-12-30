@@ -1,6 +1,7 @@
 // Ficha: identificador, título, descripción, fuente, plataformas, búsqueda, descarga y aviso opcionales.
 // Las descargas tienen un enlace de respaldo a la página del editor.
 const catalogo = (() => {
+  const archivos=typeof module==="undefined"?descargas:require("./descargas");
   const categorias = {
     sistemas: ["Sistemas operativos", "monitor", "blue"],
     usb: ["Arranque y USB", "usb", "violet"],
@@ -12,7 +13,7 @@ const catalogo = (() => {
     licencias: ["Activación", "key-round", "amber"],
     reparacion: ["Reparación", "wrench", "rose"],
     hardware: ["Hardware", "memory-stick", "orange"],
-    software: ["Software", "blocks", "violet"],
+    software: ["Programas", "blocks", "violet"],
     desarrollo: ["Desarrollo", "code-xml", "teal"],
   };
   const ms = "support.microsoft.com/es-es/";
@@ -29,9 +30,9 @@ const catalogo = (() => {
   }
 
   grupo("sistemas", [
-    ["win11", "Windows 11", "Descargá la ISO oficial o creá un medio de instalación de Windows 11.", "www.microsoft.com/es-es/software-download/windows11", W, "formatear instalar reinstalar sistema operativo media creation tool usb bootear 64 bits"],
+    ["win11", "Windows 11", "La herramienta de Microsoft permite crear un USB o guardar una ISO de Windows 11.", "www.microsoft.com/es-es/software-download/windows11", W, "formatear instalar reinstalar sistema operativo media creation tool usb bootear 64 bits"],
     ["archive", "Internet Archive", "Buscá sistemas operativos antiguos, imágenes ISO y software histórico.", "archive.org/search?query=mediatype%3Asoftware%20AND%20%28title%3A%22operating%20system%22%20OR%20subject%3A%22operating%20systems%22%29", A, "retro windows 7 xp 98 vista win95 dos os iso viejos archivo legacy abandonware", "", "Archivo comunitario. Revisá origen, licencia y suma de verificación de cada imagen. Para equipos de clientes, priorizá la imagen del fabricante."],
-    ["win10", "Windows 10", "Buscá el medio original de Windows 10 para reinstalar equipos anteriores.", "www.microsoft.com/es-es/software-download/windows10", W, "iso windows 10 media creation tool usb legacy", "", "El soporte estándar de Windows 10 terminó. Comprobá la edición y la cobertura de seguridad antes de destinarlo a uso diario."],
+    ["win10", "Windows 10", "Creá un USB o una ISO de Windows 10 con la herramienta de Microsoft. El soporte estándar terminó.", "www.microsoft.com/es-es/software-download/windows10", W, "iso windows 10 media creation tool usb legacy", "", "El soporte estándar de Windows 10 terminó. Comprobá la edición y la cobertura de seguridad antes de destinarlo a uso diario."],
     ["ubuntu", "Ubuntu Desktop", "Imagen de escritorio para instalar Linux o probar el hardware desde un USB.", "ubuntu.com/download/desktop", L, "iso live lts probar sin instalar rescate linux"],
     ["mint", "Linux Mint", "Elegí Cinnamon, MATE o Xfce para renovar una notebook con pocos recursos.", "linuxmint.com/download.php", L, "iso pc vieja lenta liviano ligero linux"],
     ["macos", "Instaladores de macOS", "Conseguí versiones compatibles desde Apple para reinstalar una Mac.", "support.apple.com/es-es/102662", M, "macbook os x imac recovery apple dmg"],
@@ -39,20 +40,42 @@ const catalogo = (() => {
     ["fedora", "Fedora Workstation", "Descargá la imagen de Fedora para probar compatibilidad en hardware reciente.", "fedoraproject.org/workstation/download", L, "linux iso live"],
     ["chromeos", "ChromeOS Flex", "Consultá los equipos certificados y cómo preparar un instalador de prueba.", "support.google.com/chromeosflex/answer/11552529?hl=es", A, "chromebook pc antigua vieja google chrome os boot usb"],
     ["freedos", "FreeDOS", "Entorno DOS libre para software antiguo y utilidades de fabricantes.", "www.freedos.org/download/", B, "retro msdos legacy iso"],
-    ["eval", "Windows Server", "Medios de evaluación de Microsoft para laboratorios y pruebas de servidor.", "www.microsoft.com/es-es/evalcenter/evaluate-windows-server-2025", W, "iso server 2025 datacenter"],
+    ["eval", "Windows Server", "ISO de evaluación de Windows Server 2025 para laboratorios y pruebas de servidor.", "www.microsoft.com/es-es/evalcenter/evaluate-windows-server-2025", W, "iso server 2025 datacenter"],
     ["archive-soft", "Archivo de software", "Explorá colecciones preservadas de utilidades, CD-ROM y sistemas clásicos.", "archive.org/details/software", A, "internet archive retro drivers antiguos windows 95 98 dos software viejo", "", "Los aportes de terceros varían en procedencia y permisos. Comprobá ambos antes de usar un archivo."],
     ["winarm", "Windows 11 ARM", "ISO de Microsoft para PC con procesador ARM de 64 bits.", "www.microsoft.com/es-es/software-download/windows11arm64", W, "snapdragon arm64 surface"],
+    ["eval-ltsc","Windows 11 LTSC · Evaluación","ISO oficial para probar Windows 11 Enterprise LTSC 2024 en un laboratorio. Español de España, 64 bits.","www.microsoft.com/es-es/evalcenter/download-windows-11-enterprise",W,"windows enterprise ltsc lsr ltcs evaluar testeo prueba 24h2 2024 microsoft x64","go.microsoft.com/fwlink/?linkid=2289211&clcid=0x40A&culture=es-es&country=es","Es una copia de evaluación. Para instalar en producción, usá el medio que corresponda a la licencia del equipo."],
+    ["zorin","Zorin OS Core","Escritorio Linux con una disposición familiar para quien viene de Windows. Elegí Core para la edición gratuita.","zorin.com/os/download/",L,"linux escritorio iso migrar"],
+    ["linuxlite","Linux Lite","Distribución de escritorio liviana. Probá primero el sonido, la red y el video desde el USB.","www.linuxliteos.com/download.php",L,"linux ligera pc vieja poca ram iso live xfce"],
+    ["opensuse","openSUSE","Elegí Leap para una versión estable o Tumbleweed para actualizaciones continuas.","www.opensuse.org/",L,"linux leap tumbleweed iso"],
+    ["ubuntu-server","Ubuntu Server LTS","Sistema Linux sin escritorio para montar un servidor de archivos o un laboratorio en una máquina virtual.","ubuntu.com/download/server",L,"servidor linux iso lts 26.04 laboratorio vm"],
   ]);
 
+  // Cada variante apunta a su propia ficha de procedencia y al archivo de esa ficha.
+  function agregarLtsc(version,year,build,mx,es) {
+    const title=`Windows ${version} Enterprise LTSC ${year}`;
+    const variants=[mx,es].map(([locale,region,suffix,size])=>{
+      const key=`${locale}_windows_${version}_enterprise_ltsc_${year}_x64_dvd_${suffix}`;
+      return {os:W,format:"ISO x64",label:`Español (${region}) · ${size} GB`,url:"https://archive.org/details/"+key,
+        direct:`https://archive.org/download/${key}/${key}.iso`};
+    });
+    recursos.push({id:"ltsc"+version,title,cat:"sistemas",os:W,variants,
+      desc:`ISO de ${build} para 64 bits. Copia comunitaria de Internet Archive. Verificá su integridad y tu licencia antes de usarla.`,
+      tags:`windows enterprise ltsc lsr ltcs ltsc${year} win${version} español es mx mexico españa es es x64 64 bits internet archive descargar iso ${build}`,
+      url:variants[0].url,direct:variants[0].direct,
+      note:"Seleccioná el idioma del medio. Contrastá el archivo con una referencia de confianza del titular de la licencia. Para una PC de cliente, priorizá el medio de la organización. TecnoKit solo verificó que el enlace respondiera."});
+  }
+  agregarLtsc(10,2021,"21H2",["es-mx","México","f6aaf384","4,77"],["es-es","España","51d721ea","4,91"]);
+  agregarLtsc(11,2024,"24H2",["es-mx","México","3310c094","5,02"],["es-es","España","77392d61","5,13"]);
+
   grupo("usb", [
-    ["rufus", "Rufus", "Creá un USB booteable a partir de una imagen ISO de Windows o Linux.", "rufus.ie/es/", W, "pendrive bootear formatear usb arranque gpt mbr uefi instalar sistema operativo", "github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe", "Versión portátil x64. Al grabar se borra el USB seleccionado. Confirmá unidad y capacidad."],
-    ["ventoy", "Ventoy", "Arrancá varias imágenes ISO desde un solo pendrive multiboot.", "www.ventoy.net/en/download.html", P, "usb booteable multiple arranque bootear", "github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip", "ZIP para Windows. La primera instalación puede borrar el pendrive. También hay una edición para Linux en el sitio."],
+    ["rufus", "Rufus", "Creá un USB booteable a partir de una imagen ISO de Windows o Linux.", "rufus.ie/es/", W, "pendrive bootear formatear usb arranque gpt mbr uefi instalar sistema operativo", "github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe", "Elegí la arquitectura de la PC que prepara el pendrive. Al grabar se borra el USB seleccionado. Confirmá unidad y capacidad."],
+    ["ventoy", "Ventoy", "Arrancá varias imágenes ISO desde un solo pendrive multiboot.", "www.ventoy.net/en/download.html", P, "usb booteable multiple arranque bootear", "github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip", "Elegí el sistema desde el que vas a preparar el USB. La primera instalación puede borrar el contenido del pendrive."],
     ["hiren", "Hiren’s BootCD PE", "Entorno de rescate con utilidades de diagnóstico y recuperación de datos.", "www.hirensbootcd.org/download/", B, "windows pe live iso hirens boot cd no arranca rescate", "www.hirensbootcd.org/files/HBCD_PE_x64_v2.0.3.iso", "Imagen ISO de gran tamaño para equipos x64. Compará el hash con el publicado por el proyecto."],
     ["etcher", "balenaEtcher", "Grabá imágenes de sistema en pendrives o tarjetas SD y verificá la escritura.", "etcher.balena.io/", A, "linux mac iso usb flash img sd"],
     ["systemrescue", "SystemRescue", "Sistema Linux en vivo para rescatar archivos y revisar particiones sin iniciar Windows.", "www.system-rescue.org/Download/", B, "linux usb no inicia iso reparar rescate live"],
     ["macusb", "USB de macOS", "Guía de Apple para crear un instalador de arranque en una unidad externa.", "support.apple.com/es-es/101578", M, "macbook bootear booteable createinstallmedia"],
     ["media", "Medios de Windows", "Prepará un USB de instalación o recuperación con la guía de Microsoft.", w+"deployment/install-upgrade/create-installation-media-for-windows", W, "instalar formatear reinstalar usb bootear media creation tool"],
-    ["supergrub", "Super Grub2 Disk", "Localizá sistemas instalados cuando falla el menú de arranque de Linux.", "www.supergrubdisk.org/super-grub2-disk/", B, "dual boot no arranca grub linux uefi"],
+    ["supergrub", "Super Grub2 Disk", "Localizá sistemas instalados cuando falla el menú de arranque. Elegí una imagen para USB o CD.", "www.supergrubdisk.org/category/download/supergrub2diskdownload/super-grub2-disk-stable/", B, "dual boot no arranca grub linux uefi", "", "Para USB, extraé la imagen IMG del ZIP y grabala en un pendrive vacío. La imagen clásica es una alternativa si falla la edición principal."],
   ]);
 
   grupo("diagnostico", [
@@ -70,12 +93,12 @@ const catalogo = (() => {
     ["rammap", "RAMMap", "Desglosá el consumo de memoria física y caché de Windows.", sys+"rammap/", W, "ram memoria llena lenta sysinternals", zip+"RAMMap.zip"],
     ["eizo", "EIZO Monitor Test", "Probá píxeles muertos, uniformidad, color y contraste desde el navegador.", "www.eizo.be/monitor-test/", A, "pantalla monitor display manchas pixel"],
     ["speed", "CrystalDiskMark", "Medí la velocidad de lectura y escritura de un disco en buen estado.", "crystalmark.info/en/software/crystaldiskmark/", W, "benchmark nvme sata lento ssd disco", "", "La prueba escribe en la unidad. Evitala si hay datos por recuperar o indicios de falla."],
-    ["hptest", "HP Hardware Diagnostics", "Diagnóstico de HP para componentes, batería, almacenamiento y memoria.", "support.hp.com/us-en/help/hp-pc-hardware-diagnostics", W, "uefi hp test bateria notebook ram"],
+    ["hptest", "HP Hardware Diagnostics", "Diagnóstico de HP para componentes, batería, almacenamiento y memoria.", "support.hp.com/us-en/help/hp-pc-hardware-diagnostics", W, "uefi hp test bateria notebook ram","","Este paquete es para equipos HP compatibles con Windows. Confirmá el modelo en HP. Para probar antes del arranque, buscá la edición UEFI en el sitio."],
   ]);
 
   grupo("datos", [
-    ["testdisk", "TestDisk", "Localizá particiones perdidas y revisá tablas de partición dañadas.", "www.cgsecurity.org/wiki/TestDisk_Download", A, "recuperar archivos disco raw particion borrada", "www.cgsecurity.org/testdisk-7.2.win64.zip", "ZIP para Windows x64 que incluye PhotoRec. Trabajá sobre una copia y recuperá en otro disco."],
-    ["photorec", "PhotoRec", "Recuperá fotos y archivos por su contenido incluso si se perdió el directorio.", "www.cgsecurity.org/wiki/PhotoRec_ES", A, "borrado formateado datos recuperar archivos pendrive tarjeta sd", "", "Usá la descarga conjunta de TestDisk y PhotoRec. Guardá el resultado en otra unidad."],
+    ["testdisk", "TestDisk", "Localizá particiones perdidas y revisá tablas de partición dañadas.", "www.cgsecurity.org/wiki/TestDisk_Download", A, "recuperar archivos disco raw particion borrada", "www.cgsecurity.org/testdisk-7.2.win64.zip", "El paquete también incluye PhotoRec. Trabajá sobre una copia y recuperá en otro disco."],
+    ["photorec", "PhotoRec", "Recupera fotos y documentos borrados de una SD o disco. Busca el contenido aunque se haya perdido la carpeta.", "www.cgsecurity.org/wiki/PhotoRec_ES", A, "fotorrec fotorec photorec qphotorec borrado formateado datos recuperar archivos pendrive tarjeta sd", "www.cgsecurity.org/testdisk-7.2.win64.zip", "En Windows, el ZIP de TestDisk incluye PhotoRec y la interfaz gráfica QPhotoRec. Trabajá sobre una imagen y guardá los resultados en otro disco. Es posible que no recuperes nombres ni carpetas."],
     ["rescuezilla", "Rescuezilla", "Cloná un disco o restaurá una imagen con una interfaz gráfica desde USB.", "rescuezilla.com/download", B, "clonar migrar hdd a ssd disco backup copia seguridad iso"],
     ["clonezilla", "Clonezilla Live", "Creá y restaurá imágenes de discos o particiones para migrar equipos.", "clonezilla.org/downloads.php", B, "clonar migrar hdd a ssd copia seguridad imagen iso"],
     ["gparted", "GParted Live", "Inspeccioná y redimensioná particiones desde un entorno independiente.", "gparted.org/download.php", B, "disco particiones extender reducir linux ntfs gpt usb iso"],
@@ -109,7 +132,7 @@ const catalogo = (() => {
 
   grupo("seguridad", [
     ["adw", "AdwCleaner", "Detectá adware, barras y programas no deseados en Windows.", "www.malwarebytes.com/adwcleaner", W, "malware publicidad virus ventanas navegador popups", "downloads.malwarebytes.com/file/adwcleaner"],
-    ["safety", "Microsoft Safety Scanner", "Escaneo puntual para detectar y eliminar malware en Windows.", "learn.microsoft.com/es-es/defender-endpoint/safety-scanner-download", W, "virus troyano antivirus msert", "go.microsoft.com/fwlink/?LinkId=212732", "Descarga para x64. Usá una copia reciente y revisá el resultado del análisis."],
+    ["safety", "Microsoft Safety Scanner", "Escaneo puntual para detectar y eliminar malware en Windows.", "learn.microsoft.com/es-es/defender-endpoint/safety-scanner-download", W, "virus troyano antivirus msert", "go.microsoft.com/fwlink/?LinkId=212732", "Elegí la arquitectura de Windows. Usá una copia reciente y revisá el resultado del análisis."],
     ["bitlocker", "Recuperación de BitLocker", "Buscá la clave de recuperación con el titular de la cuenta Microsoft.", w+"security/encryption/find-your-bitlocker-recovery-key", W, "bit locker cifrado bloqueado pin clave disco pide 48 digitos no arranca", "", "La clave es privada. Pedile al titular que la ingrese y evitá guardarla en historiales o notas."],
     ["bitbackup", "Respaldo de BitLocker", "Verificá dónde queda la clave antes de modificar el hardware o el arranque.", w+"security/encryption/back-up-your-bitlocker-recovery-key", W, "tpm cifrado recuperar clave cambio bios"],
     ["defender", "Microsoft Defender", "Elegí el tipo de análisis y revisá el historial de protección de Windows.", w+"security/threat-malware-protection/virus-and-threat-protection-in-the-windows-security-app", W, "virus antivirus malware sin conexion offline seguridad"],
@@ -173,6 +196,11 @@ const catalogo = (() => {
   ]);
 
   grupo("software", [
+    ["brave","Brave","Navegador recomendado para uso diario. Bloquea anuncios y rastreadores de forma integrada.","brave.com/es/download/",A,"browser instalar brave navegador recomendado internet privacidad publicidad anti anuncios chrome","github.com/brave/brave-browser/releases/latest/download/BraveBrowserStandaloneSetup.exe","Probá las páginas habituales del cliente. Si alguna falla, revisá las protecciones solo para ese sitio."],
+    ["ublock","uBlock Origin","Extensión de Firefox que bloquea anuncios y rastreadores. Se instala desde la tienda de Mozilla.","addons.mozilla.org/es-ES/firefox/addon/ublock-origin/",A,"bloqueador ublock origin publicidad anti anuncios adblock firefox navegador extension","", "Abrí el enlace con Firefox y comprobá que el autor sea Raymond Hill. Para Chrome, buscá uBlock Origin Lite."],
+    ["ublock-lite","uBlock Origin Lite","Extensión de Raymond Hill para bloquear anuncios en Chrome. Tiene controles distintos de la versión de Firefox.","chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",A,"ublock origin lite chromium chrome anti anuncios publicidad adblock navegador extension"],
+    ["qbittorrent","qBittorrent","Cliente de torrents para descargar archivos compartidos por pares, como una ISO de Linux.","www.qbittorrent.org/download",A,"torrent bittorrent qbitorrent magnet descargas p2p","downloads.sourceforge.net/project/qbittorrent/qbittorrent-win32/qbittorrent-5.3.2/qbittorrent_5.3.2_x64_setup.exe","Usalo con material autorizado. Confirmá carpeta y límites de subida con el titular. El programa puede seguir compartiendo después de completar la descarga."],
+    ["sumatra","SumatraPDF","Lector liviano para abrir PDF, manuales y libros EPUB en equipos con pocos recursos.","www.sumatrapdfreader.org/download-free-pdf-viewer",W,"sumatra pdf lector adobe reader documentos oficina abrir","www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe"],
     ["ninite", "Ninite", "Elegí varias aplicaciones para instalarlas juntas en un equipo recién preparado.", "ninite.com/", W, "instalar programas basicos post formateo chrome office desatendido", "", "Consultá las condiciones de uso profesional antes de utilizarlo en equipos de clientes."],
     ["7zip", "7-Zip", "Comprimí archivos y extraé paquetes ZIP, 7z, RAR e imágenes ISO.", "www.7-zip.org/download.html", W, "descomprimir winrar abrir zip", "github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe"],
     ["sysinternals", "Sysinternals Suite", "Paquete de utilidades de Microsoft para investigar problemas de Windows.", sys+"sysinternals-suite/", W, "diagnostico portable tecnicos procesos kit herramientas", zip+"SysinternalsSuite.zip"],
@@ -182,8 +210,8 @@ const catalogo = (() => {
     ["everything", "Everything", "Localizá archivos y carpetas por nombre en unidades de Windows.", "www.voidtools.com/downloads/", W, "buscar archivo perdido carpeta"],
     ["power", "PowerToys", "Utilidades para organizar ventanas, renombrar archivos y extraer texto.", "learn.microsoft.com/es-es/windows/powertoys/", W, "microsoft utilidades ocr"],
     ["firefox", "Mozilla Firefox", "Instaladores completos por sistema, arquitectura e idioma.", "www.mozilla.org/es-AR/firefox/all/", A, "navegador offline internet"],
-    ["vc", "Visual C++ Redistributable", "Reponé bibliotecas de ejecución de Microsoft que faltan en aplicaciones.", "learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist", W, "dll faltante vcruntime140 msvcp140 vc redist error", "aka.ms/vs/17/release/vc_redist.x64.exe", "Instalador x64. En la página de Microsoft también están disponibles los de x86 y ARM64."],
-    ["dotnet", ".NET Runtime", "Descargá el entorno requerido por la versión de la aplicación que falla.", "dotnet.microsoft.com/es-es/download/dotnet", A, "framework runtime falta dll desktop"],
+    ["vc", "Visual C++ Redistributable", "Reponé bibliotecas de ejecución de Microsoft que faltan en aplicaciones.", "learn.microsoft.com/es-es/cpp/windows/latest-supported-vc-redist", W, "dll faltante vcruntime140 msvcp140 vc redist error", "aka.ms/vs/17/release/vc_redist.x64.exe", "Elegí la arquitectura que necesita la aplicación. Un programa de 32 bits puede necesitar x86 incluso en Windows de 64 bits."],
+    ["dotnet", ".NET 10 Runtime", "Ejecutá aplicaciones que piden .NET 10. En Windows incluye Desktop Runtime. Para otra edición, abrí Ver versiones.", "dotnet.microsoft.com/es-es/download/dotnet", A, "framework runtime falta dll desktop", "", "Revisá el nombre y la versión que indica el error. Las aplicaciones que piden .NET Framework, ASP.NET Core o una versión anterior pueden necesitar otra descarga."],
     ["uninstall", "Bulk Crap Uninstaller", "Desinstalá aplicaciones por lotes y revisá restos de instalaciones anteriores.", "www.bcuninstaller.com/", W, "borrar programas bloatware limpieza"],
   ]);
 
@@ -199,6 +227,21 @@ const catalogo = (() => {
   // Cada referencia lleva al código del proyecto. Una ficha sin marca puede
   // corresponder a software que todavía no revisamos.
   const fuentes = {
+    brave:["brave/brave-browser","MPL 2.0"],
+    ublock:["gorhill/uBlock","GPL 3"],
+    "ublock-lite":["uBlockOrigin/uBOL-home","GPL 3"],
+    qbittorrent:["qbittorrent/qBittorrent","GPL 2 / GPL 3"],
+    firefox:["mozilla-firefox/firefox","MPL 2.0"],
+    libreoffice:["LibreOffice/core","MPL 2.0"],
+    vlc:["videolan/vlc","GPL 2 / LGPL 2.1"],
+    etcher:["balena-io/etcher","Apache 2.0"],
+    git:["git/git","GPL 2"],
+    node:["nodejs/node","MIT"],
+    dotnet:["dotnet/runtime","MIT"],
+    notepad:["notepad-plus-plus/notepad-plus-plus","GPL 3 con excepciones"],
+    "7zip":["ip7z/7zip","LGPL / BSD / unRAR"],
+    sumatra:["sumatrapdfreader/sumatrapdf","(A)GPL 3"],
+    power:["microsoft/PowerToys","MIT"],
     smart:["smartmontools/smartmontools","GPL 2"],
     memtestplus:["memtest86plus/memtest86plus","GPL 2"],
     rescuezilla:["rescuezilla/rescuezilla","GPL 3"],
@@ -223,13 +266,13 @@ const catalogo = (() => {
     "Contrastá la capacidad anunciada de una SD o un pendrive con datos de prueba.","usb capacidad falsa tarjeta sd memoria archivos corruptos",
     "Usá solo medios vacíos que puedas borrar. F3 escribe datos y algunas funciones destruyen particiones. Si falla, repetí con otro lector antes de culpar a la tarjeta.");
   proyecto("datos","czkawka","Czkawka","qarmin/czkawka","MIT",A,
-    "Detectá archivos duplicados entre carpetas después de una migración.","fotos repetidas similares espacio liberar duplicados",
+    "Buscador de duplicados con interfaz gráfica. Compará dos carpetas de fotos antes de borrar copias repetidas.","czk czkawka fotos repetidas similares espacio liberar duplicados",
     "Compará por contenido y revisá las rutas. Dos fotos parecidas pueden ser ediciones distintas. Conservá el respaldo fuera de la búsqueda.");
   proyecto("datos","restic","restic","restic/restic","BSD de 2 cláusulas",A,
-    "Creá copias por versiones y restaurá archivos puntuales en otra carpeta.","backup respaldo instantanea terminal recuperar",
+    "Programa de copias de seguridad por consola. Permite volver a la versión de un archivo anterior a un cambio.","backup respaldo instantanea terminal recuperar restick",
     "Probá restaurar una carpeta con el titular antes de depender de esa copia. Acordá quién custodia la contraseña del repositorio.");
   proyecto("datos","dust","dust","bootandy/dust","Apache 2.0",A,
-    "Ubicá las ramas que más espacio ocupan desde una terminal.","carpetas uso disco directorios espacio consola du",
+    "Muestra en la terminal qué carpetas ocupan más espacio. Sirve para ubicar qué llenó el disco sin abrir cada carpeta.","dusk carpetas uso disco directorios espacio consola du",
     "Compará los directorios que más crecieron con el destino de los respaldos. Una carpeta sin permisos de lectura puede quedar fuera del total.");
   proyecto("redes","iperf","iPerf3","esnet/iperf","Tipo BSD","Linux macOS",
     "Medí la red entre dos equipos sin depender de la velocidad de Internet.","lan wifi cable velocidad local ancho banda",
@@ -243,12 +286,65 @@ const catalogo = (() => {
   proyecto("software","sharex","ShareX","ShareX/ShareX","GPL 3",W,
     "Documentá un error intermitente con capturas de una zona de la pantalla.","recorte captura grabar evidencia error",
     "Con permiso del titular, elegí guardado local y desactivá la subida automática. Recortá datos privados antes de compartir la evidencia.");
+  const ejemplos={
+    photorec:["La tarjeta pide formatear","Si el cliente borró fotos y ya tenés una imagen de la tarjeta, PhotoRec intenta reconocer los archivos por su contenido. Para explorar una partición perdida y conservar las carpetas, probá primero TestDisk sobre la copia.","datos"],
+    czkawka:["Dos copias del mismo álbum","Después de migrar dos respaldos a un SSD, agregá ambas carpetas en la búsqueda de duplicados. Compará el contenido y mostrá los resultados al titular antes de borrar nada.","migrar"],
+    restic:["Un documento fue sobrescrito","Si ya había copias hechas con restic, elegí la instantánea anterior y restaurá el documento en otra carpeta. Sin un respaldo previo, consultá la guía de recuperación de archivos.","datos"],
+    dust:["El disco se llena de nuevo","Si después de liberar espacio vuelve a llenarse, ejecutá dust en la carpeta del usuario. El gráfico de texto permite ver si crecen los respaldos o las descargas. Si preferís una interfaz gráfica, usá WinDirStat.","pc-lenta"],
+    gsmart:["Un disco tarda en abrir carpetas","Consultá el historial de errores y el estado informado por la unidad. Un resultado favorable por sí solo no descarta una avería.","pc-lenta"],
+    librehardware:["Una notebook pierde velocidad","Dejá los sensores visibles mientras repetís la tarea habitual. Anotá si sube la temperatura y baja la frecuencia con la misma carga.","calor"],
+    iperf:["La red local también puede ser el problema","Con dos equipos autorizados, compará la transferencia entre ellos con la velocidad de Internet. Si la primera también cae, investigá primero el tramo local.","wifi"],
+    f3:["Una tarjeta de 128 GB pierde archivos al llenarse","Con un medio vacío y prescindible, F3 escribe y vuelve a leer datos. Eso ayuda a distinguir una capacidad falsa de un error de copia aislado.","datos"],
+  };
   for (const item of recursos) {
+    archivos.completar(item);
+    if (ejemplos[item.id]) item.example=ejemplos[item.id];
     if (!Object.hasOwn(fuentes,item.id)) continue;
     const [repo,license]=fuentes[item.id];
     item.code="https://github.com/"+repo;
     item.license=license;
     item.tags+=" codigo abierto open source "+license;
+  }
+  // Las colecciones cruzan categorías sin duplicar favoritos. El SO del archivo
+  // directo puede ser más específico que la compatibilidad general del programa.
+  const familias={
+    sistemas:{
+      windows:["Windows","ltsc10 ltsc11 win11 win10 winarm eval-ltsc eval"],
+      linux:["Linux","ubuntu mint debian fedora zorin linuxlite opensuse ubuntu-server systemrescue rescuezilla gparted clonezilla"],
+      macos:["macOS","macos macusb macrecovery"],
+      testeo:["Testeo y rescate","hiren systemrescue memtestplus memtest rescuezilla gparted clonezilla supergrub ubuntu eval-ltsc eval"],
+      otros:["Otros sistemas","chromeos freedos"],
+      archivo:["Internet Archive","ltsc10 ltsc11 archive archive-soft"],
+    },
+    software:{
+      basicos:["Después de instalar","brave ublock ublock-lite firefox qbittorrent 7zip sumatra libreoffice vlc localsend everything ninite"],
+      internet:["Internet","brave firefox ublock ublock-lite qbittorrent localsend syncthing"],
+      oficina:["Oficina y multimedia","sumatra libreoffice office vlc sharex"],
+      archivos:["Archivos","7zip everything localsend syncthing czkawka restic dust"],
+      tecnico:["Utilidades técnicas","sysinternals power sharex uninstall vc dotnet ninite"],
+    },
+  };
+  for(const family of Object.values(familias)) {
+    for (const entry of Object.values(family)) entry[1]=entry[1].split(" ");
+  }
+  for (const r of recursos) {
+    if (familias.sistemas.testeo[1].includes(r.id)) r.tags+=" usb testeo rescate sistemas operativos";
+    if (familias.software.basicos[1].includes(r.id)) r.tags+=" programas basicos post formateo";
+  }
+  const idsDirectos=recursos.filter(r=>r.direct).map(r=>r.id);
+  const sistemas=Object.values(familias.sistemas).flatMap(([,ids])=>ids);
+  const programas=Object.values(familias.software).flatMap(([,ids])=>ids);
+  familias.descargas={
+    iso:["Sistemas y testeo",[...new Set(sistemas)].filter(id=>idsDirectos.includes(id))],
+    apps:["Programas",[...new Set(programas)].filter(id=>idsDirectos.includes(id))],
+    taller:["Taller",idsDirectos.filter(id=>!sistemas.includes(id)&&!programas.includes(id))],
+  };
+  function coleccion(page,filtro="") {
+    const opciones=familias[page];
+    if (!opciones) return null;
+    if (Object.hasOwn(opciones,filtro)) return opciones[filtro][1];
+    return [...new Set([...Object.values(opciones).flatMap(([,ids])=>ids),
+      ...recursos.filter(r=>r.cat===page).map(r=>r.id)])];
   }
   // Los grupos solo ordenan la portada. Las categorías y los IDs se conservan.
   const tareas = [
@@ -265,6 +361,6 @@ const catalogo = (() => {
   const otras = Object.keys(categorias).map(cat=>({title:categorias[cat][0],
     ids:recursos.filter(r=>r.cat===cat && !portada.includes(r.id)).map(r=>r.id)})).filter(t=>t.ids.length);
   const grupos=tareas.concat(otras);
-  return { categorias, lista:recursos, grupos };
+  return { categorias, lista:recursos, grupos, familias, coleccion };
 })();
 if (typeof module !== "undefined") module.exports = catalogo;

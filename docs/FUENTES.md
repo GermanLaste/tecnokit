@@ -1,6 +1,13 @@
 # Selección y control de enlaces
 
-El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha, el tipo de acceso y, cuando corresponde, una URL separada para descargar. La ficha ampliada conserva la página del editor para encontrar otra versión o revisar la firma.
+El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha. Las [opciones de descarga](../src/descargas.js) indican qué archivo se ofrece para cada sistema, edición o arquitectura. Hay 44 fichas con más de una opción. El selector restringe los archivos al sistema elegido. Cuando falta una variante, la ficha del programa permite consultar al editor.
+
+## Archivos y procedencia
+
+- [Windows 10](https://www.microsoft.com/es-es/software-download/windows10) y [Windows 11](https://www.microsoft.com/es-es/software-download/windows11) ofrecen la herramienta de Microsoft para preparar medios. La [evaluación de Enterprise](https://www.microsoft.com/es-es/evalcenter/download-windows-11-enterprise) es una ISO aparte.
+- La búsqueda «Windows Enterprise LSR» encuentra las ediciones [LTSC](https://learn.microsoft.com/es-es/windows/whats-new/ltsc/overview). Internet Archive aloja copias comunitarias de Windows 10 Enterprise LTSC 2021 en [español de México](https://archive.org/details/es-mx_windows_10_enterprise_ltsc_2021_x64_dvd_f6aaf384) y [español de España](https://archive.org/details/es-es_windows_10_enterprise_ltsc_2021_x64_dvd_51d721ea), y de Windows 11 Enterprise LTSC 2024 en [español de México](https://archive.org/details/es-mx_windows_11_enterprise_ltsc_2024_x64_dvd_3310c094) y [español de España](https://archive.org/details/es-es_windows_11_enterprise_ltsc_2024_x64_dvd_77392d61). Para un cliente, priorizá el medio de su organización y cotejá la integridad con una referencia independiente de confianza.
+- Entre los proyectos con distintas ediciones están [Linux Mint](https://linuxmint.com/download.php), [Super Grub2 Disk](https://www.supergrubdisk.org/category/download/supergrub2diskdownload/super-grub2-disk-stable/), [Brave](https://github.com/brave/brave-browser/releases), [qBittorrent](https://www.qbittorrent.org/download) y [.NET 10](https://dotnet.microsoft.com/es-es/download/dotnet/10.0). El instalador de [Intel](https://www.intel.com/content/www/us/en/support/detect.html) es el asistente de detección. [HP](https://ftp.hp.com/pub/softpaq/sp174501-175000/sp174968.html) detalla los equipos compatibles con su diagnóstico de Windows.
+- Las extensiones de Raymond Hill se instalan desde sus tiendas. [uBlock Origin para Firefox](https://addons.mozilla.org/es-ES/firefox/addon/ublock-origin/) y [uBlock Origin Lite para Chrome](https://chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh) tienen fichas separadas. Para software con varias licencias, revisá los términos de cada componente, por ejemplo los de [7-Zip](https://www.7-zip.org/license.txt), [Firefox](https://www.mozilla.org/en-US/foundation/licensing/) y [LibreOffice](https://www.libreoffice.org/licenses/).
 
 ## Criterios de selección
 
@@ -23,8 +30,8 @@ Para diagnóstico se consultaron también las guías de [Wi-Fi de Microsoft](htt
 
 | Destino | Resultado |
 | --- | --- |
-| 17 descargas directas | Las 17 respondieron 200 con tipo de archivo binario o ZIP. |
-| 139 páginas de referencia | 119 respondieron 200 a la consulta HTTP y otras 8 respondieron 200 en Edge. |
+| 164 opciones de descarga en 77 fichas | Las 164 respondieron 200 con tipo de archivo de aplicación, una de ellas al reintentar. TestDisk y PhotoRec comparten paquetes. |
+| 153 páginas de referencia | 134 respondieron 200 en el control HTTP y otras 7 en Edge. Se incluyen las dos variantes regionales de cada edición LTSC. |
 | 12 páginas sin confirmación local | Nueve devolvieron 403 en Edge y tres no se pudieron confirmar por otros errores de red o del sitio. |
 
 Las nueve con 403 fueron HWiNFO, Gigabyte, Lenovo, MSI, Kingston, PCPartPicker y las tres páginas de Dell. Las otras tres fueron Brother, AMD y Acer. En estos casos la disponibilidad puede variar por red, región o navegador.

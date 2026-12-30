@@ -11,6 +11,7 @@
   <link rel="icon" href="assets/tecnokit.svg">
   <link rel="stylesheet" href="src/estilos.css">
   <script defer src="src/iconos.js"></script>
+  <script defer src="src/descargas.js"></script>
   <script defer src="src/catalogo.js"></script>
   <script defer src="src/guias.js"></script>
   <script defer src="src/busqueda.js"></script>
@@ -47,10 +48,11 @@
   </aside>
   <main id="app">
     <div class="wrap">
+      <div id="library">
       <section class="hero" aria-label="Búsqueda">
         <img class="hero-art" src="assets/taller.svg" alt="">
         <h1>Biblioteca técnica</h1>
-        <p>Buscá una falla, elegí una prueba y verificá el resultado.</p>
+        <p>Descargas, pruebas y soluciones para el taller.</p>
         <div class="search" role="search">
           <i data-icon="search"></i>
           <input id="buscar" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar recursos o fallas" placeholder="Buscar herramientas, fallas o categorías…">
@@ -76,9 +78,12 @@
         <label>Orden<select id="sort"><option value="">Predeterminado</option><option value="az">Nombre de A a Z</option><option value="za">Nombre de Z a A</option></select></label>
         <button class="text-btn" data-do="resetFilters">Limpiar filtros</button>
       </section>
+      <div id="facets"><div id="collections"></div></div>
       <div id="context"></div>
       <div id="results"></div>
       <div id="more"></div>
+      </div>
+      <section id="reader" hidden aria-label="Guía técnica"></section>
       <footer>TecnoKit <span>·</span> <button data-do="about">Fuentes y uso responsable</button><span>·</span><button data-do="up">Volver arriba ↑</button></footer>
     </div>
   </main>

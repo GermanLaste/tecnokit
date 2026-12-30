@@ -74,6 +74,94 @@ const decisiones = {
     ["Carpeta con signo de pregunta","En Recuperación, revisá si Utilidad de Discos muestra la unidad interna con todos los dispositivos visibles. Si falta o desaparece y hay datos pendientes, frená."],
     ["Se queda en el logo","Desconectá accesorios no esenciales e intentá modo seguro según el procesador. Si inicia, revisá ítems de inicio y software reciente."]],
 };
+// Casos ilustrativos redactados para la biblioteca, sin testimonios atribuidos a terceros.
+const lecturas={
+  "no-arranca":[
+    "Veo el logo, aparece «Preparando reparación automática» y la PC vuelve a empezar. ¿Hay que formatear?",
+    "El logo confirma que hay imagen, pero todavía falta saber si el equipo encuentra el disco y consigue cargar Windows. La primera pista es el momento exacto del reinicio. Si el disco desaparece del firmware entre intentos, la reparación de inicio puede terminar escribiendo sobre una unidad en mal estado.",
+    "Si el disco se mantiene visible y hay respaldo, probá una sola corrección por vez. Que Windows entre en modo seguro cambia la búsqueda. Ahí se cargan menos controladores y programas de inicio, así que conviene revisar el último cambio antes de reinstalar.",
+    "Arrancá dos veces sin USB, iniciá sesión y abrí archivos del usuario. Si solo inicia con un medio externo, el arranque sigue pendiente."],
+  "sin-energia":[
+    "Conecto la notebook y la pantalla queda negra. ¿Cómo distingo un problema del cargador de una falla de video?",
+    "Empezá por lo que se puede observar desde afuera. Una luz de carga indica que llega energía a parte del circuito. Un ventilador que gira tampoco garantiza que el equipo complete el encendido. Anotá por separado luces, sonido, pitidos y aparición del logo.",
+    "Un conector que encaja no acredita compatibilidad. Consultá las especificaciones del modelo. Usá solo una fuente de alimentación compatible y conocida, y suspendé la prueba si hay daño visible.",
+    "Probá el encendido desde apagado completo y observá si vuelve la falla al conectar los accesorios habituales de a uno."],
+  "pc-lenta":[
+    "La PC tarda varios minutos en abrir el navegador y el disco marca 100 %. ¿Conviene cambiarlo o agregar RAM?",
+    "El porcentaje de actividad del disco indica cuánto tiempo está ocupado. Muchas lecturas pequeñas pueden mantenerlo ocupado con pocos MB/s. Mirá a la vez el tiempo de respuesta y el nombre del proceso para distinguir una tarea de fondo de una demora general.",
+    "Si el disco está sano, repetí la apertura una vez que termine la actualización o sincronización. Si mejora al cerrar una aplicación que usa mucha memoria, investigá la presión sobre la RAM. Medir en condiciones distintas puede hacer que una segunda apertura más rápida parezca una reparación.",
+    "Compará el tiempo desde un inicio en frío, con el mismo usuario y la misma aplicación. Anotá el cambio y qué proceso dejó de saturar el equipo."],
+  instalar:[
+    "El pendrive arranca, pero después de copiar los archivos vuelve a aparecer el instalador. ¿Empiezo otra vez?",
+    "Es posible que la PC vuelva a elegir el USB en el primer reinicio. Antes de repetir el trabajo, verificá si el administrador de arranque del disco aparece en el menú de inicio del equipo. Volver a crear las particiones en esta etapa puede borrar una instalación que ya estaba en curso.",
+    "Para una instalación nueva prepará también el controlador de red y, si el modelo lo necesita, el de almacenamiento. La edición debe corresponder a la licencia del titular. Una ISO de evaluación sirve para probar en laboratorio.",
+    "Comprobá que el equipo inicia sin el pendrive. Revisá activación, dispositivos sin controlador y archivos restaurados con el usuario."],
+  datos:[
+    "Una tarjeta con fotos pide formatear. ¿Uso TestDisk o PhotoRec? ¿Voy a conservar los nombres?",
+    "Cancelá el formateo. Si el único ejemplar de los archivos es irremplazable o el medio se desconecta, detené el trabajo y consultá un laboratorio. Una comprobación que escribe en la unidad puede modificar justo la información necesaria para recuperar el directorio.",
+    "Con una imagen de trabajo, TestDisk permite investigar la estructura y, en casos compatibles, listar y copiar archivos con sus nombres. Si esa estructura ya no se puede leer, PhotoRec reconoce patrones del contenido. Puede recuperar la foto como un archivo numerado y perder la carpeta original.",
+    "Guardá el resultado en otro medio. Abrí una muestra de cada formato y verificá fotos de distintas fechas. El número de archivos recuperados incluye posibles duplicados y fragmentos."],
+  azul:[
+    "La PC se reinicia jugando y una pantalla azul menciona un controlador. ¿Eso alcanza para identificar al culpable?",
+    "El componente que aparece en el error puede ser el que encontró datos dañados. Compará los últimos fallos. Que se repita el código justo después de actualizar un controlador es una pista más útil que una sola captura.",
+    "Si los códigos cambian entre reinicios, verificá primero la estabilidad del almacenamiento y la memoria. Un error de memoria requiere revisar el conjunto de módulo, ranura y configuración antes de comprar un repuesto.",
+    "Repetí el uso que causaba el problema durante un intervalo comparable. Si el fallo era esporádico, dejá constancia del tiempo observado y del seguimiento pendiente."],
+  wifi:[
+    "Las videollamadas se cortan aunque el test de velocidad da bien. ¿Cómo sé si falla el Wi-Fi o el proveedor?",
+    "Una llamada necesita que los paquetes lleguen a tiempo. Podés tener muchos megabits de descarga y aun así escuchar audio entrecortado si la demora cambia mucho entre muestras. Esa variación se llama jitter. Revisá también qué porcentaje de paquetes se pierde.",
+    "Usá la misma PC y el mismo servidor. Primero medí por cable, después por Wi-Fi cerca del router y por último en el escritorio. Si empeora solo en el escritorio, revisá cobertura. Si también pasa por cable cuando alguien sube archivos, compará la latencia con y sin esa carga.",
+    "Repetí una llamada en el lugar habitual. Si el inconveniente persiste en varios equipos por cable, guardá horarios, resultados y servidor de prueba para el reclamo."],
+  migrar:[
+    "Cloné el HDD y Windows abre bien, pero al sacar el disco viejo deja de arrancar. ¿Qué faltó?",
+    "El sistema puede estar en el SSD mientras el firmware sigue usando el cargador del disco anterior. Es común confundir una copia de la partición de Windows con una clonación del disco completo. Mirá qué particiones existen en cada unidad y cuál usa el equipo al encender.",
+    "Antes de repetir la clonación, confirmá por modelo cuál es el original. Conservá ese disco sin cambios. Si el SSD es más pequeño, el espacio ocupado por los archivos es solo parte de la cuenta. También importa cómo están distribuidas las particiones.",
+    "Comprobá que el SSD inicia de forma independiente. Verificá archivos y espacio utilizable con el titular antes de autorizar el borrado del disco anterior."],
+  malware:[
+    "Salen avisos de supuestos virus incluso con el navegador minimizado. ¿Son notificaciones o una infección?",
+    "Mirá el origen del aviso sin abrirlo. Si aparece el nombre del navegador y un dominio, revisá los permisos de notificación de ese sitio. Un permiso concedido por error puede producir alertas constantes aunque el antivirus no detecte archivos maliciosos.",
+    "Si hay detecciones persistentes, archivos cifrados o mensajes de rescate, cambiá de prioridad. Aislá el equipo y protegé los respaldos. En una organización avisá al responsable del incidente antes de hacer cambios.",
+    "Volvé a iniciar sesión y repetí el análisis indicado. Que desaparezca una notificación por sí sola no permite declarar limpio el equipo."],
+  calor:[
+    "La notebook funciona bien unos minutos y después se arrastra. El ventilador suena mucho. ¿Es la pasta térmica?",
+    "Para saber si la temperatura explica la lentitud, compará carga, frecuencia y temperatura durante la misma tarea. La frecuencia también baja cuando el procesador tiene menos trabajo. Lo sospechoso es que caiga mientras la demanda se mantiene y la temperatura aumenta.",
+    "Revisá el perfil de energía, el cargador y el flujo de aire antes de abrir el equipo. Los límites dependen del modelo. Si ya se apaga o hay deformación de la batería, suspendé las pruebas.",
+    "Con las mismas condiciones de carga y alimentación, contrastá el rendimiento y la estabilidad durante el tiempo que tardaba en aparecer la falla."],
+  ssd:[
+    "El firmware muestra el NVMe, pero el instalador de Windows dice que no hay unidades. ¿Tengo que desactivar VMD?",
+    "El firmware puede reconocer el controlador de almacenamiento y mostrar las unidades que administra. El instalador necesita su propio controlador para acceder a ellas. Cuando el disco figura en el firmware y la lista de instalación está vacía, buscá primero el paquete de preinstalación del modelo.",
+    "En algunos equipos Intel, el fabricante lo publica como RST, VMD o F6. El instalador necesita los archivos extraídos. Si señalás una carpeta que contiene solo el ejecutable del fabricante, puede no ofrecer ningún controlador. Cambiar el modo del controlador puede dejar sin arranque un sistema existente.",
+    "Al cargar el controlador, comprobá modelo y capacidad. Si aparecen particiones que el titular necesita conservar, salí sin modificarlas y verificá el respaldo."],
+  licencia:[
+    "Reinstalé Windows y ahora pide activación. Antes funcionaba sin que el cliente ingresara una clave.",
+    "Revisá edición y código de error en Activación. Si la licencia corresponde a Home y quedó Pro, repetir el ingreso de la misma clave no corrige la diferencia de edición. Anotá también si se reemplazó la placa madre.",
+    "En equipos personales, el titular puede necesitar su cuenta vinculada. Para una computadora de empresa, la edición y el mecanismo de activación dependen de la organización. Evitá guardar claves en la orden de servicio.",
+    "Verificá el estado en Configuración después de reiniciar. Si hace falta soporte, entregá el código de error y la edición, sin incluir credenciales."],
+  impresora:[
+    "Después de reiniciar el router, la impresora figura sin conexión. Desde el teléfono todavía imprime.",
+    "La impresora puede haber recibido otra dirección mientras Windows sigue enviando trabajos a la anterior. Si usa un puerto TCP/IP estándar, compará la IP actual de la hoja de configuración de red con la del puerto asignado a la cola.",
+    "Usá tres pruebas por separado. La hoja desde el panel comprueba la impresora. La página de Windows agrega conexión y controlador. Un documento desde la aplicación original comprueba también el formato y la impresora elegida.",
+    "Pedí al usuario que imprima el documento que fallaba. Si la IP cambió, coordiná una reserva con quien administra la red para evitar que vuelva a pasar."],
+  pantalla:[
+    "La notebook enciende y da imagen por HDMI, pero la pantalla integrada queda negra. ¿Hay que cambiar el panel?",
+    "Mirá si el logo del fabricante aparece en la pantalla integrada antes de cargar Windows. Si se ve hasta ese punto, verificá la proyección, resolución y controlador. Una salida externa funcional por sí sola no distingue entre panel, cable y configuración.",
+    "Si hay una línea o mancha, mirá una captura en otro equipo. Si la marca viaja con la captura, investigá la aplicación o el renderizado. Si permanece en el menú propio del monitor, la falla apunta a la pantalla.",
+    "Probá el arranque en frío y la vuelta desde suspensión. Si recuperaste imagen, revisá también fondos lisos y la conexión a una pantalla externa."],
+  bateria:[
+    "La batería se queda en 80 % aunque la notebook está enchufada. ¿Ya perdió el 20 % de capacidad?",
+    "El porcentaje visible mide el nivel actual de carga. Algunos fabricantes permiten limitarlo para equipos que pasan horas enchufados. Antes de presupuestar una batería, revisá si está activo ese límite.",
+    "En el informe de Windows, compará la capacidad de diseño con la de carga completa de la misma batería. Por ejemplo, 38 000 mWh sobre 50 000 mWh equivalen al 76 % de la capacidad de diseño. La duración real cambia con el brillo, la carga del procesador y las aplicaciones.",
+    "Si no hay señales de daño, medí cuánto baja la carga durante la actividad habitual a brillo constante. Registrá la duración observada y la configuración del límite de carga."],
+  audio:[
+    "El sonido de prueba de Windows funciona, pero en una videollamada no escucho nada. ¿Reinstalo el controlador?",
+    "Una aplicación puede conservar una salida distinta de la que usa el sistema. Es frecuente después de desconectar un dock, auriculares Bluetooth o un monitor HDMI. Revisá el mezclador y la selección de altavoces dentro de la propia llamada.",
+    "Si el problema es que los demás no escuchan al usuario, comprobá la entrada y el permiso de micrófono. La salida de prueba de Windows solo comprueba reproducción.",
+    "Repetí la llamada con el mismo programa. Desconectá y volvé a conectar el accesorio que originaba el cambio para confirmar que la selección se mantiene."],
+  mac:[
+    "Al iniciar la Mac aparece una carpeta con un signo de pregunta. ¿Perdí los archivos?",
+    "Ese símbolo indica que la Mac no encuentra un sistema de arranque utilizable. Todavía hay que distinguir un problema de selección del disco, un sistema que no inicia y una unidad que dejó de estar disponible.",
+    "Identificá si es Intel o Apple Silicon y seguí el procedimiento de recuperación correspondiente. Antes de intentar reinstalar, mirá si Utilidad de Discos muestra el dispositivo físico. Si desaparece intermitentemente y faltan respaldos, suspendé la intervención.",
+    "Comprobá el inicio sin discos externos, la sesión del titular y el acceso a una muestra de archivos. Si se obtuvo un código de Diagnóstico Apple, dejalo anotado."],
+};
 const guias = [
   ["no-arranca", "Windows no arranca", "power", "inicio no inicia bucle reparación automática winre", [
     ["Comprobá si llega al logo", "Anotá el mensaje exacto y el último cambio. Con el equipo apagado retirale los medios externos de arranque. Si arranca, revisá el orden de inicio sin modificar el disco.", "screen"],
@@ -171,6 +259,7 @@ const guias = [
   ]],
 ].map(([id,title,icon,tags,steps]) => {
   const [question,...choices]=decisiones[id];
-  return {id,title,icon,tags,steps,question,choices};
+  const [caso,explicacion,criterio,cierre]=lecturas[id];
+  return {id,title,icon,tags,steps,question,choices,caso,explicacion,criterio,cierre};
 });
 if (typeof module !== "undefined") module.exports = guias;

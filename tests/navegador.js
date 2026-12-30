@@ -30,6 +30,73 @@ async function run() {
     assert.equal(await text("#count"),String(lista.length));
     await page.evaluate(()=>document.fonts.ready);
     await shot("biblioteca");
+    await click(".launch a[href='#sistemas/windows']");
+    await el("[data-variant=ltsc10]").waitFor();
+    assert.equal(await el("[data-card=mint]").count(),0);
+    await shot("windows");
+    await el("[data-variant=ltsc10]").selectOption("1");
+    assert.match(await el("[data-card=ltsc10] .download").getAttribute("href"),/es-es_.*51d721ea.iso$/);
+    assert.match(await el("[data-card=ltsc10] .variant a").getAttribute("href"),/es-es_.*51d721ea$/);
+    await click(".families a[href='#sistemas/linux']");
+    await el("[data-card=mint]").waitFor();
+    assert.equal(await el("[data-card=win11]").count(),0);
+    await el("[data-variant=mint]").selectOption("1");
+    assert.match(await el("[data-card=mint] .download").getAttribute("href"),/xfce-64bit\.iso$/);
+    await click(".families a[href='#sistemas/testeo']");
+    await el("[data-card=hiren]").waitFor();
+    assert.ok(await el("[data-card=memtestplus]").count());
+    await click("#mainNav a[href='#descargas']");
+    await el(".families a[href='#descargas/apps']").waitFor();
+    assert.equal(await text("#count"),String(lista.filter(r=>r.direct).length));
+    for (const os of ["Windows","Linux","macOS","Arranque",""]) {
+      await el("#os").selectOption(os);
+      while (await el("#more button").count()) await act("more");
+      const descargas=await el("#results .download").evaluateAll(links=>links.map(a=>[a.dataset.track,a.href]));
+      const previstas=lista.flatMap(r=>{
+        const opciones=r.variants?.filter(v=>!os||v.os===os);
+        return opciones?.length?[r.id]:[];
+      });
+      assert.deepEqual(descargas.map(([id])=>id).sort(),previstas.sort(),os);
+      for(const [id,url] of descargas) {
+        assert.ok(lista.find(r=>r.id===id).variants.some(v=>v.direct===url&&(!os||v.os===os)),id+" "+os);
+      }
+    }
+    await el("#os").selectOption("Linux");
+    await click(".families a[href='#descargas/apps']");
+    await el("[data-card=brave]").waitFor();
+    assert.equal(await el("#os").inputValue(),"Linux");
+    assert.match(await el("[data-card=brave] .download").getAttribute("href"),/amd64\.deb$/);
+    assert.match(await el("[data-card=qbittorrent] .download").getAttribute("href"),/\.AppImage$/);
+    await shot("descargas");
+    await el("#os").selectOption("macOS");
+    assert.match(await el("[data-card=brave] .download").getAttribute("href"),/\.dmg$/);
+    assert.equal(await el('[data-card="7zip"]').count(),0);
+    await el("#os").selectOption("");
+    await click(".families a[href='#descargas']");
+    await el("[data-card=ltsc10]").waitFor();
+    await search("windows enterprise lsr");
+    assert.equal(await el("#results [data-variant]").count(),2);
+    await click("#categories a[href='#software']");
+    await click(".families a[href='#software/basicos']");
+    for (const id of ["brave","ublock","ublock-lite","qbittorrent"]) await el("[data-card="+id+"]").waitFor();
+    await el("[data-variant=brave]").selectOption("1");
+    assert.match(await el("[data-card=brave] .download").getAttribute("href"),/Arm64\.exe$/);
+    await click("[data-card=brave] .title");
+    assert.equal(await el("#modal [data-variant=brave]").inputValue(),"1");
+    await el("#modal [data-variant=brave]").selectOption("2");
+    await act("close");
+    assert.match(await el("[data-card=brave] .download").getAttribute("href"),/\.deb$/);
+    await search("Brave macOS");
+    assert.match(await el("[data-card=brave] .download").getAttribute("href"),/\.dmg$/);
+    await page.goto(site+"#guia/datos");
+    await el("#reader [data-variant=photorec]").selectOption("2");
+    assert.match(await el("[data-tool=photorec] .download").getAttribute("href"),/linux26-x86_64\.tar\.bz2$/);
+    await click("#guideWork [data-id=photorec]");
+    assert.equal(await el("#modal [data-variant=photorec]").inputValue(),"2");
+    await act("close");
+    await noOverflow();
+    await click("#mainNav a[href='#inicio']");
+    await el(".network").waitFor();
     assert.equal(await el(".quick").count(),3);
     for(const id of ["meter","packetloss","cloudflare"]) {
       const quick=el('.quick[data-track="'+id+'"]');
@@ -90,6 +157,9 @@ async function run() {
     await act("close");
     await click("#mainNav a[href='#inicio']");
     await click(".network a[href='#guia/wifi']");
+    await el(".thread").waitFor();
+    assert.ok(await el("#modal").isHidden());
+    assert.match(await text(".case"),/videollamadas/);
     await el("#answer").selectOption("1");
     assert.match(await text("#nextStep"),/DHCP/);
     await click("#compare summary");
@@ -103,11 +173,14 @@ async function run() {
     assert.match(await page.evaluate(()=>window.copied),/\+12,5 ms/);
     await act("restart");
     assert.equal(await el("#samples [name=wifi0]").inputValue(),"");
-    await act("close");
+    await click(".reader-bar a");
+    await el(".network").waitFor();
     await page.keyboard.press("Control+k");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"buscar");
     await search("no arranca windows");
     await click(".suggestion");
+    await el(".thread").waitFor();
+    await shot("lectura");
     await el("#answer").selectOption("3");
     assert.ok(await el("#guideWork").isHidden());
     await act("summary");
@@ -135,7 +208,7 @@ async function run() {
     await el("#type").selectOption("direct");
     assert.equal(await text("#count"),String(lista.filter(r=>r.direct).length));
     await el("#os").selectOption("Linux");
-    assert.equal(await text("#count"),String(lista.filter(r=>r.direct && r.os.includes("Linux")).length));
+    assert.equal(await text("#count"),String(lista.filter(r=>r.variants?.some(v=>v.os==="Linux")).length));
     await act("resetFilters");
     await act("filters");
     await act("list");
@@ -204,7 +277,7 @@ async function run() {
       await page.setViewportSize({width,height:800});
       await noOverflow();
       const overlap=await page.evaluate(()=>[...document.querySelectorAll(".card-foot")].filter(n=>n.scrollWidth>n.clientWidth+1).length);
-      if (overlap) console.log(width,overlap,"pies desbordados");
+      assert.equal(overlap,0,"botones de acceso a "+width+" px");
     }
     await page.setViewportSize({width:390,height:844});
     await page.evaluate(()=>scrollTo(0,0));
@@ -212,14 +285,26 @@ async function run() {
     await click("#mobile [data-do=menu]");
     await click('a[href="#guias"]');
     await click('a[href="#guia/migrar"]');
-    await click("li:first-child label");
+    await el("#reader .reply").waitFor();
     await noOverflow();
     await shot("guia-movil");
-    await act("close");
+    await click(".reader-bar a");
+    await el(".guides").waitFor();
     await click("#mobile [data-do=menu]");
     await click('a[href="#licencias"]');
     await el("[data-card=mas]").waitFor();
     assert.ok(await el("[data-card=mas] .go").count());
+    await page.goto(site+"#sistemas/windows");
+    await el("[data-variant=ltsc10]").waitFor();
+    await shot("windows-movil");
+    for (const width of [390,320,850,1040,1366]) {
+      await page.setViewportSize({width,height:800});
+      await noOverflow();
+      await act("list");
+      await noOverflow();
+      await act("grid");
+    }
+    await page.setViewportSize({width:320,height:800});
     await page.context().setOffline(true);
     for (const file of ["index.html","dist/TecnoKit.html"]) {
       await page.goto(pathToFileURL(path.resolve(file)).href);
@@ -230,6 +315,7 @@ async function run() {
       await search("sin wifi");
       await click(".suggestion");
       await el("#answer").selectOption("2");
+      assert.ok(await el(".author img").evaluate(img=>img.complete && img.naturalWidth>0));
       assert.match(await text("#nextStep"),/DNS/);
       await click("#compare summary");
       await noOverflow();
@@ -237,7 +323,7 @@ async function run() {
       assert.match(await page.evaluate(()=>window.copied),/Pendiente/);
       assert.equal(await el("[data-do=share]").count(),0);
       await noOverflow();
-      await act("close");
+      await click(".reader-bar a");
       await page.goto(pathToFileURL(path.resolve(file)).href+"#probar/copia");
       await el("#calc [name=a]").fill("1,5");
       await el("#calc [name=b]").fill("10");
@@ -246,7 +332,7 @@ async function run() {
       await noOverflow();
     }
     assert.deepEqual(errors,[]);
-    console.log("OK. Red, pruebas locales, decisiones, foro simulado, navegación, filtros, preferencias, copia, modo cliente, anchos 320 a 1920 y apertura sin red.");
+    console.log("OK. Descargas por plataforma, guías, red, pruebas locales, foro simulado, navegación, filtros, preferencias, copia, modo cliente, anchos 320 a 1920 y apertura sin red.");
   } finally { await browser.close(); }
 }
 run().then(()=>process.exit(0),err=>{console.error(err);process.exit(1);});
