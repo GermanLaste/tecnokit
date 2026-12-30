@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#325bf6">
+  <meta name="description" content="Biblioteca de recursos para técnicos de PC. Buscá por síntoma, descargá herramientas y seguí guías de diagnóstico paso a paso.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>TecnoKit · Biblioteca técnica</title>
+  <link rel="icon" href="assets/tecnokit.svg">
+  <link rel="stylesheet" href="src/estilos.css">
+  <script defer src="src/iconos.js"></script>
+  <script defer src="src/catalogo.js"></script>
+  <script defer src="src/guias.js"></script>
+  <script defer src="src/busqueda.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#buscar">Saltar al buscador</a>
+  <header id="mobile">
+    <button data-do="menu" class="icon-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+    <a href="#inicio" class="brand"><img src="assets/tecnokit.svg" alt="">TecnoKit</a>
+    <button data-do="add" class="icon-btn primary" aria-label="Agregar recurso"><i data-icon="plus"></i></button>
+  </header>
+  <div id="overlay" hidden data-do="menu"></div>
+  <aside id="sidebar" aria-label="Biblioteca">
+    <div class="side-head">
+      <a href="#inicio" class="brand"><img src="assets/tecnokit.svg" alt="">TecnoKit</a>
+      <button data-do="menu" class="icon-btn" aria-label="Cerrar menú"><i data-icon="x"></i></button>
+    </div>
+    <nav aria-label="Secciones">
+      <div id="mainNav"></div>
+      <button class="caption" data-do="categories" aria-controls="categories" aria-expanded="true">Categorías <i data-icon="chevron-down"></i></button>
+      <div id="categories"></div>
+    </nav>
+    <div class="side-end">
+      <button class="btn primary" data-do="add"><i data-icon="plus"></i> Agregar recurso</button>
+      <div class="side-settings">
+        <button data-do="settings"><i data-icon="settings"></i>Ajustes</button>
+        <button class="icon-btn" data-do="theme" aria-label="Cambiar tema"></button>
+      </div>
+    </div>
+  </aside>
+  <main id="app">
+    <div class="wrap">
+      <section class="hero" aria-label="Búsqueda">
+        <img class="hero-art" src="assets/taller.svg" alt="">
+        <h1>Biblioteca técnica</h1>
+        <p>Herramientas, descargas y guías para reparar equipos.</p>
+        <div class="search" role="search">
+          <i data-icon="search"></i>
+          <input id="buscar" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar recursos o fallas" placeholder="Buscar herramientas, fallas o categorías…">
+          <kbd>Ctrl K</kbd>
+          <button class="icon-btn" data-do="clear" hidden aria-label="Borrar búsqueda"><i data-icon="x"></i></button>
+        </div>
+      </section>
+      <div class="toolbar">
+        <h2><span id="heading">Todos los recursos</span> <span id="count" aria-live="polite"></span></h2>
+        <div class="actions">
+          <button class="btn" id="filters" data-do="filters" aria-expanded="false" aria-controls="filterBox"><i data-icon="sliders-horizontal"></i>Filtros<span id="filterNumber"></span></button>
+          <div class="views" role="group" aria-label="Vista de resultados">
+            <button class="icon-btn" aria-label="Vista de cuadrícula" title="Vista de cuadrícula" data-do="grid"><i data-icon="layout-grid"></i></button>
+            <button class="icon-btn" aria-label="Vista de lista" title="Vista de lista" data-do="list"><i data-icon="list"></i></button>
+          </div>
+        </div>
+      </div>
+      <section id="filterBox" hidden aria-label="Filtros">
+        <label>Sistema<select id="os"><option value="">Todos</option><option>Windows</option><option>Linux</option><option>macOS</option><option value="Arranque">Arranque desde USB</option></select></label>
+        <label>Acceso<select id="type"><option value="">Todos</option><option value="direct">Descarga directa</option><option value="site">Sitio web</option><option value="personal">Mis recursos</option></select></label>
+        <label>Orden<select id="sort"><option value="">Predeterminado</option><option value="az">Nombre de A a Z</option><option value="za">Nombre de Z a A</option></select></label>
+        <button class="text-btn" data-do="resetFilters">Limpiar filtros</button>
+      </section>
+      <div id="context"></div>
+      <div id="results"></div>
+      <div id="more"></div>
+      <footer>TecnoKit <span>·</span> <button data-do="about">Fuentes y uso responsable</button><span>·</span><button data-do="up">Volver arriba ↑</button></footer>
+    </div>
+  </main>
+  <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+  <div id="notice" role="status"></div>
+  <noscript>Para usar el buscador y las guías, activá JavaScript en tu navegador.</noscript>
+</body>
+</html>

@@ -24,6 +24,7 @@ node_modules/
 coverage/
 dist/
 /build/
+.vercel/
 *.log
 .DS_Store
 Thumbs.db

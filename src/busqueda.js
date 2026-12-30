@@ -1,0 +1,53 @@
+const biblioteca = (() => {
+  function normalizar(value) {
+    return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/wi[ -]fi/g, "wifi").replace(/hiren['’]s/g, "hirens")
+      .replace(/[^a-z0-9+#]+/g, " ").trim();
+  }
+  const palabrasVacias = new Set("la las lo los el a en de del al un una con para que mi me se hay da puedo quiero como por y tengo anda esta".split(" "));
+  function terminos(query) {
+    const words = normalizar(query).split(" ");
+    const useful = words.filter(s => !palabrasVacias.has(s));
+    return useful.length ? useful : words;
+  }
+  function puntaje(item, words, category = "") {
+    const title = normalizar(item.title);
+    const index = normalizar([title, item.tags, item.desc, item.os, category].join(" "));
+    const compact = index.replaceAll(" ", "");
+    let score = 1;
+    if (words.length>1 && index.includes(words.join(" "))) score += 5;
+    if (title.includes(words.join(" "))) score += 6;
+    for (const word of words) {
+      if ((word==="no" || /^\d+$/.test(word)) && !index.split(" ").includes(word)) return 0;
+      if (title === word) score += 10;
+      else if (title.includes(word)) score += 4;
+      else if (index.includes(word)) score += 2;
+      else if (word.length < 4 || !compact.includes(word)) return 0;
+    }
+    return score;
+  }
+  function buscar(items, query, categorias = {}) {
+    if (!query.trim()) return items;
+    const words = terminos(query);
+    return items.map(item => ({item,score:puntaje(item, words, categorias[item.cat]?.[0])}))
+      .filter(entry => entry.score).sort((a,b) => b.score - a.score).map(entry => entry.item);
+  }
+  function enlace(raw) {
+    try {
+      const url = new URL(raw);
+      if (!["https:","http:"].includes(url.protocol) || url.username || url.password) return "";
+      return url.href;
+    } catch { return ""; }
+  }
+  function personal(input, categorias) {
+    if (!input || typeof input !== "object" || typeof input.id !== "string" || !/^local-[a-z0-9-]{4,64}$/.test(input.id)
+        || typeof input.title !== "string" || !input.title.trim() || input.title.length > 80
+        || typeof input.desc !== "string" || input.desc.length > 220 || !Object.hasOwn(categorias, input.cat)
+        || typeof input.url !== "string" || input.url.length > 2048 || !enlace(input.url)
+        || !["Windows","Linux","macOS","Arranque","Windows Linux macOS"].includes(input.os)) return null;
+    return { id:input.id, cat:input.cat, url:enlace(input.url), title:input.title.trim(),
+      desc:input.desc.trim(), os:input.os, custom:true };
+  }
+  return {buscar, enlace, personal};
+})();
+if (typeof module !== "undefined") module.exports = biblioteca;

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node --test && node preparar-web.js",
+  "outputDirectory": "dist/web"
+}

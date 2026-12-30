@@ -1,0 +1,23 @@
+TecnoKit · Recursos gráficos
+
+El dibujo del taller y la marca TecnoKit son originales de este proyecto.
+Los nombres, marcas e íconos de los productos identifican los sitios enlazados y pertenecen a sus titulares. No se incluye software de terceros para instalar.
+
+Tipografías
+Inter, de Rasmus Andersson y colaboradores
+https://fontsource.org/fonts/inter · Inter.txt
+Space Grotesk, de Florian Karsten y colaboradores
+https://fontsource.org/fonts/space-grotesk · SpaceGrotesk.txt
+
+Íconos
+Lucide · https://lucide.dev · Lucide.txt
+Simple Icons · https://simpleicons.org · SimpleIcons.txt
+Los archivos de licencia se distribuyen en este directorio y en la versión portátil.
+
+Imágenes de referencia de los productos
+Rufus https://rufus.ie/pics/rufus-128.png
+Ventoy https://www.ventoy.net/static/img/ventoy.png
+Hiren’s BootCD PE https://www.hirensbootcd.org/apple-touch-icon.png
+CPU-Z https://www.cpuid.com/medias/images/softwares/cpu-z.png
+TestDisk https://www.cgsecurity.org/mw/images/Testdisk_64x64.png
+7-Zip https://www.7-zip.org/7ziplogo.png
