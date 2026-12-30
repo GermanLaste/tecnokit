@@ -11,12 +11,20 @@ El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha, el tipo de 
 - **Notebooks y periféricos.** Se enlazan buscadores del fabricante para seleccionar el modelo y guías específicas de [diagnóstico de Apple](https://support.apple.com/es-es/102550), [fallos de alimentación en Dell](https://www.dell.com/support/contents/es-es/article/product-support/self-support-knowledgebase/fix-common-issues/no-power), [unidades que no aparecen durante la instalación](https://rog.asus.com/es/support/faq/1044458/) y [baterías hinchadas](https://www.ifixit.com/Wiki/What_to_do_with_a_swollen_battery).
 - **Seguridad y diagnóstico de Windows.** Las fichas remiten, entre otros, a [Sysinternals](https://learn.microsoft.com/es-es/sysinternals/downloads/sysinternals-suite/), [Safety Scanner](https://learn.microsoft.com/es-es/defender-endpoint/safety-scanner-download) y [No More Ransom](https://www.nomoreransom.org/es/index.html).
 
+## Pruebas de red y herramientas abiertas
+
+Los tres accesos de la portada se comprobaron en Edge con un perfil temporal. Se verificaron el destino y la interfaz de inicio, sin ejecutar una medición completa. [Meter.net](https://www.meter.net/ping-test/) usa WebSockets para observar la latencia hasta un servidor. [Packet Loss Test](https://packetlosstest.com/) mide pérdida y variación mediante WebRTC. [Cloudflare](https://speed.cloudflare.com/) muestra latencia, variación y pérdida, y advierte sobre un consumo de hasta 200 MB. En el control automatizado se bloquearon sus transferencias de prueba.
+
+Las fichas de código abierto incluyen el repositorio y la licencia principal declarada por cada proyecto. Se incorporaron [GSmartControl](https://github.com/ashaduri/gsmartcontrol), [Libre Hardware Monitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor), [F3](https://github.com/AltraMayor/f3), [Czkawka](https://github.com/qarmin/czkawka), [restic](https://github.com/restic/restic), [dust](https://github.com/bootandy/dust), [iPerf3](https://github.com/esnet/iperf), [LocalSend](https://github.com/localsend/localsend), [Syncthing](https://github.com/syncthing/syncthing) y [ShareX](https://github.com/ShareX/ShareX). Consultá los avisos específicos de cada versión y sus componentes antes de redistribuirla.
+
+Para diagnóstico se consultaron también las guías de [Wi-Fi de Microsoft](https://support.microsoft.com/es-es/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows), [configuración de inicio](https://support.microsoft.com/es-es/windows/experience/startup-boot/windows-startup-settings) y [respuesta a ransomware de CISA](https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf). Las pruebas de escritura de F3 se reservan para medios vacíos y prescindibles.
+
 ## Control de la entrega del 30 de diciembre de 2026
 
 | Destino | Resultado |
 | --- | --- |
 | 17 descargas directas | Las 17 respondieron 200 con tipo de archivo binario o ZIP. |
-| 127 páginas de referencia | 104 respondieron 200 a la consulta HTTP y otras 11 respondieron 200 en Edge. |
+| 139 páginas de referencia | 119 respondieron 200 a la consulta HTTP y otras 8 respondieron 200 en Edge. |
 | 12 páginas sin confirmación local | Nueve devolvieron 403 en Edge y tres no se pudieron confirmar por otros errores de red o del sitio. |
 
 Las nueve con 403 fueron HWiNFO, Gigabyte, Lenovo, MSI, Kingston, PCPartPicker y las tres páginas de Dell. Las otras tres fueron Brother, AMD y Acer. En estos casos la disponibilidad puede variar por red, región o navegador.

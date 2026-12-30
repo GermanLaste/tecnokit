@@ -28,10 +28,84 @@ async function run() {
     });
     await page.goto(site);
     assert.equal(await text("#count"),String(lista.length));
+    await page.evaluate(()=>document.fonts.ready);
+    await shot("biblioteca");
+    assert.equal(await el(".quick").count(),3);
+    for(const id of ["meter","packetloss","cloudflare"]) {
+      const quick=el('.quick[data-track="'+id+'"]');
+      assert.equal(await quick.getAttribute("href"),lista.find(r=>r.id===id).url);
+      assert.equal(await quick.getAttribute("target"),"_blank");
+    }
+    await act("openCode");
+    assert.equal(await text("#count"),String(lista.filter(r=>r.code).length));
+    await click(".card:first-child .title");
+    assert.match(await text("#modal"),/Código abierto/);
+    await act("close");
+    await act("openCode");
+    await click("#mainNav a[href='#pruebas']");
+    await click("a[href='#probar/bateria']");
+    await el("#calc [name=a]").fill("50000");
+    await el("#calc [name=b]").fill("38000");
+    await click("#calc button");
+    assert.match(await text("#value"),/76 %/);
+    await act("close");
+    await click("a[href='#probar/mouse']");
+    await click("#mousePad");
+    assert.match(await text("#mouseStats"),/Izquierdo 1/);
+    await act("close");
+    await click("a[href='#probar/pantalla']");
+    await click("#startPanel");
+    for(let i=0;i<6;i++) await click("#colorPanel");
+    assert.ok(await el("#colorPanel").isHidden());
+    await act("close");
+    await click("#mainNav a[href='#trucos']");
+    assert.equal(await el("article.tip").count(),10);
+    await click("#mainNav a[href='#comunidad']");
+    await act("propose");
+    await el("[name=titulo]").fill("Prueba local");
+    await el("[name=uso]").fill("Probado en el taller");
+    await el("[name=credito]").fill("Alias del taller");
+    await el("[name=fuente]").fill("https://example.org/");
+    await click("#proposal .primary");
+    await click("#copyDraft");
+    assert.match(await page.evaluate(()=>window.copied),/Alias del taller/);
+    assert.equal(await el("#sendDraft").count(),0);
+    await act("close");
+    await page.route("https://api.github.com/repos/**",route=>route.fulfill({json:[
+      {number:3,title:"Último",comments:1},{number:2,title:"<img src=x>",reactions:{"+1":4}},
+      {number:4,title:"Cambio",pull_request:{}}
+    ],headers:{"access-control-allow-origin":"*"}}));
+    await act("loadTopics");
+    await el(".topic").first().waitFor();
+    assert.equal(await el(".topic").count(),2);
+    await el("#orderTopics").selectOption("votes");
+    assert.equal(await text(".topic:first-child strong"),"<img src=x>");
+    assert.equal(await el(".topic img").count(),0);
+    await act("propose");
+    await el("[name=tipo]").selectOption("Truco");
+    await el("[name=titulo]").fill("Prueba sin envío");
+    await el("[name=uso]").fill("Prueba en otro puerto");
+    await click("#proposal > .primary");
+    assert.match(await el("#sendDraft").getAttribute("href"),/^https:\/\/github.com\/GermanLaste\/tecnokit\/issues\/new\?title=/);
+    await act("close");
+    await click("#mainNav a[href='#inicio']");
+    await click(".network a[href='#guia/wifi']");
+    await el("#answer").selectOption("1");
+    assert.match(await text("#nextStep"),/DHCP/);
+    await act("summary");
+    assert.match(await page.evaluate(()=>window.copied),/169.254/);
+    await shot("guia-red");
+    await act("close");
     await page.keyboard.press("Control+k");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"buscar");
     await search("no arranca windows");
     await click(".suggestion");
+    await el("#answer").selectOption("3");
+    assert.ok(await el("#guideWork").isHidden());
+    await act("summary");
+    assert.doesNotMatch(await page.evaluate(()=>window.copied),/Pendiente/);
+    await act("restart");
+    assert.ok(await el("#guideWork").isVisible());
     await click("li:first-child label");
     assert.equal(await text(".progress span"),"1 de 4 pasos");
     await act("share");
@@ -126,6 +200,7 @@ async function run() {
     }
     await page.setViewportSize({width:390,height:844});
     await page.evaluate(()=>scrollTo(0,0));
+    await shot("portada-movil");
     await click("#mobile [data-do=menu]");
     await click('a[href="#guias"]');
     await click('a[href="#guia/migrar"]');
@@ -146,13 +221,22 @@ async function run() {
       assert.equal(await text("#count"),"1");
       await search("sin wifi");
       await click(".suggestion");
+      await el("#answer").selectOption("2");
+      assert.match(await text("#nextStep"),/DNS/);
       await act("summary");
       assert.match(await page.evaluate(()=>window.copied),/Pendiente/);
       assert.equal(await el("[data-do=share]").count(),0);
       await noOverflow();
+      await act("close");
+      await page.goto(pathToFileURL(path.resolve(file)).href+"#probar/copia");
+      await el("#calc [name=a]").fill("1,5");
+      await el("#calc [name=b]").fill("10");
+      await click("#calc button");
+      assert.match(await text("#value"),/2 min 30 s/);
+      await noOverflow();
     }
     assert.deepEqual(errors,[]);
-    console.log("OK. Navegación, guías, enlaces, filtros, preferencias, copia, modo cliente, anchos 320 a 1920 y apertura sin red.");
+    console.log("OK. Red, pruebas locales, decisiones, foro simulado, navegación, filtros, preferencias, copia, modo cliente, anchos 320 a 1920 y apertura sin red.");
   } finally { await browser.close(); }
 }
 run().then(()=>process.exit(0),err=>{console.error(err);process.exit(1);});

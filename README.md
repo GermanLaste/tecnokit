@@ -1,62 +1,66 @@
 # TecnoKit
 
-Biblioteca técnica en español con 127 recursos, 12 categorías, 17 guías de diagnóstico y 17 enlaces directos a archivos. Funciona como sitio estático, sin servidor de datos, cuentas ni instalación.
+**Una caja de herramientas en español para reparar PC.** Buscá el síntoma, elegí qué probar y llevate un resumen de lo que hiciste. Podés usarla en el taller, en la computadora del cliente o desde un pendrive.
 
-## Abrir y usar
+[**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) · [Pruebas sin instalar](https://tecnokit-pi.vercel.app/#pruebas) · [Proponer un aporte](CONTRIBUTING.md)
 
-- [Abrí TecnoKit en Vercel](https://tecnokit-pi.vercel.app/) o guardá el acceso directo al [modo cliente](https://tecnokit-pi.vercel.app/?cliente) para los equipos del taller.
-- Abrí [index.html](index.html) con doble clic. Conservá `src/` y `assets/` junto al archivo.
-- Para llevarla en un pendrive copiá solo `dist/TecnoKit.html`. El catálogo, los filtros y las guías funcionan sin conexión. Se necesita Internet para consultar sitios, buscar en Internet Archive o descargar archivos.
-- Usá **Ctrl + K** o **/** para enfocar el buscador. Probá «no arranca Windows», «sin wifi», «clonar disco» o «mass activation». La búsqueda se limita a la sección seleccionada.
-- Hacé clic en el título para consultar la ficha, el origen y los avisos. **Descargar** apunta a un archivo y **Abrir sitio** permite elegir versión o consultar documentación. La ficha de Internet Archive incluye un buscador de software.
-- En **Guías por falla**, marcá los pasos y copiá el resumen. El progreso se conserva en la página hasta recargarla. **Copiar enlace** está disponible al servir la web por HTTP o HTTPS. Un enlace local solo funciona en la máquina que sirve el sitio.
-- Desde **Ajustes** podés exportar e importar un JSON de favoritos y recursos propios. La importación conserva los registros actuales si coincide el identificador. La copia no incluye actividad reciente.
-- Para usar una PC ajena, abrí **Ajustes → Abrir en modo cliente** o agregá `?cliente` a la URL. Esa sesión no lee ni escribe en el almacenamiento de TecnoKit. Al recargar pierde los cambios. El navegador puede conservar el historial y las descargas.
+![TecnoKit con accesos a pruebas de red, recursos de diagnóstico y filtro de código abierto](docs/biblioteca.png)
 
-La persistencia depende del navegador, el perfil y la dirección. Exportá tus enlaces antes de mover el archivo, publicar el sitio o cambiar de navegador. No se sincronizan entre equipos.
+## Probalo con una falla
 
-## Preparar la entrega
+> «Las videollamadas se cortan, pero el test de velocidad da bien».
 
-Con Node.js 20 y PowerShell 7, desde la carpeta del proyecto, ejecutá el comando que corresponda.
+1. Abrí la [guía de conexión](https://tecnokit-pi.vercel.app/#guia/wifi) y elegí qué observás en el adaptador activo.
+2. Compará [ping y variación](https://www.meter.net/ping-test/) y [pérdida de paquetes](https://packetlosstest.com/) por cable y Wi-Fi. Repetí cada prueba con el mismo servidor y los mismos ajustes.
+3. Si el problema aparece al subir archivos, revisá la [latencia bajo carga](https://speed.cloudflare.com/). Pedí permiso antes de abrir esa prueba. Puede empezar sola y consumir hasta 200 MB.
+4. Repetí la llamada desde el puesto habitual. Marcá los pasos realizados y copiá el resumen en la orden de trabajo.
+
+La portada enlaza las pruebas externas en otra pestaña. Abrir TecnoKit no inicia mediciones. La latencia hasta un servidor de prueba no identifica por sí sola dónde está la falla.
+
+## Qué hay adentro
+
+| Para qué | Dónde empezar |
+| --- | --- |
+| Orientar el diagnóstico | [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) con decisiones, alertas, pasos y enlaces. Probá «no arranca Windows» o «no detecta el SSD». |
+| Elegir software | 139 recursos en 12 categorías. El filtro **Código abierto** reúne 19 fichas con enlace al código y licencia identificada. |
+| Probar sin instalar | [Pantalla](https://tecnokit-pi.vercel.app/#probar/pantalla), [mouse](https://tecnokit-pi.vercel.app/#probar/mouse), [capacidad de batería](https://tecnokit-pi.vercel.app/#probar/bateria) y [tiempo de copia](https://tecnokit-pi.vercel.app/#probar/copia). Estas cuatro herramientas funcionan sin red. |
+| Contrastar una sospecha | [10 trucos de taller](https://tecnokit-pi.vercel.app/#trucos), desde detectar un lector de SD defectuoso hasta probar si un SSD clonado realmente arranca solo. |
+
+Usá **Ctrl + K** o **/** para buscar dentro de la sección. Abrí el título de una ficha para ver la fuente y las precauciones. **Descargar** apunta a un archivo externo. Revisá versión, firma y licencia antes de usarlo. [Fuentes y alcance del control](docs/FUENTES.md).
+
+## En la PC del cliente
+
+- Con [modo cliente](https://tecnokit-pi.vercel.app/?cliente) la aplicación no lee ni escribe la biblioteca del navegador. Al recargar se pierden los cambios. El navegador puede conservar su propio historial y las descargas.
+- En modo normal, favoritos, recientes, preferencias y recursos personales se guardan en el navegador. **Ajustes** permite exportar e importar favoritos y enlaces propios en JSON. La importación respeta los IDs existentes.
+- Las marcas y respuestas de las guías duran hasta recargar. Compartir el enlace de una guía solo incluye su identificador. El resumen copiado sí incluye tus observaciones.
+- El HTML portátil incluye el catálogo, las guías y las pruebas locales. Las páginas de terceros, las descargas y el foro requieren Internet.
+
+## Compartir experiencia
+
+**Guardar recurso** agrega un enlace personal. Para recomendarlo al resto, entrá en [Comunidad](https://tecnokit-pi.vercel.app/#comunidad). Podés preparar una propuesta con fuente, resultado y crédito, y copiarla sin enviarla.
+
+**Consultar foro** pide los temas públicos de GitHub sin usar credenciales. Mientras el repositorio sea privado solo podrás preparar borradores. Con Issues públicos podrás ordenar temas por votos, comentarios o fecha y abrir GitHub para publicar con tu cuenta. La incorporación al catálogo requiere revisión.
+
+[Cómo contribuir y dar crédito](CONTRIBUTING.md) · [Créditos gráficos](assets/licencias/index.txt) · [Presentación del proyecto](docs/PORTFOLIO.md)
+
+## Ejecutar y verificar
+
+Abrí [index.html](index.html) con doble clic, junto con `src/` y `assets/`. Para servirlo por HTTP, usá Node.js 20 desde la raíz.
 
 ```powershell
 node servidor.js
 ```
 
-Sirve una vista previa en [127.0.0.1](http://127.0.0.1:4173/) solo para este equipo. Cerrala con Ctrl + C.
+Abrí [127.0.0.1:4173](http://127.0.0.1:4173/) y cerrá el servidor con Ctrl + C. La aplicación usa HTML, CSS y JavaScript sin dependencias externas en ejecución.
 
-```powershell
-node portatil.js
-./empaquetar.ps1
-```
+| Comando | Resultado |
+| --- | --- |
+| `node --test` | Comprueba catálogo, búsqueda, decisiones, cálculos, propuestas y archivos de publicación. |
+| `node portatil.js` | Genera `dist/TecnoKit.html` para llevar en un USB. |
+| `./empaquetar.ps1` | Regenera el HTML y crea `dist/TecnoKit-web.zip` con los archivos de [publicos.json](publicos.json) verificados. Requiere PowerShell 7. |
+| `node --test && node preparar-web.js` | Ejecuta la preparación de [Vercel](vercel.json) en `dist/web/`. |
 
-El primer comando genera únicamente el HTML. El segundo lo regenera y crea `dist/TecnoKit-web.zip`, con 22 archivos públicos verificados contra los originales.
-
-## Publicación automática en Vercel
-
-El [proyecto tecnokit](https://vercel.com/germanlastes-projects/tecnokit) está conectado al [repositorio privado de GitHub](https://github.com/GermanLaste/tecnokit). Cada push a `main`, incluida la fusión de una solicitud de cambios, inicia una publicación en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Si trabajás en otra rama, Vercel genera una vista previa. Los archivos que solo cambian en tu equipo siguen siendo locales.
-
-Después de crear un commit en `main`, alcanza con ejecutar lo siguiente desde esta carpeta.
-
-```powershell
-git push origin main
-```
-
-[vercel.json](vercel.json) ejecuta las pruebas y prepara `dist/web/` desde [publicos.json](publicos.json). El ZIP usa esa misma lista. Si falla la preparación, la última versión publicada sigue en línea. Consultá el resultado en [Deployments](https://vercel.com/germanlastes-projects/tecnokit/deployments).
-
-Para comprobar la preparación localmente, usá el mismo comando que ejecuta Vercel.
-
-```powershell
-node --test && node preparar-web.js
-```
-
-## Comprobaciones
-
-```powershell
-node --test
-```
-
-Prueba la integridad del catálogo, las referencias de las guías, las búsquedas y la validación de enlaces personales.
+### Pruebas opcionales en Edge
 
 ```powershell
 npm install --prefix build --ignore-scripts --no-audit --no-fund playwright-core
@@ -64,17 +68,19 @@ node portatil.js
 node tests/navegador.js
 ```
 
-La prueba opcional usa Edge instalado, un perfil aislado y el puerto local 4181. Comprueba las funciones, el diseño adaptable y la apertura sin conexión. Escribe capturas y un JSON ficticio en `build/`.
+El recorrido usa Edge instalado, un perfil temporal, datos de foro simulados y el puerto local 4181. Las capturas quedan en `build/`.
+
+Con Internet, comprobá la interfaz de los tres tests de red y las respuestas de los destinos del catálogo. El segundo comando requiere PowerShell 7, curl.exe y la carpeta `build/`.
 
 ```powershell
+node tests/pruebas-red.js
 ./tests/enlaces.ps1 | Export-Csv build/estado-final.csv -NoTypeInformation
 ```
 
-El control de enlaces requiere acceso a Internet, PowerShell 7, Node.js, curl.exe y la carpeta `build/` que crea el paso anterior. Solo consulta destinos públicos. No instala programas. Una respuesta 403 o 429 puede deberse al bloqueo de comprobaciones automáticas. [Ver el control de fuentes](docs/FUENTES.md).
+### Publicación
 
-## Mantenimiento
+La integración con Vercel publica los cambios enviados a `main` en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Los cambios locales no llegan a la web hasta subirlos. El sitio puede estar publicado aunque el repositorio sea privado.
 
-- [Catálogo](src/catalogo.js) agrupa los enlaces por tarea. Cada ID debe permanecer estable porque identifica favoritos y referencias de las guías. Revisá los enlaces a versiones específicas antes de redistribuir el paquete.
-- [Guías](src/guias.js) contiene los pasos y sus recursos. [Búsqueda](src/busqueda.js) reúne la normalización y la validación de datos propios.
-- [Aplicación](src/app.js), [estilos](src/estilos.css) e [íconos](src/iconos.js) se sirven sin dependencias externas. Si agregás archivos públicos, incluilos en [publicos.json](publicos.json) y revisá la [variante portátil](portatil.js).
-- [Créditos gráficos](assets/licencias/index.txt) y [presentación para portfolio](docs/PORTFOLIO.md).
+```powershell
+git push origin main
+```

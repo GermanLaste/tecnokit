@@ -16,7 +16,7 @@ const biblioteca = (() => {
     const compact = index.replaceAll(" ", "");
     let score = 1;
     if (words.length>1 && index.includes(words.join(" "))) score += 5;
-    if (title.includes(words.join(" "))) score += 6;
+    if (terminos(title).join(" ").includes(words.join(" "))) score += 6;
     for (const word of words) {
       if ((word==="no" || /^\d+$/.test(word)) && !index.split(" ").includes(word)) return 0;
       if (title === word) score += 10;

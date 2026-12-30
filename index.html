@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#325bf6">
   <meta name="description" content="Biblioteca de recursos para técnicos de PC. Buscá por síntoma, descargá herramientas y seguí guías de diagnóstico paso a paso.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com/repos/">
   <title>TecnoKit · Biblioteca técnica</title>
   <link rel="icon" href="assets/tecnokit.svg">
   <link rel="stylesheet" href="src/estilos.css">
@@ -14,6 +14,9 @@
   <script defer src="src/catalogo.js"></script>
   <script defer src="src/guias.js"></script>
   <script defer src="src/busqueda.js"></script>
+  <script defer src="src/taller.js"></script>
+  <script defer src="src/comunidad.js"></script>
+  <script defer src="src/paneles.js"></script>
   <script defer src="src/app.js"></script>
 </head>
 <body>
@@ -35,7 +38,7 @@
       <div id="categories"></div>
     </nav>
     <div class="side-end">
-      <button class="btn primary" data-do="add"><i data-icon="plus"></i> Agregar recurso</button>
+      <button class="btn primary" data-do="add"><i data-icon="plus"></i> Guardar recurso</button>
       <div class="side-settings">
         <button data-do="settings"><i data-icon="settings"></i>Ajustes</button>
         <button class="icon-btn" data-do="theme" aria-label="Cambiar tema"></button>
@@ -47,7 +50,7 @@
       <section class="hero" aria-label="Búsqueda">
         <img class="hero-art" src="assets/taller.svg" alt="">
         <h1>Biblioteca técnica</h1>
-        <p>Herramientas, descargas y guías para reparar equipos.</p>
+        <p>Buscá una falla, elegí una prueba y verificá el resultado.</p>
         <div class="search" role="search">
           <i data-icon="search"></i>
           <input id="buscar" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar recursos o fallas" placeholder="Buscar herramientas, fallas o categorías…">
@@ -55,9 +58,11 @@
           <button class="icon-btn" data-do="clear" hidden aria-label="Borrar búsqueda"><i data-icon="x"></i></button>
         </div>
       </section>
+      <div id="shortcuts"></div>
       <div class="toolbar">
         <h2><span id="heading">Todos los recursos</span> <span id="count" aria-live="polite"></span></h2>
         <div class="actions">
+          <button class="btn" id="openCode" data-do="openCode" aria-pressed="false"><i data-icon="code-xml"></i>Código abierto</button>
           <button class="btn" id="filters" data-do="filters" aria-expanded="false" aria-controls="filterBox"><i data-icon="sliders-horizontal"></i>Filtros<span id="filterNumber"></span></button>
           <div class="views" role="group" aria-label="Vista de resultados">
             <button class="icon-btn" aria-label="Vista de cuadrícula" title="Vista de cuadrícula" data-do="grid"><i data-icon="layout-grid"></i></button>

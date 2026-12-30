@@ -342,4 +342,94 @@ li .btn .icon{height:14px;width:14px}
   .hero-art{width:31%}
   .hero p{max-width:76%}
 }
+/* Accesos de taller y selección por tarea */
+.network{margin-top:24px}
+.section-head,.quick,.tip header{display:flex;align-items:center;gap:10px}
+.section-head{justify-content:space-between}
+.section-head .text-btn{font-size:13px;white-space:nowrap}
+.section-head .icon,.quick>.icon{width:16px;height:16px}
+.network h2{font-size:18px;letter-spacing:-.5px}
+.quick-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.quick,.tip,.shortcut{background:var(--paper);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shade)}
+.quick{padding:13px 15px;font-size:14px;letter-spacing:-.22px;font-weight:640}
+.quick small,.tip small,.topic small{display:block;font-size:12px;line-height:1.45;color:var(--muted);font-weight:450;margin-top:4px}
+.quick .fallback,.tip .fallback{width:36px;height:36px;flex:none;border-radius:10px}
+.quick .fallback .icon,.tip .fallback .icon{width:20px;height:20px}
+.quick>.icon{color:var(--hint);margin-left:auto}
+.quick:hover,.shortcut:hover{color:var(--accent);border-color:var(--accent)}
+.group{grid-column:1/-1;border-top:1px solid var(--line);padding-top:21px;margin:8px 0 0}
+.group:first-child{padding-top:0;border:0;margin:0}
+.group h3{font-size:16px;letter-spacing:-.32px}
+.group p,.tip p,.topic,#topics{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:6px}
+.license{font-weight:550;color:var(--muted);font-size:11px;gap:4px;margin-top:4px;letter-spacing:0;width:fit-content}
+.license:hover{color:var(--accent);text-decoration:underline}
+.license .icon{width:14px;height:14px}
+#openCode[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--soft)}
+.grid .card p{-webkit-line-clamp:3}
+.grid.special{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tip{padding:21px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.tip p{font-size:14px}
+.tip .row{margin-top:auto;padding-top:10px}
+.tip .go{white-space:normal}
+.tip small{margin-top:3px}
+.related{margin-bottom:18px}
+.shortcut{gap:8px;padding:10px 13px;color:var(--accent);font-weight:610;font-size:13px}
+.tip .shortcut{padding:0;border:0;box-shadow:none;font-size:16px;width:fit-content}
+.tip .shortcut:hover{text-decoration:underline}
+.forum{grid-column:1/-1}
+.forum p{max-width:78ch}
+.forum select{max-width:190px}
+.topic{display:block;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.topic strong{color:var(--accent)}
+.topic:hover strong{text-decoration:underline}
+.diagnosis{margin:16px 0 12px;padding:15px;background:var(--soft);border-radius:12px}
+.diagnosis label{font-size:14px}
+.diagnosis select{max-width:100%;text-overflow:ellipsis}
+#nextStep:not(:empty){margin-top:12px;line-height:1.55;font-size:13.5px}
+#nextStep strong{display:block;color:var(--accent);margin-bottom:3px}
+#nextStep.stop strong{color:#b62139}
+.dark #nextStep.stop strong{color:#ffb4c4}
+#guideWork[hidden]+small{margin-top:16px}
+#mousePad,output:not(:empty){background:var(--soft);color:var(--ink);display:block;padding:15px;border-radius:10px;line-height:1.7;font-weight:550;white-space:pre-line}
+#mousePad{padding:40px 15px;text-align:center;cursor:crosshair;border:1px dashed var(--accent);user-select:none}
+#mouseStats{margin:15px 0;background:var(--bg)}
+dialog.testing{height:100dvh;width:100vw;max-height:none;max-width:none;overflow:hidden;border-radius:0;padding:0;border:0}
+.testing header,.testing p,.testing #startPanel{display:none}
+#colorPanel{height:100%;width:100%;outline:none}
+@media(max-height:900px) and (min-width:821px){
+  .hero{padding-block:27px}
+  .hero p{margin:8px 0 18px}
+  .network{margin-top:19px}
+  .toolbar{margin:23px 0 15px}
+}
+@media(max-width:1120px){
+  .quick{padding:11px 10px;gap:7px;font-size:13px}
+  .quick small{font-size:11px}
+  .quick .fallback{width:29px;height:31px}
+  .quick-row{gap:8px}
+  .actions{gap:7px}
+  .actions>.btn{padding-inline:10px;font-size:12.5px;gap:5px}
+}
+@media(max-width:960px) and (min-width:821px), (max-width:720px){
+  .quick-row,.grid.special{grid-template-columns:1fr}
+  .quick{padding:9px 12px;font-size:14px;gap:11px}
+  .quick small{font-size:12px;margin-top:1px}
+  .toolbar{flex-wrap:wrap}
+  .tip{padding:16px}
+  .hero-art{max-width:34%}
+}
+@media(max-width:560px){
+  .network{margin-top:20px}
+  .network h2{font-size:16px}
+  .section-head .text-btn{font-size:12px}
+  .toolbar:has(#openCode:not([hidden])) .actions{width:100%}
+  .toolbar .views{margin-left:auto}
+  .actions>.btn{font-size:12px;height:34px;padding-inline:9px}
+  .group h3{font-size:15px}
+  .group p{font-size:13px}
+  #notice{overflow-wrap:anywhere}
+  #calc .pair{grid-template-columns:1fr}
+  .diagnosis{padding:12px}
+  .diagnosis select{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

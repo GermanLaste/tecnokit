@@ -120,9 +120,14 @@ const catalogo = (() => {
   ]);
 
   grupo("redes", [
+    ["meter","Ping Test · Meter.net","Medí el tiempo de respuesta y cuánto varía entre muestras en el navegador.","www.meter.net/ping-test/",A,"pin test ping test ping alto latencia jitter lag internet wifi lento estabilidad cortes sin instalar","",
+      "Usá Start ping test. Anotá servidor, ping y jitter en ms. Repetí por cable y por Wi-Fi contra el mismo servidor. Usa WebSockets y mide hasta el servidor de prueba. El ping de consola usa otro protocolo."],
+    ["packetloss","Pérdida de paquetes · Packet Loss Test","Detectá paquetes perdidos o tardíos en una conexión con microcortes.","packetlosstest.com/",A,"perdida de paquetes microcortes se corta lag ping estabilidad internet videollamada jitter webrtc sin instalar","",
+      "Elegí un servidor cercano y repetí con los mismos ajustes. Diferenciá paquetes perdidos de los que llegaron tarde. Si WebRTC está bloqueado, la prueba puede no iniciar."],
     ["wifi", "Reparar Wi-Fi", "Diagnóstico guiado para equipos que no ven la red o se conectan sin Internet.", w+"experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows", W, "no conecta sin wifi internet se corta dns router adaptador no internet no wifi"],
     ["fast", "Fast.com", "Medí descarga, subida y latencia de la conexión desde el navegador.", "fast.com/es/", A, "velocidad speedtest internet lento ping"],
-    ["cloudflare", "Cloudflare Speed Test", "Compará latencia, variación y pérdida de paquetes de una conexión.", "speed.cloudflare.com/", A, "speedtest red lenta internet wifi ping jitter"],
+    ["cloudflare", "Cloudflare Speed Test", "Compará latencia, variación y pérdida. Puede usar hasta 200 MB al abrir.", "speed.cloudflare.com/", A, "speedtest red lenta internet wifi ping jitter latencia bajo carga bufferbloat estabilidad","",
+      "Pedí permiso antes de abrirlo, sobre todo en redes medidas. Compará la latencia en reposo con la de subida y descarga. Si empeora al subir archivos, pausá la sincronización con autorización y repetí la llamada."],
     ["tcpview", "TCPView", "Identificá qué programas locales mantienen conexiones TCP o UDP.", sys+"tcpview/", W, "sysinternals internet proceso conexiones puertos", zip+"TCPView.zip"],
     ["ping", "Diagnóstico con ping", "Guía de Microsoft para comprobar conectividad y tiempos de respuesta.", "learn.microsoft.com/es-es/windows-server/administration/windows-commands/ping", W, "latencia internet red perdida paquetes cmd"],
     ["ipconfig", "Configuración de IP", "Revisá la IP, la puerta de enlace y los servidores DNS de Windows.", "learn.microsoft.com/es-es/windows-server/administration/windows-commands/ipconfig", W, "ipconfig dhcp router internet dns cmd"],
@@ -191,9 +196,75 @@ const catalogo = (() => {
     ["virtualbox", "VirtualBox", "Creá máquinas virtuales para probar sistemas y reproducir fallas.", "www.virtualbox.org/wiki/Downloads", A, "virtualizar iso vm laboratorio"],
   ]);
 
-  const portada = ["rufus","win11","crystal","hiren","cpuz","archive","ventoy","mas","adw","hwinfo","testdisk","ninite","ubuntu","7zip","intel","ifixit","bitlocker","wifi"];
-  const indice = new Map(recursos.map(item => [item.id,item]));
-  const lista = portada.map(id => indice.get(id)).concat(recursos.filter(item => !portada.includes(item.id)));
-  return { categorias, lista };
+  // Cada referencia lleva al código del proyecto. Una ficha sin marca puede
+  // corresponder a software que todavía no revisamos.
+  const fuentes = {
+    smart:["smartmontools/smartmontools","GPL 2"],
+    memtestplus:["memtest86plus/memtest86plus","GPL 2"],
+    rescuezilla:["rescuezilla/rescuezilla","GPL 3"],
+    rufus:["pbatard/rufus","GPL 3"],
+    ventoy:["ventoy/Ventoy","GPL 3"],
+    windirstat:["windirstat/windirstat","GPL 3"],
+    uninstall:["BCUninstaller/Bulk-Crap-Uninstaller","Apache 2.0"],
+    testdisk:["cgsecurity/testdisk","GPL 2"],
+    photorec:["cgsecurity/testdisk","GPL 2"],
+  };
+  function proyecto(cat,id,title,repo,license,os,desc,tags,note) {
+    fuentes[id]=[repo,license];
+    grupo(cat,[[id,title,desc,"github.com/"+repo,os,tags,"",note]]);
+  }
+  proyecto("diagnostico","librehardware","Libre Hardware Monitor","LibreHardwareMonitor/LibreHardwareMonitor","MPL 2.0",W,
+    "Compará carga, frecuencia y temperatura cuando aparece la lentitud.","sensores calor cpu gpu ventilador voltaje",
+    "Tomá una lectura en reposo y otra al abrir la misma aplicación. Un sensor sin lectura puede no estar soportado. Si el equipo se apaga, evitá exigirlo.");
+  proyecto("datos","gsmart","GSmartControl","ashaduri/gsmartcontrol","GPL 3",A,
+    "Leé el historial SMART y los errores del disco con interfaz gráfica.","ssd hdd disco smart salud usb",
+    "Primero leé el registro. Algunos adaptadores USB ocultan SMART. Si hay cortes, ruidos o datos en riesgo, frená antes de iniciar una autoprueba.");
+  proyecto("usb","f3","F3 · Fight Flash Fraud","AltraMayor/f3","GPL 3","Linux macOS",
+    "Contrastá la capacidad anunciada de una SD o un pendrive con datos de prueba.","usb capacidad falsa tarjeta sd memoria archivos corruptos",
+    "Usá solo medios vacíos que puedas borrar. F3 escribe datos y algunas funciones destruyen particiones. Si falla, repetí con otro lector antes de culpar a la tarjeta.");
+  proyecto("datos","czkawka","Czkawka","qarmin/czkawka","MIT",A,
+    "Detectá archivos duplicados entre carpetas después de una migración.","fotos repetidas similares espacio liberar duplicados",
+    "Compará por contenido y revisá las rutas. Dos fotos parecidas pueden ser ediciones distintas. Conservá el respaldo fuera de la búsqueda.");
+  proyecto("datos","restic","restic","restic/restic","BSD de 2 cláusulas",A,
+    "Creá copias por versiones y restaurá archivos puntuales en otra carpeta.","backup respaldo instantanea terminal recuperar",
+    "Probá restaurar una carpeta con el titular antes de depender de esa copia. Acordá quién custodia la contraseña del repositorio.");
+  proyecto("datos","dust","dust","bootandy/dust","Apache 2.0",A,
+    "Ubicá las ramas que más espacio ocupan desde una terminal.","carpetas uso disco directorios espacio consola du",
+    "Compará los directorios que más crecieron con el destino de los respaldos. Una carpeta sin permisos de lectura puede quedar fuera del total.");
+  proyecto("redes","iperf","iPerf3","esnet/iperf","Tipo BSD","Linux macOS",
+    "Medí la red entre dos equipos sin depender de la velocidad de Internet.","lan wifi cable velocidad local ancho banda",
+    "Usá dos equipos autorizados en la red local. Dejá un extremo por cable y repetí la medición desde el mismo lugar. Cerrá la prueba al terminar.");
+  proyecto("redes","localsend","LocalSend","localsend/localsend","Apache 2.0",A,
+    "Pasá archivos entre equipos de la misma red sin una cuenta en la nube.","transferir lan wifi compartir celular",
+    "Confirmá el nombre del receptor con un archivo de prueba sin datos personales. En redes de invitados el aislamiento puede impedir la conexión.");
+  proyecto("redes","syncthing","Syncthing","syncthing/syncthing","MPL 2.0",A,
+    "Sincronizá carpetas entre los equipos del taller.","sincronizar transferir archivos red",
+    "Probá con una carpeta descartable. Los borrados se pueden propagar. Mantené una copia independiente y quitá los vínculos temporales al entregar.");
+  proyecto("software","sharex","ShareX","ShareX/ShareX","GPL 3",W,
+    "Documentá un error intermitente con capturas de una zona de la pantalla.","recorte captura grabar evidencia error",
+    "Con permiso del titular, elegí guardado local y desactivá la subida automática. Recortá datos privados antes de compartir la evidencia.");
+  for (const item of recursos) {
+    if (!Object.hasOwn(fuentes,item.id)) continue;
+    const [repo,license]=fuentes[item.id];
+    item.code="https://github.com/"+repo;
+    item.license=license;
+    item.tags+=" codigo abierto open source "+license;
+  }
+  // Los grupos solo ordenan la portada. Las categorías y los IDs se conservan.
+  const tareas = [
+    {title:"Detectar el cuello de botella", tip:"Medí en reposo y al abrir la aplicación que falla. Compará el mismo intervalo.", guide:"pc-lenta",
+      ids:["crystal","librehardware","memtestplus","gsmart","procmon","windirstat"]},
+    {title:"Rescatar datos y migrar discos", tip:"Identificá origen y destino por modelo y capacidad. Guardá la recuperación en otra unidad.", guide:"datos",
+      ids:["ddrescue","rescuezilla","testdisk","photorec","restic","czkawka"]},
+    {title:"Arrancar desde USB", tip:"Probá el medio en otra PC hasta ver el menú de inicio. Salí sin instalar.", guide:"instalar",
+      ids:["rufus","ventoy","f3","win11","systemrescue","ubuntu"]},
+    {title:"Aislar problemas de red", tip:"Compará cable y Wi-Fi contra el mismo equipo local antes de medir Internet.", guide:"wifi",
+      ids:["iperf","localsend","syncthing","ipconfig","ping","cloudflare"]},
+  ];
+  const portada=tareas.flatMap(t=>t.ids);
+  const otras = Object.keys(categorias).map(cat=>({title:categorias[cat][0],
+    ids:recursos.filter(r=>r.cat===cat && !portada.includes(r.id)).map(r=>r.id)})).filter(t=>t.ids.length);
+  const grupos=tareas.concat(otras);
+  return { categorias, lista:recursos, grupos };
 })();
 if (typeof module !== "undefined") module.exports = catalogo;
