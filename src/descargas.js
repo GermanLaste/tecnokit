@@ -3,6 +3,8 @@
 const descargas = (() => {
   const github=(repo,version)=>`github.com/${repo}/releases/download/${version}/`;
   const sf="downloads.sourceforge.net/project/";
+  const fastfetch=github("fastfetch-cli/fastfetch","2.73.1")+"fastfetch-";
+  const naps=github("cyanfish/naps2","v8.6.1")+"naps2-8.6.1-";
   const ms="go.microsoft.com/fwlink/?linkid=";
   const net="aka.ms/dotnet/10.0/";
   const grub=sf+"supergrub2/2.06s4/super_grub2_disk_2.06s4/supergrub2-";
@@ -35,6 +37,22 @@ const descargas = (() => {
     mac("macOS Intel · TAR.BZ2",testdisk+"mac_intel_x86_64.tar.bz2")
   ];
   const paquetes={
+    usbtree:[win("Windows x64 · ZIP","www.uwe-sieber.de/files/UsbTreeView_x64.zip"),
+      win("Windows ARM64 · ZIP","www.uwe-sieber.de/files/UsbTreeView_arm64.zip"),
+      win("Windows x86 · ZIP","www.uwe-sieber.de/files/UsbTreeView_Win32.zip")],
+    batteryinfo:[win("Windows · ZIP","www.nirsoft.net/utils/batteryinfoview.zip")],
+    latencymon:[win("Windows · EXE","www.resplendence.com/download/LatencyMon.exe")],
+    fastfetch:[win("Windows x64 · ZIP",fastfetch+"windows-amd64.zip"),
+      win("Windows ARM64 · ZIP",fastfetch+"windows-aarch64.zip"),
+      mac("macOS universal · ZIP",fastfetch+"macos-universal.zip"),
+      linux("Linux x64 · DEB",fastfetch+"linux-amd64.deb"),
+      linux("Linux ARM64 · DEB",fastfetch+"linux-aarch64.deb")],
+    naps2:[win("Windows x64 · EXE",naps+"win-x64.exe"),
+      win("Windows x64 · ZIP portátil",naps+"win-x64.zip"),
+      win("Windows ARM64 · EXE",naps+"win-arm64.exe"),
+      linux("Linux x64 · DEB",naps+"linux-x64.deb"),
+      linux("Linux ARM64 · DEB",naps+"linux-arm64.deb"),
+      mac("macOS universal · PKG",naps+"mac-univ.pkg")],
     win11:[win("Crear USB · EXE",ms+"2156295")],
     win10:[win("Crear USB · EXE",ms+"2265055")],
     safety:[win("Windows x64 · EXE"),win("Windows x86 · EXE","go.microsoft.com/fwlink/?LinkId=212733")],

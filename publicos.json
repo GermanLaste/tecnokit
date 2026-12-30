@@ -5,6 +5,7 @@
   "src/taller.js",
   "src/comunidad.js",
   "src/paneles.js",
+  "src/inicio.js",
   "src/catalogo.js",
   "src/descargas.js",
   "src/estilos.css",

@@ -14,7 +14,9 @@ El buscador reconoce nombres, categorías y expresiones habituales del taller, c
 
 Las guías tienen formato de consulta técnica. En una página se leen el síntoma, la explicación, las pruebas posibles y cómo comprobar la solución. El registro de trabajo permite marcar pasos, detectar cuándo detenerse y copiar un resumen para la orden de trabajo.
 
-En una visita por cortes de Internet, la portada da acceso directo a pruebas de ping, pérdida de paquetes y latencia bajo carga. El técnico también puede probar la pantalla y el mouse, estimar la capacidad de batería y calcular el tiempo de una copia sin instalar software.
+En una visita por cortes de Internet, la portada da acceso directo a pruebas de ping, pérdida de paquetes y latencia bajo carga. Para una revisión general, el técnico puede probar teclado, pantalla, mouse y sonido desde el navegador, registrar lo que observó y copiar el resumen antes de pasar al siguiente equipo.
+
+![Revisión temporal de siete puntos con observaciones y resumen para copiar](revision.png)
 
 <img src="guia-movil.png" width="340" alt="Consulta de migración de disco y respuesta técnica en un celular">
 

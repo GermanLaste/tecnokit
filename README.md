@@ -4,11 +4,19 @@
 
 [**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Descargas](https://tecnokit-pi.vercel.app/#descargas) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) · [Pruebas sin instalar](https://tecnokit-pi.vercel.app/#pruebas) · [Proponer un aporte](CONTRIBUTING.md)
 
-![TecnoKit con accesos a pruebas de red, recursos de diagnóstico y filtro de código abierto](docs/biblioteca.png)
+![Inicio de TecnoKit con ocho pruebas rápidas y seis guías por falla](docs/biblioteca.png)
+
+## Revisá un equipo desde el inicio
+
+1. En la PC de un cliente, abrí [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) y elegí **Revisar equipo**.
+2. Abrí una prueba desde el panel. Marcá **Bien**, **Revisar** o **No aplica** según lo que observes. Los controles pendientes quedan como **Sin probar**. Para comprobar Internet y el estado del disco, seguí los enlaces y registrá el resultado al volver.
+3. Anotá la falla sin incluir datos del cliente. **Copiar resumen** prepara el texto para la orden de trabajo. La revisión dura hasta que la limpies, recargues o cierres la pestaña.
+
+En tu propia PC, usá el marcador de una tarjeta. **A mano** muestra hasta cinco favoritos y enlaces propios, dando prioridad a tus favoritos. El [catálogo completo](https://tecnokit-pi.vercel.app/#recursos) conserva las categorías, los filtros y las vistas de lista y cuadrícula.
 
 ## Encontrá el archivo para el equipo que tenés delante
 
-En [Descargas](https://tecnokit-pi.vercel.app/#descargas) hay **77 recursos y 164 opciones** de archivo. Filtrá por sistema y elegí la arquitectura o edición en la misma tarjeta. Por ejemplo, en [Programas](https://tecnokit-pi.vercel.app/#descargas/apps) elegí Linux y buscá Brave para descargar el paquete DEB. Para otra distribución, consultá **Ver versiones**.
+En [Descargas](https://tecnokit-pi.vercel.app/#descargas) hay **82 recursos y 180 opciones** de archivo. Filtrá por sistema y elegí la arquitectura o edición en la misma tarjeta. Por ejemplo, en [Programas](https://tecnokit-pi.vercel.app/#descargas/apps) elegí Linux y buscá Brave para descargar el paquete DEB. Para otra distribución, consultá **Ver versiones**.
 
 | Trabajo | Acceso |
 | --- | --- |
@@ -34,11 +42,11 @@ La portada enlaza las pruebas externas en otra pestaña. Abrir TecnoKit no inici
 | Para qué | Dónde empezar |
 | --- | --- |
 | Orientar el diagnóstico | [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) con una consulta, una respuesta técnica y cómo confirmar el resultado. Probá [Windows no arranca](https://tecnokit-pi.vercel.app/#guia/no-arranca) o [recuperar archivos](https://tecnokit-pi.vercel.app/#guia/datos). |
-| Elegir software | 151 recursos en 12 categorías. El filtro **Código abierto** reúne 34 fichas con enlace al código y datos de licencia. |
-| Probar sin instalar | [Pantalla](https://tecnokit-pi.vercel.app/#probar/pantalla), [mouse](https://tecnokit-pi.vercel.app/#probar/mouse), [capacidad de batería](https://tecnokit-pi.vercel.app/#probar/bateria) y [tiempo de copia](https://tecnokit-pi.vercel.app/#probar/copia). Estas cuatro herramientas funcionan sin red. |
+| Elegir software | 156 recursos en 12 categorías. El filtro **Código abierto** reúne 36 fichas con enlace al código y datos de licencia. |
+| Probar sin instalar | [Teclado](https://tecnokit-pi.vercel.app/#probar/teclado), [sonido](https://tecnokit-pi.vercel.app/#probar/sonido), [pantalla](https://tecnokit-pi.vercel.app/#probar/pantalla), [mouse](https://tecnokit-pi.vercel.app/#probar/mouse), [capacidad de batería](https://tecnokit-pi.vercel.app/#probar/bateria) y [tiempo de copia](https://tecnokit-pi.vercel.app/#probar/copia). Las seis funcionan sin red. |
 | Contrastar una sospecha | [10 trucos de taller](https://tecnokit-pi.vercel.app/#trucos), desde detectar un lector de SD defectuoso hasta probar si un SSD clonado realmente arranca solo. |
 
-Usá **Ctrl + K** o **/** para buscar dentro de la sección. Abrí el título de una ficha para ver la fuente y las precauciones. **Descargar** apunta a un archivo externo. Revisá versión, firma y licencia antes de usarlo. [Fuentes y alcance del control](docs/FUENTES.md).
+Usá **Ctrl + K** o **/** para buscar en todo TecnoKit. **Enter** abre la primera sugerencia, prueba o ficha. Para buscar solo en una sección, escribí directamente en su buscador. Abrí el título de una ficha para ver la fuente y las precauciones. [Fuentes y alcance del control](docs/FUENTES.md).
 
 ## En la PC del cliente
 
@@ -88,6 +96,7 @@ Con Internet, comprobá la interfaz de los tres tests de red y las respuestas de
 node tests/pruebas-red.js
 ./tests/enlaces.ps1 | Export-Csv build/estado-final.csv -NoTypeInformation
 ./tests/enlaces.ps1 -Ids supergrub,dotnet
+./tests/enlaces.ps1 -Ids naps2,usbtree,fastfetch,batteryinfo,latencymon
 ```
 
 ### Publicación

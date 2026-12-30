@@ -5,7 +5,11 @@ function enlaceUtilidad(u) {
 function mostrarUtilidad(u) {
   const bateria=u.id==="bateria";
   const intro=`<p>${u.desc}</p>`;
-  if (u.id==="pantalla") {
+  if (u.id==="teclado") {
+    probarTeclado(u.title,intro);
+  } else if (u.id==="sonido") {
+    probarSonido(u.title,intro);
+  } else if (u.id==="pantalla") {
     show(u.title,intro+`<p>Usá el brillo habitual. Tocá el fondo para cambiar de color. Después del gris se cierra. Podés salir con Esc. En PC, F11 permite ocultar las barras del navegador.</p>
       <button class="btn primary" id="startPanel">Mostrar fondos</button>
       <button hidden id="colorPanel" aria-label="Siguiente color"></button>`);
@@ -68,6 +72,100 @@ function mostrarUtilidad(u) {
       $("#value").textContent=taller.calcular(u.id,a,b,unit);
     };
   }
+}
+// La zona enfocada usa posiciones físicas. No se escucha el teclado fuera del recuadro.
+function probarTeclado(title,intro) {
+  const filas=[
+    "Digit1 Digit2 Digit3 Digit4 Digit5 Digit6 Digit7 Digit8 Digit9 Digit0 Backspace",
+    "KeyQ KeyW KeyE KeyR KeyT KeyY KeyU KeyI KeyO KeyP",
+    "KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon Enter",
+    "ShiftLeft KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma Period ShiftRight",
+    "ControlLeft AltLeft Space AltRight ControlRight ArrowLeft ArrowUp ArrowDown ArrowRight"
+  ];
+  const etiquetas={Backspace:"⌫",Enter:"↵",Semicolon:"Ñ",Comma:",",Period:".",ShiftLeft:"⇧",ShiftRight:"⇧",
+    ControlLeft:"Ctrl",ControlRight:"Ctrl",Space:"Espacio",AltLeft:"Alt",AltRight:"AltGr",
+    ArrowLeft:"←",ArrowUp:"↑",ArrowDown:"↓",ArrowRight:"→"};
+  show(title,intro+`<div id="keyZone" tabindex="0" role="group" aria-label="Área de prueba del teclado">
+    ${filas.map(f=>`<div>${f.split(" ").map(k=>`<span data-key="${k}">${etiquetas[k]||k.replace(/^(Key|Digit)/,"")}</span>`).join("")}</div>`).join("")}
+    </div><output id="keyResult" aria-live="polite"></output>
+    <small>Distribución orientativa en español. El recuadro debe tener el foco. Tab y Esc permiten salir. El sistema puede reservar algunas teclas. No escribas contraseñas.</small>
+    <div class="row"><button class="btn" id="resetKeys">Reiniciar prueba</button></div>`,"keyboard-test");
+  const zona=$("#keyZone"), resultado=$("#keyResult");
+  const teclas=new Map($$("[data-key]").map(n=>[n.dataset.key,n]));
+  const vistas=new Set(), activas=new Set();
+  function estado(){
+    resultado.textContent=activas.size?
+      [...activas].map(c=>teclas.get(c)?.textContent||c).join(" + "):
+      vistas.size===1?"1 tecla detectada":vistas.size?vistas.size+" teclas distintas detectadas":"Presioná una tecla para comenzar";
+  }
+  zona.onkeydown=e=>{
+    if (["Tab","Escape"].includes(e.key) || e.metaKey || e.ctrlKey && !e.code.startsWith("Control")) return;
+    if(!e.code||e.code==="Unidentified") {
+      resultado.textContent="Esta tecla no informa su posición física.";
+      return;
+    }
+    e.preventDefault();
+    if(e.repeat) return;
+    activas.add(e.code);
+    vistas.add(e.code);
+    teclas.get(e.code)?.classList.add("seen","pressed");
+    estado();
+  };
+  zona.onkeyup=e=>{
+    activas.delete(e.code);
+    teclas.get(e.code)?.classList.remove("pressed");
+    estado();
+  };
+  zona.onblur=()=>{
+    activas.clear();
+    for(const n of teclas.values()) n.classList.remove("pressed");
+    resultado.textContent="Tocá el recuadro para continuar";
+  };
+  zona.onfocus=estado;
+  $("#resetKeys").onclick=()=>{
+    vistas.clear();
+    for(const n of teclas.values()) n.className="";
+    zona.focus();
+  };
+  zona.focus();
+}
+function probarSonido(title,intro) {
+  show(title,intro+`<p>Empezá con el volumen bajo. Elegí el canal que querés escuchar.</p>
+    <div class="row stereo"><button class="btn" data-pan="-1">${icon("arrow-left")} Izquierdo</button>
+    <button class="btn" data-pan="1">Derecho ${icon("arrow-right")}</button></div>
+    <output id="audioResult" aria-live="polite">Listo para probar</output>
+    <small>Si suenan ambos lados, comprobá que el audio mono esté desactivado y revisá la salida seleccionada.</small>
+    <a class="text-btn" href="#guia/audio">Guía de audio ${icon("arrow-right")}</a>`);
+  const botones=$$(".stereo button"), info=$("#audioResult");
+  let contexto;
+  modal.addEventListener("close",()=>{contexto?.close();},{once:true});
+  for (const b of botones) b.onclick=async()=>{
+    for(const btn of botones) btn.disabled=true;
+    try {
+      contexto??=new AudioContext();
+      await contexto.resume();
+      if(!info.isConnected) return;
+      const tono=contexto.createOscillator(), volumen=contexto.createGain(), canal=contexto.createStereoPanner();
+      const t=contexto.currentTime;
+      canal.pan.value=Number(b.dataset.pan);
+      tono.frequency.value=440;
+      volumen.gain.setValueAtTime(0,t);
+      volumen.gain.linearRampToValueAtTime(.07,t+.04);
+      volumen.gain.setValueAtTime(.07,t+.55);
+      volumen.gain.linearRampToValueAtTime(0,t+.63);
+      tono.connect(volumen).connect(canal).connect(contexto.destination);
+      info.textContent="Reproduciendo · "+b.textContent.trim();
+      tono.onended=()=>{
+        info.textContent="Último canal · "+b.textContent.trim();
+        for(const btn of botones) btn.disabled=false;
+      };
+      tono.start(t);
+      tono.stop(t+.65);
+    } catch {
+      info.textContent="No se pudo reproducir el tono. Revisá la salida de audio y los permisos del navegador.";
+      for(const btn of botones) btn.disabled=false;
+    }
+  };
 }
 // Las mediciones se transcriben a mano. No intercambiamos datos con los tests externos.
 let muestrasRed={};

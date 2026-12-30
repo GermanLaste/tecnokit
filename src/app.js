@@ -11,7 +11,7 @@ const storageKey = "tecnokit-v1";
 const clientMode = new URLSearchParams(location.search).has("cliente");
 const localFile = location.protocol === "file:";
 const sections = {
-  inicio:["Recursos por tarea","layout-grid"], descargas:["Descargas","download"], guias:["Guías por falla","route"],
+  inicio:["Inicio","layout-grid"], recursos:["Catálogo","book-open"], descargas:["Descargas","download"], guias:["Guías por falla","route"],
   pruebas:["Sin instalar","activity"], trucos:["Trucos de taller","wrench"],
   comunidad:["Comunidad","share-2"], favoritos:["Favoritos","bookmark"], recientes:["Recientes","history"],
 };
@@ -95,6 +95,8 @@ const brands = {
 };
 const windows = new Set(["win11","win10","winarm","eval","media","startup","update","reinstall","winre","activate","catalog"]);
 const simbolos={
+  usbtree:["usb","violet"],batteryinfo:["battery-low","teal"],latencymon:["activity","orange"],
+  fastfetch:["terminal","indigo"],naps2:["printer","blue"],
   brave:["globe","orange"],ublock:["shield","rose"],"ublock-lite":["shield-check","rose"],
   qbittorrent:["download","blue"],sumatra:["file-text","amber"],localsend:["share-2","teal"],
   photorec:["archive-restore","indigo"],czkawka:["files","violet"],restic:["database","blue"],dust:["terminal","orange"],
@@ -190,15 +192,6 @@ function guideCard(g) {
   return `<a class="guide" href="#guia/${g.id}"><span class="fallback blue">${icon(g.icon)}</span>
     <span><strong>${g.title}</strong><small>${escapeHTML(g.caso)}</small></span>${icon("chevron-right")}</a>`;
 }
-function accesosRapidos() {
-  return `<div class="launch">
-    <a href="#descargas">${icon("download")}Descargas</a>
-    <a href="#sistemas/windows">${icon("monitor")}Windows</a>
-    <a href="#sistemas/linux">${icon("terminal")}Linux</a>
-    <a href="#sistemas/testeo">${icon("usb")}Testeo y rescate</a>
-    <a href="#software/basicos">${icon("blocks")}Programas básicos</a>
-  </div>`;
-}
 function filtrosDeSeccion() {
   const opciones=catalogo.familias[page];
   if (!opciones) return "";
@@ -212,14 +205,17 @@ const red = [
   ["packetloss","Pérdida de paquetes","Packet Loss Test","wifi","teal"],
   ["cloudflare","Latencia bajo carga","Cloudflare · hasta 200 MB","gauge","violet"],
 ];
+function accesosRed(entries) {
+  return entries.map(([id,title,host,symbol,color])=>`<a class="quick" href="${get(id).url}" target="_blank" rel="noopener noreferrer" data-track="${id}">
+      <span class="fallback ${color}">${icon(symbol)}</span><span>${title}<small>${host}</small></span>${icon("arrow-up-right")}</a>`).join("");
+}
 function pruebasRed(entries) {
   if (!entries.length) return "";
   return `<section class="network"><div class="section-head"><h2>Pruebas de red</h2>
     <a class="text-btn" href="#guia/wifi">Guía de conexión ${icon("arrow-right")}</a></div>
-    <div class="quick-row">${entries.map(([id,title,host,symbol,color])=>`<a class="quick" href="${get(id).url}" target="_blank" rel="noopener noreferrer" data-track="${id}">
-      <span class="fallback ${color}">${icon(symbol)}</span><span>${title}<small>${host}</small></span>${icon("arrow-up-right")}</a>`).join("")}</div></section>`;
+    <div class="quick-row">${accesosRed(entries)}</div></section>`;
 }
-function portada() {
+function catalogoPorTarea() {
   const grupos=state.custom.length?[{title:"Mis recursos",ids:state.custom.map(r=>r.id)},...catalogo.grupos]:catalogo.grupos;
   let disponibles=limit,html="";
   for (const group of grupos) {
@@ -243,11 +239,14 @@ function results() {
   const pruebas=page==="pruebas";
   const utilidades=buscar(taller.utilidades,query);
   const tests=red.filter(([id,title])=>buscar([{...get(id),title:title+" "+get(id).title}],query).length);
-  $("#shortcuts").innerHTML=(inicio?accesosRapidos():"")+(inicio||pruebas?pruebasRed(tests):"");
+  $("#library").classList.toggle("home",page==="inicio");
+  $(".hero h1").textContent=page==="inicio"?"¿Qué necesitás resolver?":"Biblioteca técnica";
+  $("#shortcuts").innerHTML=inicio?portada():pruebas?pruebasRed(tests):"";
   $("#collections").innerHTML=filtrosDeSeccion();
-  search.placeholder=({sistemas:"Windows LTSC, Ubuntu, rescate…",descargas:"Buscar un instalador o una ISO…",software:"Brave, uBlock Origin, qBittorrent…",trucos:"Buscar un truco de taller…",pruebas:"Buscar pruebas o calculadoras…",guias:"Buscar una falla…"})[page]||"Buscar herramientas, fallas o categorías…";
+  search.placeholder=({inicio:"Buscá una falla, prueba o programa…",sistemas:"Windows LTSC, Ubuntu, rescate…",descargas:"Buscar un instalador o una ISO…",software:"Brave, uBlock Origin, qBittorrent…",trucos:"Buscar un truco de taller…",pruebas:"Buscar pruebas o calculadoras…",guias:"Buscar una falla…"})[page]||"Buscar herramientas, fallas o categorías…";
   $(".hero .search").hidden=page==="comunidad";
-  $(".actions").hidden=["comunidad","trucos","pruebas","guias"].includes(page);
+  $("#catalogLink").hidden=!inicio;
+  $(".actions").hidden=inicio||["comunidad","trucos","pruebas","guias"].includes(page);
   $("#type").closest("label").hidden=page==="descargas";
   $("#os").closest("label").hidden=page==="sistemas";
   $("kbd").hidden = !!search.value;
@@ -255,7 +254,7 @@ function results() {
   $("#filters").hidden = $("#openCode").hidden = !soloRecursos;
   $("#openCode").setAttribute("aria-pressed",soloAbierto);
   $("#filterNumber").textContent = filters || "";
-  if (!soloRecursos) filtersOpen(false);
+  if (!soloRecursos || inicio) filtersOpen(false);
   for (const view of ["grid","list"]) {
     $(`[data-do="${view}"]`).setAttribute("aria-pressed",state.view===view);
   }
@@ -281,8 +280,8 @@ function results() {
     ...(tips.length?[`<button class="shortcut" data-do="tips">${icon("wrench")}Trucos de taller (${tips.length})</button>`]:[])
   ]:[];
   const count = guidesPage?guides.length:page==="trucos"?tips.length:pruebas?utilidades.length:items.length;
-  $("#heading").textContent = page==="inicio"&&!inicio?"Resultados":pruebas?"Herramientas locales":(sections[page]||categorias[page])[0];
-  $("#count").hidden=page==="comunidad"||(!count && !!extras.length);
+  $("#heading").textContent = inicio?"Herramientas de taller":page==="inicio"?"Resultados":pruebas?"Herramientas locales":(sections[page]||categorias[page])[0];
+  $("#count").hidden=inicio||page==="comunidad"||(!count && !!extras.length);
   $("#count").textContent = count;
   $("#context").innerHTML = suggest ? `<a class="suggestion" href="#guia/${guides[0].id}">${icon("route")}<span>Guía por falla · <b>${guides[0].title}</b></span>${icon("arrow-right")}</a>` :
     page==="recientes" && state.recent.length ? '<button class="text-btn clear-recent" data-do="clearRecent">Borrar historial</button>':"";
@@ -296,14 +295,18 @@ function results() {
     target.className="grid special";
     target.innerHTML=pruebas ? utilidades.map(u=>`<article class="tip">${enlaceUtilidad(u)}<p>${u.desc}</p></article>`).join("") : tips.map(truco).join("");
   } else if (guidesPage) target.innerHTML=guides.map(guideCard).join("");
-  else target.innerHTML=inicio?portada():items.slice(0,limit).map(card).join("");
+  else if (inicio) target.innerHTML=catalogo.grupos[0].ids.map(id=>card(get(id))).join("");
+  else if (page==="recursos"&&!query&&!filters&&!soloAbierto) target.innerHTML=catalogoPorTarea();
+  else target.innerHTML=items.slice(0,limit).map(card).join("");
   $(".toolbar").hidden=page==="pruebas" && tests.length>0 && !count;
   if (!count && page!=="comunidad" && !extras.length && !(pruebas && tests.length)) {
     const message = query||filters||soloAbierto ? "Probá con otro término o quitá los filtros." :
       page==="favoritos" ? "Usá el marcador de cada recurso para tenerlo a mano acá." : "Los recursos que abras en este navegador van a aparecer acá.";
-    target.innerHTML = `<div class="empty">${icon("search")}<h3>${query||filters||soloAbierto?"Sin coincidencias":page==="favoritos"?"Todavía no hay favoritos":"Sin actividad reciente"}</h3><p>${message}</p><button class="btn" data-do="reset">Ver todos los recursos</button></div>`;
+    const ampliar=query && (page!=="inicio"||filters||soloAbierto);
+    target.innerHTML = `<div class="empty">${icon("search")}<h3>${query||filters||soloAbierto?"Sin coincidencias":page==="favoritos"?"Todavía no hay favoritos":"Sin actividad reciente"}</h3><p>${message}</p>
+      ${ampliar?'<button class="btn" data-do="allSearch">Buscar en todo TecnoKit</button>':'<a class="btn" href="#recursos">Ver catálogo</a>'}</div>`;
   }
-  $("#more").innerHTML = soloRecursos && count>limit?`<button class="btn" data-do="more">Mostrar más recursos ${icon("chevron-down")}</button>`:"";
+  $("#more").innerHTML = !inicio && soloRecursos && count>limit?`<button class="btn" data-do="more">Mostrar más recursos ${icon("chevron-down")}</button>`:"";
 }
 
 function filtersOpen(open) {
@@ -361,6 +364,7 @@ function route() {
   if (utility) {
     if (!$("#results").hasChildNodes()) changePage("pruebas");
     mostrarUtilidad(utility);
+    controlesDePrueba(utility.id);
   } else if (guide) {
     if (!$("#results").hasChildNodes()) changePage("guias");
     menu(false);
@@ -388,7 +392,7 @@ function show(title,html,kind="") {
 function closeModal() {
   modal.close();
   if (location.hash.startsWith("#probar/")) {
-    history.replaceState(null,"","#"+page);
+    history.replaceState(null,"","#"+page+(subgrupo?"/"+subgrupo:""));
   }
 }
 function details(r) {
@@ -582,7 +586,7 @@ async function copyLink(value,btn) {
     btn.innerHTML=icon("check")+(btn.dataset.do==="copy"?"":" Copiado");
     setTimeout(()=>btn.innerHTML=old,1600);
   } catch {
-    const destino=modal.open?modal:$("#reader");
+    const destino=modal.open?modal:activeGuide?$("#reader"):$("#review");
     let input=destino.querySelector("#manualCopy");
     if (!input) {
       $("#manualCopy")?.remove();
@@ -598,6 +602,7 @@ async function copyLink(value,btn) {
 }
 
 const actions = {
+  ...accionesInicio,
   tips:()=>{
     const query=search.value;
     history.pushState(null,"","#trucos");
@@ -623,7 +628,14 @@ const actions = {
   },
   filters:()=>filtersOpen($("#filterBox").hidden),
   resetFilters:()=>{resetFilters();results();},
-  reset:()=>{location.hash="inicio";changePage("inicio");},
+  allSearch:()=>{
+    const query=search.value;
+    if (page!=="inicio") history.pushState(null,"","#inicio");
+    changePage("inicio");
+    search.value=query;
+    results();
+    search.focus();
+  },
   clear:()=>{search.value="";limit=24;results();search.focus();},
   up:()=>window.scrollTo(0,0),
   more:()=>{const previous=limit;limit+=24;results();$$("#results .title")[previous]?.focus({preventScroll:true});},
@@ -634,6 +646,7 @@ const actions = {
     persist(saved?"Quitado de favoritos":"Guardado en favoritos");
     navigation();
     if (page==="favoritos") results();
+    if ($("#pins")) $("#pins").innerHTML=accesosGuardados();
     for (const el of $$(`.bookmark[data-id="${r.id}"]`)) {
       const focus=el===document.activeElement;
       el.outerHTML=bookmark(r);
@@ -716,7 +729,8 @@ document.addEventListener("keydown",e=>{
   }
   if ((e.key.toLowerCase()==="k" && (e.ctrlKey||e.metaKey)) || (e.key==="/" && !e.ctrlKey && !e.target.closest("input,textarea,select"))) {
     e.preventDefault();menu(false);
-    if (page==="comunidad" || activeGuide) { history.replaceState(null,"","#inicio"); changePage("inicio"); }
+    if (page!=="inicio" || activeGuide) { history.pushState(null,"","#inicio"); changePage("inicio"); }
+    else { resetFilters();results(); }
     search.focus();search.select();
   }
 });
@@ -727,12 +741,18 @@ modal.addEventListener("click",e=>{
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeModal();
 });
 search.oninput=()=>{limit=24;variantes.clear();results();};
+search.onkeydown=e=>{
+  if(e.key!=="Enter" || e.isComposing || !search.value.trim()) return;
+  const primero=$("#context .suggestion, #context .shortcut, #results .title, #results .guide, #results .shortcut, #results [data-do=allSearch]");
+  if (primero) {e.preventDefault();primero.click();}
+};
 for (const select of filtros) select.onchange=()=>{limit=24;results();};
 window.addEventListener("hashchange",route);
 matchMedia("(max-width: 820px)").onchange=()=>menu(false);
 for (const el of $$("[data-icon]")) el.outerHTML=icon(el.dataset.icon);
 if (/Mac/.test(navigator.platform)) $("kbd").textContent="⌘ K";
 if (clientMode) {
+  document.body.classList.add("cliente");
   $(".hero p").textContent="Modo cliente · Los cambios se borran al recargar o cerrar.";
   document.title="Modo cliente · TecnoKit";
 }

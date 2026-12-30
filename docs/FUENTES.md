@@ -1,6 +1,6 @@
 # Selección y control de enlaces
 
-El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha. Las [opciones de descarga](../src/descargas.js) indican qué archivo se ofrece para cada sistema, edición o arquitectura. Hay 44 fichas con más de una opción. El selector restringe los archivos al sistema elegido. Cuando falta una variante, la ficha del programa permite consultar al editor.
+El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha. Las [opciones de descarga](../src/descargas.js) indican qué archivo se ofrece para cada sistema, edición o arquitectura. Hay 47 fichas con más de una opción. El selector restringe los archivos al sistema elegido. Cuando falta una variante, la ficha del programa permite consultar al editor.
 
 ## Archivos y procedencia
 
@@ -18,6 +18,14 @@ El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha. Las [opcion
 - **Notebooks y periféricos.** Se enlazan buscadores del fabricante para seleccionar el modelo y guías específicas de [diagnóstico de Apple](https://support.apple.com/es-es/102550), [fallos de alimentación en Dell](https://www.dell.com/support/contents/es-es/article/product-support/self-support-knowledgebase/fix-common-issues/no-power), [unidades que no aparecen durante la instalación](https://rog.asus.com/es/support/faq/1044458/) y [baterías hinchadas](https://www.ifixit.com/Wiki/What_to_do_with_a_swollen_battery).
 - **Seguridad y diagnóstico de Windows.** Las fichas remiten, entre otros, a [Sysinternals](https://learn.microsoft.com/es-es/sysinternals/downloads/sysinternals-suite/), [Safety Scanner](https://learn.microsoft.com/es-es/defender-endpoint/safety-scanner-download) y [No More Ransom](https://www.nomoreransom.org/es/index.html).
 
+## Revisar una PC
+
+Las pruebas de teclado y sonido se ejecutan en el navegador. El teclado marca posiciones físicas mientras el recuadro tiene el foco. El sistema y los atajos del navegador pueden reservar algunas teclas. El sonido genera un tono breve al seleccionar un canal. El resultado lo evalúa la persona que escucha.
+
+Para revisar puertos y baterías se enlazan [USB Device Tree Viewer de Uwe Sieber](https://www.uwe-sieber.de/usbtreeview_e.html) y [BatteryInfoView de NirSoft](https://www.nirsoft.net/utils/battery_information_view.html). [LatencyMon](https://www.resplendence.com/latencymon) permite investigar cortes de audio. La descarga corresponde a la [edición Home](https://www.resplendence.com/downloads). Consultá las condiciones de uso profesional antes de utilizarla en un taller.
+
+[Fastfetch](https://github.com/fastfetch-cli/fastfetch) resume la configuración del equipo en la terminal. [NAPS2](https://www.naps2.com/download) permite probar el escáner con una aplicación independiente. El proyecto publica su [código y licencia](https://github.com/cyanfish/naps2).
+
 ## Pruebas de red y herramientas abiertas
 
 Los tres accesos de la portada se comprobaron en Edge con un perfil temporal. Se verificaron el destino y la interfaz de inicio, sin ejecutar una medición completa. [Meter.net](https://www.meter.net/ping-test/) usa WebSockets para observar la latencia hasta un servidor. [Packet Loss Test](https://packetlosstest.com/) mide pérdida y variación mediante WebRTC. [Cloudflare](https://speed.cloudflare.com/) muestra latencia, variación y pérdida, y advierte sobre un consumo de hasta 200 MB. En el control automatizado se bloquearon sus transferencias de prueba.
@@ -30,8 +38,8 @@ Para diagnóstico se consultaron también las guías de [Wi-Fi de Microsoft](htt
 
 | Destino | Resultado |
 | --- | --- |
-| 164 opciones de descarga en 77 fichas | Las 164 respondieron 200 con tipo de archivo de aplicación, una de ellas al reintentar. TestDisk y PhotoRec comparten paquetes. |
-| 153 páginas de referencia | 134 respondieron 200 en el control HTTP y otras 7 en Edge. Se incluyen las dos variantes regionales de cada edición LTSC. |
+| 180 opciones de descarga en 82 fichas | Las 180 respondieron 200 con tipo de archivo de aplicación, una de ellas al reintentar. TestDisk y PhotoRec comparten paquetes. |
+| 158 páginas de referencia | 139 respondieron 200 en el control HTTP y otras 7 en Edge. Se incluyen las dos variantes regionales de cada edición LTSC. |
 | 12 páginas sin confirmación local | Nueve devolvieron 403 en Edge y tres no se pudieron confirmar por otros errores de red o del sitio. |
 
 Las nueve con 403 fueron HWiNFO, Gigabyte, Lenovo, MSI, Kingston, PCPartPicker y las tres páginas de Dell. Las otras tres fueron Brother, AMD y Acer. En estos casos la disponibilidad puede variar por red, región o navegador.

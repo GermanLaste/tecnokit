@@ -79,6 +79,10 @@ const catalogo = (() => {
   ]);
 
   grupo("diagnostico", [
+    ["usbtree","USB Device Tree Viewer","Mirá a qué puerto quedó conectado un dispositivo y a qué velocidad negoció el enlace.","www.uwe-sieber.de/usbtreeview_e.html",W,"usb lento pendrive cable hub puerto usb 2 3 usbtreeview velocidad superspeed","","Probá la misma unidad primero en el hub y después directo en la PC. Si cambia de High-Speed a SuperSpeed, repetí con otro cable. La velocidad del enlace no mide la escritura real."],
+    ["batteryinfo","BatteryInfoView","Leé la capacidad de diseño y la carga completa de la batería de una notebook sin instalar nada.","www.nirsoft.net/utils/battery_information_view.html",W,"bateria carga desgaste capacidad portatil notebook nirsoft mwh","","Con la misma batería, compará Designed Capacity y Full Charged Capacity. Si falta un dato, el equipo puede no informarlo. Evitá compartir el número de serie."],
+    ["latencymon","LatencyMon · Home","Investigá chasquidos o cortes de audio en Windows. Edición doméstica. Para uso profesional consultá la licencia.","www.resplendence.com/latencymon",W,"audio sonido chasquidos latencia drivers dpc interrupciones saltos","","Repetí la reproducción que falla y compará con un período sin cortes. Un pico de latencia por sí solo no demuestra que un controlador esté dañado. Consultá la edición profesional para el taller."],
+    ["fastfetch","Fastfetch","Identificá sistema, CPU, memoria y gráfica desde la terminal al recibir una máquina.","github.com/fastfetch-cli/fastfetch",A,"inventario informe hardware modelo pc consola especificaciones linux","","Abrí una terminal en la carpeta del programa y ejecutá fastfetch. Revisá el resultado antes de compartirlo. Puede contener el usuario y el nombre del equipo."],
     ["crystal", "CrystalDiskInfo", "Revisá la salud, la temperatura y los datos SMART de discos HDD y SSD.", "crystalmark.info/en/software/CrystalDiskInfo/", W, "smart lento disco rigido duro sectores dañados nvme sata m2"],
     ["cpuz", "CPU-Z", "Identificá el procesador, la placa madre y los módulos de memoria RAM.", "www.cpuid.com/softwares/cpu-z.html", W, "cpu z cpuz mother motherboard chipset ddr modelo", "download.cpuid.com/cpu-z/cpu-z_3.02.1-en.zip"],
     ["hwinfo", "HWiNFO", "Controlá sensores, voltajes y temperaturas de CPU y GPU en tiempo real.", "www.hwinfo.com/download/", W, "se apaga se calienta lento sobrecalienta ventilador throttling temperatura"],
@@ -196,6 +200,7 @@ const catalogo = (() => {
   ]);
 
   grupo("software", [
+    ["naps2","NAPS2","Escaneá a PDF y probá si una multifunción responde fuera del programa del fabricante.","www.naps2.com/download",A,"escaner escaner scanner impresora pdf ocr twain wia multifuncion","","Usá una hoja de prueba sin datos personales. Si el escáner aparece en Windows, compará perfiles WIA y TWAIN cuando ambos estén disponibles. Confirmá la vista previa antes de guardar."],
     ["brave","Brave","Navegador recomendado para uso diario. Bloquea anuncios y rastreadores de forma integrada.","brave.com/es/download/",A,"browser instalar brave navegador recomendado internet privacidad publicidad anti anuncios chrome","github.com/brave/brave-browser/releases/latest/download/BraveBrowserStandaloneSetup.exe","Probá las páginas habituales del cliente. Si alguna falla, revisá las protecciones solo para ese sitio."],
     ["ublock","uBlock Origin","Extensión de Firefox que bloquea anuncios y rastreadores. Se instala desde la tienda de Mozilla.","addons.mozilla.org/es-ES/firefox/addon/ublock-origin/",A,"bloqueador ublock origin publicidad anti anuncios adblock firefox navegador extension","", "Abrí el enlace con Firefox y comprobá que el autor sea Raymond Hill. Para Chrome, buscá uBlock Origin Lite."],
     ["ublock-lite","uBlock Origin Lite","Extensión de Raymond Hill para bloquear anuncios en Chrome. Tiene controles distintos de la versión de Firefox.","chromewebstore.google.com/detail/ublock-origin-lite/ddkjiahejlhfcafbddmgiahcphecmpfh",A,"ublock origin lite chromium chrome anti anuncios publicidad adblock navegador extension"],
@@ -227,6 +232,8 @@ const catalogo = (() => {
   // Cada referencia lleva al código del proyecto. Una ficha sin marca puede
   // corresponder a software que todavía no revisamos.
   const fuentes = {
+    fastfetch:["fastfetch-cli/fastfetch","MIT"],
+    naps2:["cyanfish/naps2","GPL 2+"],
     brave:["brave/brave-browser","MPL 2.0"],
     ublock:["gorhill/uBlock","GPL 3"],
     "ublock-lite":["uBlockOrigin/uBOL-home","GPL 3"],
@@ -319,7 +326,7 @@ const catalogo = (() => {
     software:{
       basicos:["Después de instalar","brave ublock ublock-lite firefox qbittorrent 7zip sumatra libreoffice vlc localsend everything ninite"],
       internet:["Internet","brave firefox ublock ublock-lite qbittorrent localsend syncthing"],
-      oficina:["Oficina y multimedia","sumatra libreoffice office vlc sharex"],
+      oficina:["Oficina y multimedia","sumatra libreoffice office vlc sharex naps2"],
       archivos:["Archivos","7zip everything localsend syncthing czkawka restic dust"],
       tecnico:["Utilidades técnicas","sysinternals power sharex uninstall vc dotnet ninite"],
     },
@@ -346,10 +353,12 @@ const catalogo = (() => {
     return [...new Set([...Object.values(opciones).flatMap(([,ids])=>ids),
       ...recursos.filter(r=>r.cat===page).map(r=>r.id)])];
   }
-  // Los grupos solo ordenan la portada. Las categorías y los IDs se conservan.
+  // El catálogo agrupa por tarea. Inicio usa una selección corta de estos mismos recursos.
   const tareas = [
-    {title:"Detectar el cuello de botella", tip:"Medí en reposo y al abrir la aplicación que falla. Compará el mismo intervalo.", guide:"pc-lenta",
-      ids:["crystal","librehardware","memtestplus","gsmart","procmon","windirstat"]},
+    {title:"Revisar el equipo", tip:"Identificá los componentes y comprobá cómo están el disco, los sensores y los puertos.",
+      ids:["crystal","librehardware","cpuz","usbtree","batteryinfo","fastfetch"]},
+    {title:"Investigar lentitud y bloqueos", tip:"Compará el equipo en reposo y mientras ocurre la falla.", guide:"pc-lenta",
+      ids:["memtestplus","gsmart","procmon","windirstat","processexplorer","rammap"]},
     {title:"Rescatar datos y migrar discos", tip:"Identificá origen y destino por modelo y capacidad. Guardá la recuperación en otra unidad.", guide:"datos",
       ids:["ddrescue","rescuezilla","testdisk","photorec","restic","czkawka"]},
     {title:"Arrancar desde USB", tip:"Probá el medio en otra PC hasta ver el menú de inicio. Salí sin instalar.", guide:"instalar",

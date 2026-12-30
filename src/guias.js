@@ -233,9 +233,9 @@ const guias = [
     ["Confirmá el estado", "Validá la activación en Configuración. Si persiste el error, usá el soporte del emisor de la licencia con el comprobante de compra.", "activate"],
   ]],
   ["impresora","La impresora no imprime","printer","cola trabada sin conexión impresora error",[
-    ["Aislá el problema", "Probá una hoja desde el propio equipo. Revisá papel, avisos, conexión y la impresora seleccionada en Windows.", "printer"],
+    ["Aislá el problema", "Probá una hoja desde el propio equipo. Revisá papel, avisos, conexión y la impresora seleccionada en Windows. Si es USB, comprobá si aparece en el puerto cuando la conectás.", "printer","usbtree"],
     ["Revisá la cola", "Comprobá trabajos trabados o en pausa. Consultá al usuario antes de cancelar impresiones pendientes.", "queue"],
-    ["Confirmá el controlador", "Verificá modelo y sistema, instalá el controlador correspondiente y probá una página desde la aplicación habitual.", "hp","epson","brother"],
+    ["Confirmá el controlador", "Verificá modelo y sistema, instalá el controlador correspondiente y probá una página desde la aplicación habitual. En una multifunción, verificá el escáner por separado con una hoja de prueba.", "hp","epson","brother","naps2"],
   ]],
   ["pantalla","Enciende pero no da imagen","monitor","negro pantalla negra señal sin video imagen",[
     ["Separá monitor y equipo", "Revisá alimentación, entrada seleccionada y cable. Probá con otra pantalla y, en notebooks, con una salida externa.", "screen"],
@@ -244,13 +244,13 @@ const guias = [
   ]],
   ["bateria","La batería dura poco","battery-low","notebook bateria no carga descarga rapido",[
     ["Buscá señales de daño", "Si hay deformación de la carcasa, detené el uso y la carga. No presiones la batería.", "swollen"],
-    ["Compará capacidades", "En Windows, generá el informe con powercfg /batteryreport y abrí la ruta que indica. En Installed batteries anotá Design Capacity y Full Charge Capacity de la misma batería en mWh. Evitá compartir el informe completo.", "battery","processexplorer"],
+    ["Compará capacidades", "En Windows, generá el informe con powercfg /batteryreport y abrí la ruta que indica. En Installed batteries anotá Design Capacity y Full Charge Capacity de la misma batería en mWh. También podés leerlas con BatteryInfoView. Evitá compartir el informe completo.", "battery","batteryinfo"],
     ["Confirmá el repuesto", "Usá el modelo exacto y la referencia del fabricante para evaluar un cambio. Consultá el procedimiento antes de abrir el equipo.", "ifixit","ifixmac"],
   ]],
   ["audio","No se escucha el audio","volume-x","sin sonido microfono auriculares parlantes",[
     ["Aislá la salida", "Confirmá el dispositivo predeterminado, el volumen de la aplicación y si el sonido se desvió a HDMI o Bluetooth.", "audio"],
     ["Contrastá con otro dispositivo", "Probá auriculares conocidos y revisá si Windows detecta el dispositivo integrado y sus controladores.", "audio","catalog"],
-    ["Verificá con la aplicación original", "Reiniciá y probá la misma llamada o contenido con el usuario.", "audio"],
+    ["Verificá con la aplicación original", "Reiniciá y probá la misma llamada o contenido con el usuario. Si ahora hay sonido pero se entrecorta, revisá si coincide con picos de latencia del sistema.", "audio","latencymon"],
   ]],
   ["mac","Una Mac no inicia","laptop","apple macbook no arranca macos reinstalar",[
     ["Identificá la plataforma", "Distinguí procesador Intel de Apple Silicon y revisá las opciones de arranque correspondientes.", "macboot"],
