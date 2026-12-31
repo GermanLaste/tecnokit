@@ -1,6 +1,6 @@
 # TecnoKit · Biblioteca para técnicos de PC
 
-[Abrir la aplicación](https://tecnokit-pi.vercel.app/) · [Probar una guía de diagnóstico](https://tecnokit-pi.vercel.app/#guia/no-arranca)
+Creado por [German Laste](https://github.com/GermanLaste) · [Abrir la aplicación](https://tecnokit-pi.vercel.app/) · [Probar una guía de diagnóstico](https://tecnokit-pi.vercel.app/#guia/no-arranca)
 
 Un técnico llega a una notebook que no inicia. Sabe qué falla, pero puede que todavía no sepa qué herramienta necesita. En TecnoKit puede escribir «no arranca Windows», abrir la guía sugerida y pasar del diagnóstico a la herramienta en el mismo lugar.
 
@@ -23,6 +23,12 @@ En una visita por cortes de Internet, la sección [Pruebas](https://tecnokit-pi.
 ![Revisión temporal de siete puntos con observaciones y resumen para copiar](revision.png)
 
 <img src="guia-movil.png" width="340" alt="Consulta de migración de disco y respuesta técnica en un celular">
+
+## De la experiencia de otros técnicos al taller
+
+En [Atajos de taller](https://tecnokit-pi.vercel.app/#recursos/taller), doce fichas relacionan una herramienta con un problema concreto. Por ejemplo, USBLogView permite comprobar qué periférico se corta al mismo tiempo que se oye el aviso de desconexión. La ficha conserva el enlace al debate y distingue la descarga del fabricante.
+
+Los [scripts de PowerShell](https://tecnokit-pi.vercel.app/#recursos/scripts) muestran el código, los permisos y qué resultado esperar. La página permite copiarlos o descargarlos. El técnico decide cuándo ejecutarlos en Windows.
 
 ## Dos lugares de trabajo
 

@@ -139,7 +139,15 @@ dialog p,.empty p{font-size:14px;line-height:1.55;letter-spacing:-.13px;color:va
 .empty .icon{width:32px;height:32px;color:var(--hint);margin-bottom:15px}
 .empty p{margin:10px 0 20px}
 .empty .btn{margin:auto}
-footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--hint);margin:40px auto 0;padding:24px 0 30px;border-top:1px solid var(--line)}
+footer,.creator,.creator a,.footer-links{display:flex;align-items:center;gap:6px}
+footer{justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin:40px auto 0;padding:22px 0 28px;border-top:1px solid var(--line)}
+.creator a{font-weight:620;color:var(--ink);min-height:32px}
+.creator a:hover{color:var(--accent)}
+.creator svg{width:16px;height:16px}
+.creator .icon{width:14px;height:14px;margin-left:-3px}
+.footer-links{gap:12px}
+.footer-links button{min-height:32px}
+@media(max-width:600px){footer{flex-direction:column;gap:2px}.footer-links{gap:7px;font-size:12px}}
 
 /* Fichas ampliadas, guías y recursos personales */
 body:has(dialog[open]),body:has(#sidebar.open){overflow:hidden}
@@ -165,6 +173,17 @@ textarea{resize:vertical;max-height:200px}
 .note{gap:10px;align-items:flex-start;background:var(--soft);color:var(--ink);padding:14px;border-radius:10px;font-size:13px;line-height:1.5}
 .note svg{color:var(--accent)}
 .source{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 16px;margin:20px 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;font-weight:550;overflow-wrap:anywhere}
+.source .text-btn{margin:0}
+.collection-tip{margin:0 0 18px;color:var(--muted);line-height:1.55;font-size:13.5px}
+.script-view{width:min(760px,94vw)}
+.script-view pre{background:#141e33;color:#e2ecff;padding:16px;border-radius:12px;max-height:34dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 Consolas,monospace;tab-size:2}
+.script-view .bookmark{margin-left:auto}
+.script-view .row .btn{padding-inline:10px;font-size:13px}
+.script-view .row{gap:7px}
+@media(max-width:390px){
+  .script-view .row .btn{padding-inline:8px;font-size:12px}
+  .script-view .row .btn .icon{display:none}
+}
 button:disabled{opacity:.6;cursor:default}
 .progress{gap:15px;color:var(--accent);font-weight:600;font-size:13px;white-space:nowrap}
 progress{accent-color:var(--accent);flex:1;height:10px;min-width:0}
@@ -490,11 +509,13 @@ dialog.keyboard-test{width:min(640px,95vw)}
 #primaryNav{gap:clamp(20px,2.6vw,44px)}
 #primaryNav a{min-height:44px;font-weight:540;color:var(--muted);letter-spacing:-.22px}
 #primaryNav a:is(:hover,[aria-current]){color:var(--accent)}
-.bar-actions{justify-content:end;gap:16px}
+.bar-actions{justify-content:end;gap:9px}
 #reviewButton{color:var(--accent);gap:7px;font-size:13px;font-weight:590;min-height:38px;border-radius:20px;padding:0 13px;background:var(--soft);white-space:nowrap}
 #reviewButton .icon{width:16px}
 #reviewButton:hover,#reviewButton[aria-expanded=true]{background:#305bf4;color:white}
 #topbar .icon-btn .icon{width:22px;height:22px;color:var(--ink)}
+#topbar [data-do=theme] .icon{width:19px;height:19px}
+#topbar [data-do=theme]:hover .icon{color:var(--accent)}
 #sidebar.open{visibility:visible}
 #overlay{position:fixed;inset:0;z-index:4}
 
@@ -612,6 +633,10 @@ dialog.keyboard-test{width:min(640px,95vw)}
   .card p{font-size:13.5px}
   .list .card-foot{grid-column:1/-1}
   .card .card-foot .go{padding-inline:7px;font-size:12px}
+}
+@media(max-width:410px){
+  .bar-actions{gap:3px}
+  #reviewButton .equipo{display:none}
 }
 @media(max-width:370px){
   #topbar .brand{font-size:19px}

@@ -100,6 +100,10 @@ const brands = {
 };
 const windows = new Set(["win11","win10","winarm","eval","media","startup","update","reinstall","winre","activate","catalog"]);
 const simbolos={
+  sdio:["hard-drive-download","indigo"],unattend:["file-cog","blue"],usblog:["cable","teal"],
+  rapr:["cpu","violet"],uniget:["blocks","orange"],fabs:["folder-heart","rose"],
+  winutil:["terminal","indigo"],ddu:["monitor-x","rose"],pinginfo:["activity","cyan"],
+  disk2vhd:["disc-3","blue"],h2testw:["usb","orange"],why11:["badge-check","teal"],
   usbtree:["usb","violet"],batteryinfo:["battery-low","teal"],latencymon:["activity","orange"],
   fastfetch:["terminal","indigo"],naps2:["printer","blue"],
   brave:["globe","orange"],ublock:["shield","rose"],"ublock-lite":["shield-check","rose"],
@@ -126,7 +130,7 @@ function logo(item) {
     const color = ["000000","666666","111111","181717","555555"].includes(hex)?"var(--ink)":"#"+hex;
     body = `<svg class="art" aria-hidden="true" viewBox="0 0 24 24" fill="${color}">${path}</svg>`;
   } else {
-    const [simbolo,color]=simbolos[id]||categorias[item.cat].slice(1);
+    const [simbolo,color]=item.script?["terminal",categorias[item.cat][2]]:simbolos[id]||categorias[item.cat].slice(1);
     body = `<span class="fallback ${color}">${icon(item.custom?"link-2":simbolo)}</span>`;
   }
   return `<span class="logo">${body}</span>`;
@@ -148,6 +152,7 @@ function external(r, direct=false, label="", cls="go") {
   return `<a class="${cls}" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" data-track="${r.id}" title="${escapeHTML(action+" · "+url)}" aria-label="${escapeHTML(nombre)}">${action}${icon(direct?"download":"arrow-up-right")}</a>`;
 }
 function nombreFuente(r) {
+  if (r.debate) return "Ver proyecto";
   if (r.url.startsWith("https://archive.org/")) return "Internet Archive";
   if (r.id==="win11"||r.id==="win10") return "Ir a Microsoft";
   return "Ver versiones";
@@ -161,6 +166,7 @@ function elegirArchivo(r) {
   </select></div>`;
 }
 const destinos={
+  unattend:"Generar XML",ddu:"Ver descargas",fabs:"Ver licencia",
   ublock:"Para Firefox","ublock-lite":"Para Chrome",winarm:"Elegir idioma",archive:"Explorar","archive-soft":"Explorar",
   macos:"Elegir versión",chromeos:"Ver requisitos",ninite:"Elegir apps",office:"Ir a Microsoft",
   hwinfo:"Ver versiones",gpuz:"Elegir servidor",occt:"Ver ediciones",memtest:"Ver versiones",
@@ -176,6 +182,7 @@ function accionArchivo(r) {
   return formato?.startsWith("ISO ") && !formato.includes("ZIP")?"Descargar ISO":"Descargar";
 }
 function acceso(r) {
+  if (r.script) return `<button class="go" data-do="details" data-id="${r.id}">Ver script ${icon("code-xml")}</button>`;
   if (enlacesDe(r).direct) return external(r,true,accionArchivo(r),"go download");
   return external(r,false,r.direct?"Otras versiones":accionExterna(r));
 }
@@ -185,7 +192,8 @@ function card(item,{compacta=false,resumen}={}) {
   if (!compacta) {
     const archivo=enlacesDe(item);
     const archivoSimple=archivo.direct && opcionesArchivo(item).length===1;
-    const detalle=archivoSimple?`<span class="file-type">${escapeHTML(archivo.format)}</span>`:elegirArchivo(item);
+    const detalle=item.script?`<span class="file-type">PowerShell · ${item.permisos}</span>`:
+      archivoSimple?`<span class="file-type">${escapeHTML(archivo.format)}</span>`:elegirArchivo(item);
     if (url.startsWith("https://archive.org/") && archivo.direct) fuente=external(item,false,"Internet Archive","text-btn");
     acciones=bookmark(item)+`<div class="card-foot">${detalle}${acceso(item)}</div>`;
   }
@@ -232,6 +240,7 @@ function catalogoPorTarea() {
     const ids=group.ids.slice(0,disponibles);
     disponibles-=ids.length;
     html+=`<div class="group"><div class="section-head"><h3>${group.title}</h3>
+      ${group.coleccion?`<a class="text-btn" href="#recursos/${group.coleccion}">Ver los ${catalogo.coleccion("recursos",group.coleccion).length} ${icon("arrow-right")}</a>`:""}
       ${group.guide?`<a class="text-btn" href="#guia/${group.guide}">Ver guía ${icon("arrow-right")}</a>`:""}</div>
       ${group.tip?`<p>${group.tip}</p>`:""}</div>${ids.map(id=>card(get(id),{compacta})).join("")}`;
   }
@@ -261,7 +270,7 @@ function results() {
   $("#os").closest("label").hidden=page==="sistemas";
   $("kbd").hidden = !!search.value;
   $('[data-do="clear"]').hidden = !search.value;
-  $("#filters").hidden = $("#openCode").hidden = !soloRecursos;
+  $("#filters").hidden = $("#openCode").hidden = !soloRecursos || subgrupo==="scripts";
   $("#openCode").setAttribute("aria-pressed",soloAbierto);
   $("#filterNumber").textContent = filters || "";
   if (!soloRecursos || inicio) filtersOpen(false);
@@ -306,7 +315,15 @@ function results() {
     target.innerHTML=pruebas ? utilidades.map(u=>`<article class="tip">${enlaceUtilidad(u)}<p>${u.desc}</p></article>`).join("") : tips.map(truco).join("");
   } else if (guidesPage) target.innerHTML=guides.map(guideCard).join("");
   else if (inicio) target.innerHTML=revisando?"":recursosInicio();
-  else if (page==="recursos"&&!query&&!filters&&!soloAbierto) target.innerHTML=catalogoPorTarea();
+  else if (page==="recursos"&&!query&&!filters&&!soloAbierto) {
+    if (!subgrupo) target.innerHTML=catalogoPorTarea();
+    else {
+      $("#context").innerHTML=`<p class="collection-tip">${subgrupo==="scripts"
+        ?"Scripts de TecnoKit para Windows PowerShell 5.1. Abrí uno para leerlo, copiarlo o bajar el archivo PS1."
+        :"Abrí una herramienta para ver un caso de taller, la fuente y el hilo de la comunidad."}</p>`;
+      target.innerHTML=items.map(item=>card(item,{compacta:state.view==="grid"})).join("");
+    }
+  }
   else target.innerHTML=items.slice(0,limit).map(item=>card(item)).join("");
   $(".toolbar").hidden=inicio && revisando || page==="pruebas" && tests.length>0 && !count;
   if (!count && page!=="comunidad" && !extras.length && !(pruebas && tests.length)) {
@@ -405,21 +422,38 @@ function closeModal() {
     history.replaceState(null,"","#"+page+(subgrupo?"/"+subgrupo:""));
   }
 }
+function detalleScript(r) {
+  show(logo(r)+escapeHTML(r.title),`
+    <div class="tags"><span class="badge blue">PowerShell</span> ${r.permisos} · ${r.efecto}</div>
+    <p>${escapeHTML(r.desc)}</p>
+    <pre tabindex="0" aria-label="Código del script"><code>${escapeHTML(r.script)}</code></pre>
+    <div class="row"><button class="btn primary" data-do="copyScript" data-id="${r.id}">${icon("copy")} Copiar código</button>
+      <button class="btn" data-do="saveScript" data-id="${r.id}">${icon("download")} Bajar .ps1</button>${bookmark(r)}</div>
+    <small>Revisá el código antes de usarlo en Windows PowerShell. TecnoKit no lo ejecuta.</small>
+    <p>${escapeHTML(r.lectura)}</p>
+    ${r.id==="ps-bateria"?'<a class="text-btn" href="#probar/bateria">Calcular salud de batería</a>':""}
+    ${external(r,false,"Documentación de Microsoft","text-btn")}
+  `,"script-view");
+}
 function details(r) {
+  if (r.script) return detalleScript(r);
+  const guia=r.example?.[2] && guias.find(g=>g.id===r.example[2]);
+  const foro=r.debate && (r.debate.includes("reddit.com/")?"r/"+r.debate.split("/")[4]:"Technibble");
   const info = r.note || (r.cat==="drivers"?"Verificá modelo, revisión y sistema operativo antes de instalar.":"");
   const archivo=enlacesDe(r);
   const file = archivo.direct ? new URL(archivo.direct).pathname.split("/").pop() : "";
   show(logo(r)+escapeHTML(r.title),`
     <div class="tags">${badge(r)} <span>${r.os==="Windows Linux macOS"?"Windows · Linux · macOS":r.os}</span></div>
     <p>${escapeHTML(r.desc)}</p>
-    ${r.example?`<h3>${escapeHTML(r.example[0])}</h3><p>${escapeHTML(r.example[1])}</p>
-      <a class="text-btn" href="#guia/${r.example[2]}">${icon("book-open")}${guias.find(g=>g.id===r.example[2]).title}</a>`:""}
+    ${r.example?`<h3>${escapeHTML(r.example[0])}</h3><p>${escapeHTML(r.example[1])}</p>`:""}
+    ${guia?`<a class="text-btn" href="#guia/${guia.id}">${icon("book-open")}${guia.title}</a>`:""}
     ${elegirArchivo(r)}
     ${r.id==="archive"?`<form id="archiveForm"><label>Buscar software en Internet Archive<input type="search" required maxlength="100" placeholder="Ej. Windows XP, MS-DOS, OS/2"></label>
       <button class="btn" type="submit">${icon("search")} Buscar en el archivo ${icon("arrow-up-right")}</button></form>`:""}
     ${info?`<div class="note">${icon("info")}<span>${escapeHTML(info)}</span></div>`:""}
     <div class="source"><small>${r.custom?"Recurso personal":"Fuente"}</small><span>${escapeHTML(new URL(r.url).hostname)}</span>
-    ${r.code?`<small>Código abierto</small><a class="text-btn" href="${r.code}" target="_blank" rel="noopener noreferrer">${escapeHTML(r.code.split("/")[3])} · ${r.license} ${icon("arrow-up-right")}</a>`:""}
+    ${foro?`<small>Caso de taller</small><a class="text-btn" href="${r.debate}" target="_blank" rel="noopener noreferrer">${escapeHTML(foro)} ${icon("arrow-up-right")}</a>`:""}
+    ${r.code?`<small>Código abierto</small><a class="text-btn" href="${r.code}" target="_blank" rel="noopener noreferrer">${r.code.startsWith("https://sourceforge.net/")?"SourceForge":escapeHTML(r.code.split("/")[3])} · ${r.license} ${icon("arrow-up-right")}</a>`:""}
     ${r.credit?`<small>Aporte</small><span>${escapeHTML(r.credit)}</span>`:""}
     ${archivo.direct?`<small>${archivo.format}</small><span>${escapeHTML(file&&file.includes(".")?file:new URL(archivo.direct).hostname)}</span>`:""}</div>
     <div class="row">${external(r,false,r.direct?nombreFuente(r):accionExterna(r),"btn"+(!archivo.direct?" primary":""))}
@@ -584,9 +618,12 @@ function settings() {
 }
 function exportData() {
   const {custom,favorites}=state;
+  guardarArchivo("tecnokit.json",JSON.stringify({custom,favorites},null,2),"application/json");
+}
+function guardarArchivo(nombre,contenido,tipo) {
   const link=document.createElement("a");
-  link.href=URL.createObjectURL(new Blob([JSON.stringify({custom,favorites},null,2)],{type:"application/json"}));
-  link.download="tecnokit.json";
+  link.href=URL.createObjectURL(new Blob([contenido],{type:tipo}));
+  link.download=nombre;
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
@@ -614,6 +651,8 @@ async function copyLink(value,btn) {
 
 const actions = {
   ...accionesInicio,
+  copyScript:(btn,r)=>copyLink(r.script,btn),
+  saveScript:(_,r)=>guardarArchivo("TecnoKit-"+r.id.slice(3)+".ps1","\uFEFF"+r.script.replaceAll("\n","\r\n"),"text/plain;charset=utf-8"),
   tips:()=>{
     const query=search.value;
     history.pushState(null,"","#trucos");
@@ -624,7 +663,7 @@ const actions = {
   openCode:()=>{soloAbierto=!soloAbierto;limit=24;results();},
   grid:()=>setView("grid"), list:()=>setView("list"),
   menu:()=>menu($("#overlay").hidden),
-  theme:()=>{state.dark=!state.dark;theme();persist();menu(false);},
+  theme:()=>{state.dark=!state.dark;theme();persist();},
   categories:btn=>{const el=$("#categories");el.hidden=!el.hidden;btn.setAttribute("aria-expanded",!el.hidden);},
   add:()=>{menu(false);editor();}, edit:(_,r)=>editor(r),
   delete:(_,r)=>{
@@ -695,6 +734,7 @@ const actions = {
   mine:()=>{closeModal(); history.replaceState(null,"","#inicio");changePage("inicio");$("#type").value="personal";filtersOpen(true);results();},
   export:exportData, import:()=>$("#inputFile").click(),
   about:()=>show("Fuentes y uso responsable",`
+    <a class="text-btn" href="${$(".creator a").href}" target="_blank" rel="noopener noreferrer">TecnoKit por German Laste · GitHub ${icon("arrow-up-right")}</a>
     <p>TecnoKit reúne ${lista.length} recursos y ${guias.length} guías. Hacé clic en una ficha para consultar el origen y las alternativas de descarga.</p>
     <p>«Descargar» apunta al archivo seleccionado. Revisá el sistema y el formato antes de bajarlo. Si el enlace falla, abrí la fuente desde la ficha para buscar otra versión.</p>
     <p>Confirmá arquitectura, firma, licencia de uso profesional y autorización del titular. Hacé una copia antes de intervenir. Internet Archive incluye aportes comunitarios y MAS es un proyecto de terceros.</p>
@@ -762,6 +802,7 @@ for (const select of filtros) select.onchange=()=>{limit=24;results();};
 window.addEventListener("hashchange",route);
 matchMedia("(max-width: 820px)").onchange=()=>menu(false);
 for (const el of $$("[data-icon]")) el.outerHTML=icon(el.dataset.icon);
+$(".creator a").insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${marcas.github[1]}</svg>`);
 if (/Mac/.test(navigator.platform)) $("kbd").textContent="⌘ K";
 if (clientMode) document.body.classList.add("cliente");
 theme();

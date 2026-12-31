@@ -1,6 +1,27 @@
 # Selección y control de enlaces
 
-El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha. Las [opciones de descarga](../src/descargas.js) indican qué archivo se ofrece para cada sistema, edición o arquitectura. Hay 47 fichas con más de una opción. El selector restringe los archivos al sistema elegido. Cuando falta una variante, la ficha del programa permite consultar al editor.
+El [catálogo](../src/catalogo.js) contiene la fuente de cada ficha. Las [opciones de descarga](../src/descargas.js) indican qué archivo se ofrece para cada sistema, edición o arquitectura. Hay 51 fichas con más de una opción. El selector restringe los archivos al sistema elegido. Cuando falta una variante, la ficha del programa permite consultar al editor.
+
+## Atajos de taller y atribución
+
+Los hilos sirven para identificar problemas que aparecieron en equipos reales. Las fichas resumen un uso posible y enlazan la conversación original. Para las funciones, las licencias y las descargas se consultó al editor de cada programa.
+
+| Caso y conversación | Proyecto o documentación |
+| --- | --- |
+| [Preparar drivers de red sin conexión · Technibble](https://www.technibble.com/forums/threads/snappy-driver-installer-origin.75093/page-2) | [Snappy Driver Installer Origin](https://www.glenn.delahoy.com/snappy-driver-installer-origin/) y [código del proyecto](https://sourceforge.net/p/snappy-driver-installer-origin/code/HEAD/tree/). El archivo torrent requiere un cliente y puede transferir decenas de GB. |
+| [Repetir instalaciones de Windows · r/sysadmin](https://www.reddit.com/r/sysadmin/comments/1qr7c78/) | [Generador de archivos de respuesta de Christoph Schneegans](https://schneegans.de/windows/unattend-generator/). Revisá las opciones de particionado antes de usar el XML. |
+| [Sonido de USB intermitente · r/ArgamingConsultas](https://www.reddit.com/r/ArgamingConsultas/comments/1fw3j78/) | [USBLogView de Nir Sofer](https://www.nirsoft.net/utils/usb_log_view.html). |
+| [Controlador incompatible · r/WindowsHelp](https://www.reddit.com/r/WindowsHelp/comments/1k7m6q7/) | [Driver Store Explorer](https://github.com/lostindark/DriverStoreExplorer). El CSV y el respaldo de paquetes son operaciones distintas. |
+| [Reinstalar una selección de programas · r/WindowsLTSC](https://www.reddit.com/r/WindowsLTSC/comments/1gajtc0/) | [UniGetUI](https://github.com/Devolutions/UniGetUI) y [listas de paquetes](https://devolutions.net/blog/unigetui-update-all-your-windows-software-in-one-place/). |
+| [Migración de perfiles desde un disco secundario · Technibble](https://www.technibble.com/forums/threads/fabs-autobackup-6-pro-a-must-have-tool-for-techs.63933/) | El caso se refiere a una edición anterior. La ficha enlaza [Fab’s AutoBackup 7 Pro](https://store.fpnet.fr/en/software/12-fab-s-autobackup-pro.html), de pago. |
+| [Preparar una PC nueva · r/buildapc](https://www.reddit.com/r/buildapc/comments/1qrmfa0/) | [WinUtil de Chris Titus Tech](https://github.com/ChrisTitusTech/winutil). El PS1 es externo y se ofrece para revisión. |
+| [Pantalla negra al actualizar video · r/AMDHelp](https://www.reddit.com/r/AMDHelp/comments/1tdb9id/) | [DDU de Wagnardsoft](https://www.wagnardsoft.com/display-driver-uninstaller-ddu). La descarga se elige en la página del autor. |
+| [Comparar el router y el acceso a Internet · r/sysadmin](https://www.reddit.com/r/sysadmin/comments/13rc46b/) | [PingInfoView de Nir Sofer](https://www.nirsoft.net/utils/multiple_ping_tool.html). |
+| [Virtualizar una instalación antigua · r/sysadmin](https://www.reddit.com/r/sysadmin/comments/1urpstl/) | [Disk2vhd de Sysinternals](https://learn.microsoft.com/en-us/sysinternals/downloads/disk2vhd). La conversión no garantiza que la máquina virtual arranque. |
+| [Capacidad falsa de una microSD · r/DataHoarder](https://www.reddit.com/r/DataHoarder/comments/1wwf7xd/) | [H2testw de Harald Bögeholz](https://www.heise.de/download/product/h2testw-50539). Reservá la prueba para unidades vacías. |
+| [Requisitos de Windows 11 · r/sysadmin](https://www.reddit.com/r/sysadmin/comments/o74qej/) | [WhyNotWin11](https://github.com/rcmaehl/WhyNotWin11). |
+
+Los [seis scripts locales](../src/scripts.js) son de TecnoKit. Cada ficha enlaza la referencia de Microsoft. Se verificó la sintaxis en Windows PowerShell 5.1 y PowerShell 7 y se simularon las cuatro consultas de lectura. El informe de batería y la exportación de drivers requieren una prueba en un equipo autorizado. El navegador no ejecuta los scripts.
 
 ## Archivos y procedencia
 
@@ -34,7 +55,11 @@ Las fichas de código abierto incluyen el repositorio y la licencia principal de
 
 Para diagnóstico se consultaron también las guías de [Wi-Fi de Microsoft](https://support.microsoft.com/es-es/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows), [configuración de inicio](https://support.microsoft.com/es-es/windows/experience/startup-boot/windows-startup-settings) y [respuesta a ransomware de CISA](https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf). Las pruebas de escritura de F3 se reservan para medios vacíos y prescindibles.
 
-## Control de la entrega del 30 de diciembre de 2026
+## Control de enlaces
+
+En la ampliación del catálogo se verificaron por separado las 12 páginas de los editores, los 12 hilos, las 6 referencias de Microsoft y las 15 opciones de descarga añadidas. Todos devolvieron HTTP 200. Los archivos locales de PowerShell se comprobaron por comparación del contenido descargado con el código mostrado.
+
+### Control previo del 30 de diciembre de 2026
 
 | Destino | Resultado |
 | --- | --- |

@@ -1,71 +1,73 @@
 # TecnoKit
 
-**Una caja de herramientas en español para reparar PC.** Buscá el síntoma, elegí qué probar y llevate un resumen de lo que hiciste. Podés usarla en el taller, en la computadora del cliente o desde un pendrive.
+**Herramientas en español para diagnosticar, reparar y entregar una PC.** Creado por [German Laste](https://github.com/GermanLaste).
 
-[**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Descargas](https://tecnokit-pi.vercel.app/#descargas) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) · [Pruebas sin instalar](https://tecnokit-pi.vercel.app/#pruebas) · [Proponer un aporte](CONTRIBUTING.md)
+[**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Atajos de taller](https://tecnokit-pi.vercel.app/#recursos/taller) · [Scripts](https://tecnokit-pi.vercel.app/#recursos/scripts) · [Descargas](https://tecnokit-pi.vercel.app/#descargas) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente)
 
-![Portada de TecnoKit con el buscador y seis herramientas esenciales](docs/biblioteca.png)
+Windows hace el sonido de desconexión cada cinco minutos. El cliente no sabe qué falla. Escribí `usb se desconecta` en TecnoKit y abrí **USBLogView**. La ficha explica cómo identificar el dispositivo, repetir la prueba sin el hub y distinguir un problema del cable de uno del puerto.
 
-Para empezar, buscá una falla como `no arranca Windows` o el nombre de un programa. Si querés explorar, abrí el [catálogo por tarea](https://tecnokit-pi.vercel.app/#recursos). Tocá una ficha para ver la fuente, las precauciones y las versiones disponibles. La **vista de lista** te permite descargar desde el catálogo sin abrir cada ficha.
+[![Portada de TecnoKit con buscador y herramientas esenciales](docs/biblioteca.png)](https://tecnokit-pi.vercel.app/)
 
-El menú de la esquina superior derecha reúne las categorías, tus favoritos, la comunidad y los ajustes. En el celular también encontrás ahí Descargas, Pruebas y Guías.
+## Encontrá la herramienta por el problema
 
-## Revisá un equipo desde el inicio
+Buscá con **Ctrl + K** o **/**. **Enter** abre la primera sugerencia, prueba o ficha. Para acotar la búsqueda, escribí directamente en la sección que te interesa.
 
-1. En la PC de un cliente, abrí [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) y elegí **Revisar equipo**.
-2. Abrí una prueba desde el panel. Marcá **Bien**, **Revisar** o **No aplica** según lo que observes. Los controles pendientes quedan como **Sin probar**. Para comprobar Internet y el estado del disco, seguí los enlaces y registrá el resultado al volver.
-3. Anotá la falla sin incluir datos del cliente. **Copiar resumen** prepara el texto para la orden de trabajo. La revisión dura hasta que la limpies, recargues o cierres la pestaña.
-
-En tu propia PC, abrí una ficha y usá el marcador para guardarla. En la portada, **A mano** reemplaza la selección inicial con hasta seis favoritos y enlaces propios. Tus favoritos aparecen primero.
-
-## Encontrá el archivo para el equipo que tenés delante
-
-En [Descargas](https://tecnokit-pi.vercel.app/#descargas) hay **82 recursos y 180 opciones** de archivo. Filtrá por sistema y elegí la arquitectura o edición en la misma tarjeta. Por ejemplo, en [Programas](https://tecnokit-pi.vercel.app/#descargas/apps) elegí Linux y buscá Brave para descargar el paquete DEB. Para otra distribución, consultá **Ver versiones**.
-
-| Trabajo | Acceso |
+| Lo que pasa en el taller | Por dónde empezar |
 | --- | --- |
-| Preparar una instalación | [Windows](https://tecnokit-pi.vercel.app/#sistemas/windows) · [Linux](https://tecnokit-pi.vercel.app/#sistemas/linux) · [macOS](https://tecnokit-pi.vercel.app/#sistemas/macos) |
-| Diagnosticar desde un USB | [Testeo y rescate](https://tecnokit-pi.vercel.app/#sistemas/testeo) · [Herramientas de taller](https://tecnokit-pi.vercel.app/#descargas/taller) |
-| Dejar lista la PC | [Programas básicos](https://tecnokit-pi.vercel.app/#software/basicos) con Brave, Firefox, uBlock Origin, qBittorrent, 7-Zip y lectores de documentos |
+| Reinstalaste Windows y la notebook quedó sin red | En [Atajos de taller](https://tecnokit-pi.vercel.app/#recursos/taller), buscá **Snappy Driver Installer Origin**. El ZIP trae el programa. Para usarlo sin conexión, prepará también los paquetes de red. |
+| La PC vieja no arranca y el cliente necesita sus datos | Leé [Recuperar archivos](https://tecnokit-pi.vercel.app/#guia/datos) antes de intervenir. Si el disco está sano, **Fab’s AutoBackup Pro** permite migrar perfiles. Es una herramienta paga. |
+| Una videollamada se corta aunque el test de velocidad da bien | Abrí [Pruebas de red](https://tecnokit-pi.vercel.app/#pruebas) y compará cable con Wi-Fi en la [guía de conexión](https://tecnokit-pi.vercel.app/#guia/wifi). |
+| Tenés que instalar las mismas aplicaciones en varias PC | Armá una lista reutilizable con **UniGetUI** o elegí un instalador en [Programas básicos](https://tecnokit-pi.vercel.app/#software/basicos). |
+| El SSD clonado solo arranca con el HDD conectado | Seguí la [guía de migración](https://tecnokit-pi.vercel.app/#guia/migrar) antes de borrar el disco anterior. |
 
-**Descargar** abre el archivo indicado. Si el editor pide un modelo, una cuenta o una tienda, la tarjeta indica dónde continuar. Los EXE de Windows 10 y 11 permiten crear un USB o guardar una ISO. Las copias de Enterprise LTSC en [Internet Archive](https://tecnokit-pi.vercel.app/#sistemas/archivo) son comunitarias. Verificá su procedencia, integridad y licencia antes de usarlas. La evaluación de Microsoft tiene su propia ficha.
+El [catálogo](https://tecnokit-pi.vercel.app/#recursos) agrupa **174 recursos en 12 categorías**. Hay 41 fichas con código y licencia, [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) y [10 trucos de taller](https://tecnokit-pi.vercel.app/#trucos). Las fichas de **Atajos de taller** enlazan al proyecto original y al hilo de la comunidad que inspiró cada caso.
 
-## Probalo con una falla
+<details>
+<summary>Ver un caso de taller y su fuente</summary>
 
-> «Las videollamadas se cortan, pero el test de velocidad da bien».
+![Ficha de USBLogView con ejemplo, descarga y crédito a la comunidad](docs/caso-usb.png)
 
-1. Abrí la [guía de conexión](https://tecnokit-pi.vercel.app/#guia/wifi) y elegí qué observás en el adaptador activo.
-2. Compará [ping y variación](https://www.meter.net/ping-test/) y [pérdida de paquetes](https://packetlosstest.com/) por cable y Wi-Fi. Repetí cada prueba con el mismo servidor y los mismos ajustes.
-3. Si el problema aparece al subir archivos, revisá la [latencia bajo carga](https://speed.cloudflare.com/). Pedí permiso antes de abrir esa prueba. Puede empezar sola y consumir hasta 200 MB.
-4. Desplegá **Comparar cable y Wi-Fi** en la guía. Ingresá los valores de cada prueba para ver la diferencia. Repetí la llamada desde el puesto habitual y copiá el resumen con las mediciones en la orden de trabajo.
+</details>
 
-En [Pruebas](https://tecnokit-pi.vercel.app/#pruebas), los tres sitios externos se abren en otra pestaña. Abrir TecnoKit no inicia mediciones. La latencia hasta un servidor de prueba no identifica por sí sola dónde está la falla.
+## Scripts listos para revisar
 
-## Qué hay adentro
+En [Scripts](https://tecnokit-pi.vercel.app/#recursos/scripts) podés leer, copiar o guardar seis archivos de PowerShell. **La web no ejecuta comandos.** Revisá el contenido y los permisos con el titular del equipo antes de usarlo.
 
-| Para qué | Dónde empezar |
+| Tarea | Qué hace en la PC |
 | --- | --- |
-| Orientar el diagnóstico | [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) con una consulta, una respuesta técnica y cómo confirmar el resultado. Probá [Windows no arranca](https://tecnokit-pi.vercel.app/#guia/no-arranca) o [recuperar archivos](https://tecnokit-pi.vercel.app/#guia/datos). |
-| Elegir software | 156 recursos en 12 categorías. El filtro **Código abierto** reúne 36 fichas con enlace al código y datos de licencia. |
-| Probar sin instalar | [Teclado](https://tecnokit-pi.vercel.app/#probar/teclado), [sonido](https://tecnokit-pi.vercel.app/#probar/sonido), [pantalla](https://tecnokit-pi.vercel.app/#probar/pantalla), [mouse](https://tecnokit-pi.vercel.app/#probar/mouse), [capacidad de batería](https://tecnokit-pi.vercel.app/#probar/bateria) y [tiempo de copia](https://tecnokit-pi.vercel.app/#probar/copia). Las seis funcionan sin red. |
-| Contrastar una sospecha | [10 trucos de taller](https://tecnokit-pi.vercel.app/#trucos), desde detectar un lector de SD defectuoso hasta probar si un SSD clonado realmente arranca solo. |
+| Ficha técnica, lista de programas, dispositivos con errores e historial de reinicios | Cuatro consultas de solo lectura. Los resultados aparecen en la consola. |
+| Informe de batería | Crea un HTML temporal. Con los valores del informe podés [calcular la salud de la batería](https://tecnokit-pi.vercel.app/#probar/bateria). |
+| Respaldo de drivers | Requiere administrador. Exporta controladores de terceros a una carpeta nueva en el destino elegido. |
 
-Usá **Ctrl + K** o **/** para buscar en todo TecnoKit. **Enter** abre la primera sugerencia, prueba o ficha. Para buscar solo en una sección, escribí directamente en su buscador. Abrí el título de una ficha para ver la fuente y las precauciones. [Fuentes y alcance del control](docs/FUENTES.md).
+<details>
+<summary>Ver una ficha de PowerShell</summary>
 
-## En la PC del cliente
+![Permisos, código y resultado esperado del diagnóstico de dispositivos](docs/script.png)
 
-- Con [modo cliente](https://tecnokit-pi.vercel.app/?cliente) la aplicación no lee ni escribe la biblioteca del navegador. Al recargar se pierden los cambios. El navegador puede conservar su propio historial y las descargas.
-- En modo normal, favoritos, recientes, preferencias y recursos personales se guardan en el navegador. **Ajustes** permite exportar e importar favoritos y enlaces propios en JSON. La importación respeta los IDs existentes.
-- Las marcas y respuestas de las guías duran hasta recargar. Compartir el enlace de una guía solo incluye su identificador. El resumen copiado sí incluye tus observaciones.
-- El HTML portátil incluye el catálogo, las guías y las pruebas locales. Las páginas de terceros, las descargas y el foro requieren Internet.
+</details>
 
-## Compartir experiencia
+## Trabajar en la PC del cliente
 
-**Guardar recurso** agrega un enlace personal. Para recomendarlo al resto, entrá en [Comunidad](https://tecnokit-pi.vercel.app/#comunidad). Podés preparar una propuesta con fuente, resultado y crédito, y copiarla sin enviarla.
+1. Abrí el [modo cliente](https://tecnokit-pi.vercel.app/?cliente) y elegí **Revisar equipo**. TecnoKit deja intactos los favoritos y el historial de la biblioteca. El navegador puede conservar su propio historial y los archivos descargados.
+2. Probá [teclado](https://tecnokit-pi.vercel.app/#probar/teclado), [pantalla](https://tecnokit-pi.vercel.app/#probar/pantalla), [mouse](https://tecnokit-pi.vercel.app/#probar/mouse) y [sonido](https://tecnokit-pi.vercel.app/#probar/sonido). Marcá **Bien**, **Revisar** o **No aplica** según lo que observes.
+3. Anotá la falla sin datos personales y elegí **Copiar resumen** para la orden de trabajo. Al limpiar la revisión, recargar o cerrar la pestaña se pierde el registro.
 
-**Consultar foro** pide los temas públicos de GitHub sin usar credenciales. Mientras el repositorio sea privado solo podrás preparar borradores. Con Issues públicos podrás ordenar temas por votos, comentarios o fecha y abrir GitHub para publicar con tu cuenta. La incorporación al catálogo requiere revisión.
+En tu computadora, marcá tus herramientas favoritas para tener hasta seis accesos en la portada. El ícono de luna o sol de la barra superior cambia el tema. **Menú → Ajustes** permite exportar e importar enlaces propios y favoritos en JSON.
 
-[Cómo contribuir y dar crédito](CONTRIBUTING.md) · [Créditos gráficos](assets/licencias/index.txt) · [Presentación del proyecto](docs/PORTFOLIO.md)
+## Descargar y trabajar sin conexión
+
+[Descargas](https://tecnokit-pi.vercel.app/#descargas) reúne **91 fichas y 195 opciones de archivo**. Elegí sistema y arquitectura desde la tarjeta o usá la vista de lista del catálogo. Para preparar un USB, entrá en [Windows](https://tecnokit-pi.vercel.app/#sistemas/windows), [Linux](https://tecnokit-pi.vercel.app/#sistemas/linux), [macOS](https://tecnokit-pi.vercel.app/#sistemas/macos) o [Testeo y rescate](https://tecnokit-pi.vercel.app/#sistemas/testeo).
+
+- **Antes de salir al taller**, generá `dist/TecnoKit.html` con `node portatil.js`. Ese único archivo lleva el buscador, las fichas, los scripts, las guías y seis utilidades locales. Las descargas externas, las pruebas de Internet y el foro necesitan conexión.
+- **Antes de instalar**, comprobá la fuente, la firma y la licencia. Las ISO de Enterprise LTSC alojadas en [Internet Archive](https://tecnokit-pi.vercel.app/#sistemas/archivo) son copias comunitarias. La evaluación de Microsoft tiene su propia ficha. Consultá [fuentes y límites de la verificación](docs/FUENTES.md).
+
+## Aportar a TecnoKit
+
+**Guardar recurso** incorpora un enlace a tu biblioteca personal. Para recomendarlo al resto, abrí [Comunidad](https://tecnokit-pi.vercel.app/#comunidad), explicá en qué equipo lo probaste, qué resolvió y cómo querés figurar en los créditos. Podés copiar el borrador sin enviarlo.
+
+La lectura del foro de GitHub se inicia al elegir **Consultar foro**. Mientras el repositorio sea privado, la comunidad puede preparar borradores. La publicación en GitHub requiere una cuenta y que los Issues sean públicos. Los aportes se revisan antes de incorporarlos al catálogo.
+
+[Cómo contribuir](CONTRIBUTING.md) · [Créditos gráficos](assets/licencias/index.txt) · [Presentación del proyecto](docs/PORTFOLIO.md)
 
 ## Ejecutar y verificar
 
@@ -80,6 +82,8 @@ Abrí [127.0.0.1:4173](http://127.0.0.1:4173/) y cerrá el servidor con Ctrl + C
 | Comando | Resultado |
 | --- | --- |
 | `node --test` | Comprueba catálogo, variantes de descarga, filtros, búsqueda, decisiones, cálculos, propuestas y archivos de publicación. |
+| `powershell.exe -NoProfile -File ./tests/scripts.ps1` | Valida la sintaxis de los seis scripts en Windows PowerShell 5.1 y prueba las cuatro consultas con datos simulados. |
+| `./tests/scripts.ps1` | Repite el control en la sesión de PowerShell actual. No genera informes reales ni exporta controladores. |
 | `node portatil.js` | Genera `dist/TecnoKit.html` para llevar en un USB. |
 | `./empaquetar.ps1` | Regenera el HTML y crea `dist/TecnoKit-web.zip` con los archivos de [publicos.json](publicos.json) verificados. Requiere PowerShell 7. |
 | `node --test && node preparar-web.js` | Ejecuta la preparación de [Vercel](vercel.json) en `dist/web/`. |
@@ -92,15 +96,14 @@ node portatil.js
 node tests/navegador.js
 ```
 
-El recorrido usa Edge instalado, un perfil temporal, datos de foro simulados y el puerto local 4181. Comprueba la navegación por menú y teclado, las dos vistas del catálogo, las descargas por plataforma y la apertura sin conexión. Las capturas quedan en `build/`.
+El recorrido usa Edge instalado, un perfil temporal, datos de foro simulados y el puerto local 4181. Comprueba el cambio de tema, las dos vistas del catálogo, los créditos, las descargas por plataforma y la apertura sin conexión. Compara el código visible con el texto copiado y cada PS1 descargado. Las capturas quedan en `build/`.
 
 Con Internet, comprobá la interfaz de los tres tests de red y las respuestas de los destinos del catálogo. El segundo comando requiere PowerShell 7, curl.exe y la carpeta `build/`.
 
 ```powershell
 node tests/pruebas-red.js
 ./tests/enlaces.ps1 | Export-Csv build/estado-final.csv -NoTypeInformation
-./tests/enlaces.ps1 -Ids supergrub,dotnet
-./tests/enlaces.ps1 -Ids naps2,usbtree,fastfetch,batteryinfo,latencymon
+./tests/enlaces.ps1 -Ids sdio,ddu,unattend,h2testw,fabs,disk2vhd,usblog,pinginfo,rapr,why11,uniget,winutil
 ```
 
 ### Publicación
@@ -110,3 +113,7 @@ La integración con Vercel publica los cambios enviados a `main` en [tecnokit-pi
 ```powershell
 git push origin main
 ```
+
+## Autor y créditos
+
+[German Laste](https://github.com/GermanLaste) creó y mantiene TecnoKit. El código de cada herramienta externa, sus marcas y sus licencias pertenecen a sus respectivos titulares. Los casos de taller enlazan las conversaciones originales. Las [fuentes de los scripts](src/scripts.js) incluyen las referencias técnicas de Microsoft.

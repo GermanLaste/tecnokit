@@ -37,6 +37,20 @@ const descargas = (() => {
     mac("macOS Intel · TAR.BZ2",testdisk+"mac_intel_x86_64.tar.bz2")
   ];
   const paquetes={
+    sdio:[win("Solo programa · ZIP","www.glenn.delahoy.com/downloads/sdio/SDIO_2.0.10.898.zip"),
+      win("Con paquetes · torrent","www.glenn.delahoy.com/downloads/sdio/SDIO_Update.torrent")],
+    rapr:[win("Windows · ZIP",github("lostindark/DriverStoreExplorer","v1.0.75")+"DriverStoreExplorer-v1.0.75.zip")],
+    usblog:[win("Windows · ZIP","www.nirsoft.net/utils/usblogview.zip")],
+    pinginfo:[win("Windows x64 · ZIP","www.nirsoft.net/utils/pinginfoview-x64.zip"),win("Windows x86 · ZIP","www.nirsoft.net/utils/pinginfoview.zip")],
+    disk2vhd:[win("Windows · ZIP","download.sysinternals.com/files/Disk2vhd.zip")],
+    h2testw:[win("Windows · ZIP","www.heise.de/ct/Redaktion/bo/downloads/h2testw_1.4.zip")],
+    why11:[win("Windows x64 · EXE",github("rcmaehl/WhyNotWin11","2.7.0")+"WhyNotWin11.exe"),
+      win("Windows x86 · EXE",github("rcmaehl/WhyNotWin11","2.7.0")+"WhyNotWin11_x86.exe")],
+    uniget:[win("Windows x64 · EXE",github("Devolutions/UniGetUI","v2027.1.0")+"UniGetUI.Installer.x64.exe"),
+      win("Windows ARM64 · EXE",github("Devolutions/UniGetUI","v2027.1.0")+"UniGetUI.Installer.arm64.exe"),
+      win("Windows x64 · ZIP",github("Devolutions/UniGetUI","v2027.1.0")+"UniGetUI.x64.zip"),
+      win("Windows ARM64 · ZIP",github("Devolutions/UniGetUI","v2027.1.0")+"UniGetUI.arm64.zip")],
+    winutil:[win("PowerShell · PS1",github("ChrisTitusTech/winutil","26.12.13")+"winutil.ps1")],
     usbtree:[win("Windows x64 · ZIP","www.uwe-sieber.de/files/UsbTreeView_x64.zip"),
       win("Windows ARM64 · ZIP","www.uwe-sieber.de/files/UsbTreeView_arm64.zip"),
       win("Windows x86 · ZIP","www.uwe-sieber.de/files/UsbTreeView_Win32.zip")],

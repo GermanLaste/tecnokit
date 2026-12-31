@@ -10,7 +10,7 @@ test("El orden por tarea conserva todos los recursos sin duplicarlos",()=>{
   assert.deepEqual(grupos.flatMap(g=>g.ids).sort(),lista.map(r=>r.id).sort());
   for (const g of grupos.filter(g=>g.guide)) assert.ok(guias.some(guia=>guia.id===g.guide));
   for (const r of lista.filter(r=>r.code)) {
-    assert.match(r.code,/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/);
+    assert.match(r.code,/^https:\/\/(?:github\.com\/[\w.-]+\/[\w.-]+|sourceforge\.net\/p\/[\w.-]+\/code\/HEAD\/tree\/)$/);
     assert.ok(r.license && r.tags.includes("codigo abierto"),r.id);
   }
 });

@@ -1,6 +1,7 @@
 // Prueba opcional de punta a punta con Edge y un perfil descartable.
 const {chromium} = require("../build/node_modules/playwright-core");
 const path = require("node:path");
+const fs = require("node:fs");
 const {pathToFileURL}=require("node:url");
 const assert = require("node:assert/strict");
 const {lista}=require("../src/catalogo");
@@ -35,6 +36,14 @@ async function run() {
       Object.defineProperty(navigator,"clipboard",{value:{writeText:async t=>window.copied=t}});
     });
     await page.goto(site);
+    const perfil="https://github.com/GermanLaste";
+    assert.equal(await el("footer a").getAttribute("href"),perfil);
+    assert.equal(await el("footer a").getAttribute("target"),"_blank");
+    assert.ok(await el("footer a svg:first-child path").evaluate(n=>n.getTotalLength()>0));
+    await click("footer [data-do=about]");
+    assert.ok(await el('#modal a[href="'+perfil+'"]').isVisible());
+    await act("close");
+    await page.evaluate(()=>scrollTo(0,0));
     assert.equal(await text("#count"),String(lista.length));
     await page.evaluate(()=>document.fonts.ready);
     await shot("biblioteca");
@@ -50,6 +59,11 @@ async function run() {
     await act("close");
     await page.setViewportSize({width:390,height:844});
     await shot("portada-movil");
+    await click("#topbar [data-do=theme]");
+    assert.ok(await el(".dark #topbar [aria-label='Modo claro']").isVisible());
+    assert.ok(await el("#sidebar").isHidden());
+    await click("#topbar [data-do=theme]");
+    assert.ok(await el("#topbar [aria-label='Modo oscuro']").isVisible());
     await page.setViewportSize({width:1366,height:768});
     assert.equal(await el(".home .card").count(),6);
     assert.doesNotMatch(await text("#library"),/Detectar el cuello de botella/);
@@ -84,6 +98,8 @@ async function run() {
     }
     await act("close");
     await click(".checks a[href='#guia/wifi']");
+    await el("#reader .thread").waitFor();
+    assert.ok(await el("footer a").isVisible());
     await click(".reader-bar a");
     assert.equal(await el("[data-check=teclado]").inputValue(),"ok");
     await act("copyReview");
@@ -191,6 +207,35 @@ async function run() {
     await click("[data-card=crystal] .title");
     assert.match(await text("#modal a.primary"),/Descargar/);
     await act("close");
+    await click(".families a[href='#recursos/taller']");
+    await el("[data-card=pinginfo]").waitFor();
+    assert.equal(await el("#results .card").count(),lista.filter(r=>r.debate).length);
+    await shot("atajos");
+    for (const r of lista.filter(r=>r.debate)) {
+      await click('[data-card="'+r.id+'"] .title');
+      assert.equal(await text("#modal h3"),r.example[0]);
+      assert.ok(await el('#modal .source a[href="'+r.debate+'"]').isVisible());
+      if (r.id==="usblog") await shot("caso-usb");
+      await act("close");
+    }
+    await click(".families a[href='#recursos/scripts']");
+    await el("[data-card=ps-equipo]").waitFor();
+    assert.ok(await el("#openCode").isHidden());
+    for (const r of lista.filter(r=>r.script)) {
+      await click('[data-card="'+r.id+'"] .title');
+      assert.equal(await el("pre code").textContent(),r.script);
+      if (r.id==="ps-dispositivos") await shot("script");
+      await act("copyScript");
+      assert.equal(await page.evaluate(()=>window.copied),r.script);
+      const guardado=page.waitForEvent("download");
+      await act("saveScript");
+      const archivo=await guardado;
+      assert.equal(archivo.suggestedFilename(),"TecnoKit-"+r.id.slice(3)+".ps1");
+      assert.equal(fs.readFileSync(await archivo.path(),"utf8"),"\uFEFF"+r.script.replaceAll("\n","\r\n"));
+      await act("close");
+    }
+    await click(".families a[href='#recursos']");
+    await el("#openCode").waitFor();
     await act("openCode");
     assert.equal(await text("#count"),String(lista.filter(r=>r.code).length));
     await click(".card:first-child .title");
@@ -308,13 +353,11 @@ async function run() {
     await act("resetFilters");
     await act("filters");
     await act("list");
-    await abrirMenu();
     await act("theme");
     await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
     await shot("lista");
     await page.reload();
     assert.ok(await el(".dark #results.list").count());
-    await abrirMenu();
     await act("theme");
     await act("grid");
     await abrirMenu();
@@ -375,8 +418,9 @@ async function run() {
     await page.goto(site+"#favoritos");
     assert.equal(await text("#count"),"1");
     await page.goto(site+"#recursos");
-    await el("[data-card=rufus]").waitFor();
+    await el("#results .group").first().waitFor();
     while (await el("#more button").count()) await act("more");
+    await el("[data-card=rufus]").waitFor();
     assert.equal(await el(".card").count(),lista.length+1);
     await act("list");
     assert.equal(await el(".card-foot").count(),lista.length+1);
@@ -400,6 +444,9 @@ async function run() {
     await page.setViewportSize({width:390,height:844});
     await page.evaluate(()=>scrollTo(0,0));
     await shot("favoritos-movil");
+    await el("footer").scrollIntoViewIfNeeded();
+    await shot("credito-movil");
+    await page.evaluate(()=>scrollTo(0,0));
     await click("#topbar [data-do=menu]");
     await click('#mainNav a[href="#guias"]');
     await click('a[href="#guia/migrar"]');
@@ -436,6 +483,13 @@ async function run() {
       await act("close");
       await search("mass activation");
       assert.equal(await text("#count"),"1");
+      await search("scripts");
+      await page.keyboard.press("Enter");
+      await el(".script-view").waitFor();
+      await noOverflow();
+      await act("copyScript");
+      assert.match(await page.evaluate(()=>window.copied),/Get-CimInstance/);
+      await act("close");
       await search("sin wifi");
       await click(".suggestion");
       await el("#answer").selectOption("2");

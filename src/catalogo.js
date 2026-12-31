@@ -207,7 +207,7 @@ const catalogo = (() => {
     ["qbittorrent","qBittorrent","Cliente de torrents para descargar archivos compartidos por pares, como una ISO de Linux.","www.qbittorrent.org/download",A,"torrent bittorrent qbitorrent magnet descargas p2p","downloads.sourceforge.net/project/qbittorrent/qbittorrent-win32/qbittorrent-5.3.2/qbittorrent_5.3.2_x64_setup.exe","Usalo con material autorizado. Confirmá carpeta y límites de subida con el titular. El programa puede seguir compartiendo después de completar la descarga."],
     ["sumatra","SumatraPDF","Lector liviano para abrir PDF, manuales y libros EPUB en equipos con pocos recursos.","www.sumatrapdfreader.org/download-free-pdf-viewer",W,"sumatra pdf lector adobe reader documentos oficina abrir","www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe"],
     ["ninite", "Ninite", "Elegí varias aplicaciones para instalarlas juntas en un equipo recién preparado.", "ninite.com/", W, "instalar programas basicos post formateo chrome office desatendido", "", "Consultá las condiciones de uso profesional antes de utilizarlo en equipos de clientes."],
-    ["7zip", "7-Zip", "Comprimí archivos y extraé paquetes ZIP, 7z, RAR e imágenes ISO.", "www.7-zip.org/download.html", W, "descomprimir winrar abrir zip", "github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe"],
+    ["7zip", "7-Zip", "Creá ZIP y 7z. Extraé archivos RAR o abrí una ISO para copiar un archivo sin montarla.", "www.7-zip.org/download.html", W, "descomprimir winrar abrir zip", "github.com/ip7z/7zip/releases/download/26.07/7z2607-x64.exe"],
     ["sysinternals", "Sysinternals Suite", "Paquete de utilidades de Microsoft para investigar problemas de Windows.", sys+"sysinternals-suite/", W, "diagnostico portable tecnicos procesos kit herramientas", zip+"SysinternalsSuite.zip"],
     ["office", "Microsoft 365 y Office", "Instalá o reinstalá Word, Excel y otras apps desde la cuenta del titular.", ms+"office/lifecycle/officeinstall/download-install-or-reinstall-microsoft-365-or-office-2024-on-a-pc-or-mac", "Windows macOS", "office instalar reinstalar 365 outlook"],
     ["libreoffice", "LibreOffice", "Suite de oficina para trabajar con documentos, planillas y presentaciones.", "es.libreoffice.org/descarga/", A, "office word excel alternativa libre ofimatica"],
@@ -293,6 +293,62 @@ const catalogo = (() => {
   proyecto("software","sharex","ShareX","ShareX/ShareX","GPL 3",W,
     "Documentá un error intermitente con capturas de una zona de la pantalla.","recorte captura grabar evidencia error",
     "Con permiso del titular, elegí guardado local y desactivá la subida automática. Recortá datos privados antes de compartir la evidencia.");
+  grupo("drivers",[
+    ["sdio","Snappy Driver Installer Origin","Instalá el driver de red sin conexión después de formatear. Prepará los paquetes en el taller.","www.glenn.delahoy.com/snappy-driver-installer-origin/",W,
+      "sdio falta wifi drivers sin internet ethernet lan notebook offline drivers sin conexion formateo","","El ZIP trae solo el programa. El torrent incluye los paquetes y puede ocupar decenas de GB. Priorizá el fabricante y evitá actualizar en bloque lo que ya funciona."],
+    ["ddu","Display Driver Uninstaller","Limpiá restos de un driver de video cuando falla la desinstalación normal de NVIDIA, AMD o Intel.","www.wagnardsoft.com/display-driver-uninstaller-ddu",W,
+      "ddu cambio placa video gpu pantalla negra driver grafico radeon geforce","","Dejá listo el controlador correcto y un punto de restauración. Seguí las indicaciones de Wagnardsoft para usar el modo seguro. Evitá la limpieza como rutina."],
+  ]);
+  grupo("usb",[
+    ["unattend","Schneegans · Autounattend","Generá desde la web un XML para repetir idioma, teclado y otras opciones al instalar Windows.","schneegans.de/windows/unattend-generator/",W,
+      "autounattend.xml instalación desatendida automatizar instalar windows 11 pendrive formatear varias pc oobe","","Dejá manual la elección del disco. No ingreses claves ni contraseñas del cliente. Revisá el XML y probalo en una máquina virtual antes de llevarlo al taller."],
+    ["h2testw","H2testw","Comprobá si un pendrive o una microSD guarda y devuelve la capacidad que promete.","www.heise.de/download/product/h2testw-50539",W,
+      "memoria falsa sd trucha adulterada usb pierde archivos capacidad real verificar tarjeta corrupta","","La prueba escribe en la unidad. Usá solo un medio vacío y prescindible, después de recuperar los datos. Si hay errores, repetí con otro lector."],
+  ]);
+  grupo("datos",[
+    ["fabs","Fab’s AutoBackup 7 Pro","Migrá datos y configuraciones de varios perfiles de Windows desde otro disco. Herramienta paga.","store.fpnet.fr/en/software/12-fab-s-autobackup-pro.html",W,
+      "fabs pasar todo a otra pc nueva usuario migrar perfiles correo favoritos datos backup reinstalar","","Requiere licencia. Pedí permiso para cada perfil y confirmá qué datos están solo en la nube. Los programas se reinstalan aparte."],
+    ["disk2vhd","Disk2vhd","Convertí una instalación física de Windows en un disco virtual para probar una aplicación antigua.",sys+"disk2vhd",W,
+      "p2v virtualizar pc vieja sistema heredado programa viejo hyper-v vhd vhdx migrar maquina virtual","","Usalo en discos sanos. No admite volúmenes con BitLocker activo. La copia contiene datos del cliente. Verificá la licencia y si el programa depende de hardware físico."],
+  ]);
+  grupo("diagnostico",[
+    ["usblog","USBLogView","Descubrí qué dispositivo se desconecta cuando Windows hace el sonido de USB sin motivo aparente.","www.nirsoft.net/utils/usb_log_view.html",W,
+      "usb se desconecta solo ruido sonido intermitente conecta mouse teclado puerto falso contacto nirsoft","","Registra los cambios mientras está abierto. Quitá los números de serie antes de compartir el registro."],
+  ]);
+  grupo("redes",[
+    ["pinginfo","PingInfoView","Compará el ping al router y a Internet al mismo tiempo para ubicar cortes intermitentes.","www.nirsoft.net/utils/multiple_ping_tool.html",W,
+      "ping simultaneo varios destinos router internet se corta red puerta enlace nirsoft","","Elegí destinos autorizados que respondan a ping. Algunos equipos limitan las respuestas. Confirmá la caída con la aplicación afectada."],
+  ]);
+  proyecto("drivers","rapr","Driver Store Explorer","lostindark/DriverStoreExplorer","GPL 2",W,
+    "Identificá y exportá los drivers de terceros antes de reinstalar Windows.","rapr driverstoreexplorer respaldo guardar controladores drivers viejos incompatibles copia antes de formatear inf",
+    "Exportá los paquetes completos. El CSV solo enumera controladores. Un paquete sin dispositivo asociado todavía puede ser necesario.");
+  proyecto("diagnostico","why11","WhyNotWin11","rcmaehl/WhyNotWin11","LGPL 3",W,
+    "Identificá qué requisito de Windows 11 falla en una PC, desde el TPM hasta el procesador.","compatibilidad requisitos no compatible windows 11 tpm 2.0 secure boot arranque seguro",
+    "Confirmá el resultado con el fabricante. Antes de tocar el firmware, comprobá que el titular tenga acceso a la recuperación de BitLocker.");
+  proyecto("software","uniget","UniGetUI","Devolutions/UniGetUI","MIT",W,
+    "Guardá una selección de programas para reinstalarlos juntos en la siguiente PC.","wingetui paquete lote instalar varios programas juntos despues formateo software bundle aplicaciones",
+    "Un paquete de instalación no guarda datos personales ni licencias. Revisá el origen y las condiciones de cada aplicación.");
+  proyecto("reparacion","winutil","WinUtil · Chris Titus Tech","ChrisTitusTech/winutil","MIT",W,
+    "Reutilizá una selección de instalaciones y ajustes de Windows desde una interfaz de PowerShell.","ctt chris titus utility script instalar programas configuracion ajustes post formateo",
+    "Script externo con privilegios de administrador. Leé el PS1 antes de usarlo. Evitá aplicar perfiles completos o desactivar protecciones en una PC de cliente.");
+  fuentes.sdio=["https://sourceforge.net/p/snappy-driver-installer-origin/code/HEAD/tree/","GPL 3 / CC BY"];
+  // Los hilos aportan el contexto del caso. Las descargas apuntan siempre al editor.
+  const reddit=(foro,id)=>"https://www.reddit.com/r/"+foro+"/comments/"+id+"/";
+  const technibble="https://www.technibble.com/forums/threads/";
+  const casosTaller={
+    sdio:["La notebook quedó sin Wi-Fi ni Ethernet","Antes de salir, cargá los paquetes de red en el USB. En la PC sin conexión, comprobá el modelo del adaptador e instalá solo el controlador que falta. Probá la red después de reiniciar.","wifi",technibble+"snappy-driver-installer-origin.75093/page-2"],
+    unattend:["Tres equipos con el mismo teclado","Guardá la distribución latinoamericana y la región en autounattend.xml. Dejá las cuentas y las particiones para cada equipo. Poné el archivo en la raíz del USB de instalación.","instalar",reddit("sysadmin","1qr7c78")],
+    usblog:["Suena el USB cada cinco minutos","Dejá el registro abierto hasta oír el sonido. Buscá la hora y el dispositivo que se desconectó. Probalo sin el hub y después con otro cable, cambiando una sola cosa por vez.",null,reddit("ArgamingConsultas","1fw3j78")],
+    rapr:["Windows señala un controlador incompatible","Ubicá el archivo INF y compará proveedor, versión y dispositivo. Exportá el paquete antes de buscar un reemplazo. No borres todos los controladores que aparezcan en desuso.",null,reddit("WindowsHelp","1k7m6q7")],
+    uniget:["Siempre instalás las mismas ocho aplicaciones","Exportá una selección de aplicaciones del taller. En otra PC importá esa lista, quitá lo que el cliente no pidió y revisá qué paquetes no se encontraron.","instalar",reddit("WindowsLTSC","1gajtc0")],
+    fabs:["La PC vieja no arranca, pero el disco se lee","Si la unidad está sana, conectala como secundaria. Elegí los perfiles autorizados y verificá con el cliente una carpeta y sus marcadores en destino antes de retirar el disco.","migrar",technibble+"fabs-autobackup-6-pro-a-must-have-tool-for-techs.63933/"],
+    winutil:["Querés repetir una puesta a punto","En una PC de prueba elegí las aplicaciones y exportá la configuración. Antes de reutilizarla, revisá el JSON y dejá fuera los cambios de servicios y seguridad que no necesites.","instalar",reddit("buildapc","1qrmfa0")],
+    ddu:["Pantalla negra después de actualizar video","Si la imagen vuelve con el controlador básico y reinstalar normalmente no ayudó, evaluá DDU. Volvé a probar el equipo con una versión estable del fabricante antes de cambiar la placa.","pantalla",reddit("AMDHelp","1tdb9id")],
+    pinginfo:["La llamada se corta y el test de velocidad da bien","Registrá a la vez la puerta de enlace y un destino externo. Si ambos fallan, probá por cable. Si solo falla el externo, repetí contra otro destino antes de responsabilizar al proveedor.","wifi",reddit("sysadmin","13rc46b")],
+    disk2vhd:["El sistema de gestión vive en una PC vieja","Guardá en otro disco los volúmenes de arranque y de Windows. Probá una copia en una máquina virtual aislada y verificá el programa con el titular antes de retirar la PC.","migrar",reddit("sysadmin","1urpstl")],
+    h2testw:["Las fotos se corrompen al llenar la microSD","En una tarjeta ya vacía, elegí todo el espacio disponible y la prueba de escritura y verificación. Si el error se repite desde la misma capacidad en dos lectores, desconfiá de la tarjeta.","datos",reddit("DataHoarder","1wwf7xd")],
+    why11:["Windows dice que la PC no es compatible","Anotá el requisito concreto que falla. Un TPM desactivado y un procesador fuera de la lista requieren decisiones distintas. Verificá el modelo antes de cotizar una actualización.","instalar",reddit("sysadmin","o74qej")],
+  };
   const ejemplos={
     photorec:["La tarjeta pide formatear","Si el cliente borró fotos y ya tenés una imagen de la tarjeta, PhotoRec intenta reconocer los archivos por su contenido. Para explorar una partición perdida y conservar las carpetas, probá primero TestDisk sobre la copia.","datos"],
     czkawka:["Dos copias del mismo álbum","Después de migrar dos respaldos a un SSD, agregá ambas carpetas en la búsqueda de duplicados. Compará el contenido y mostrá los resultados al titular antes de borrar nada.","migrar"],
@@ -303,12 +359,20 @@ const catalogo = (() => {
     iperf:["La red local también puede ser el problema","Con dos equipos autorizados, compará la transferencia entre ellos con la velocidad de Internet. Si la primera también cae, investigá primero el tramo local.","wifi"],
     f3:["Una tarjeta de 128 GB pierde archivos al llenarse","Con un medio vacío y prescindible, F3 escribe y vuelve a leer datos. Eso ayuda a distinguir una capacidad falsa de un error de copia aislado.","datos"],
   };
+  const scripts=typeof module==="undefined"?scriptsWindows:require("./scripts");
+  recursos.push(...scripts);
   for (const item of recursos) {
     archivos.completar(item);
+    const caso=casosTaller[item.id];
+    if (caso) {
+      item.example=caso.slice(0,3);
+      item.debate=caso[3];
+      item.tags+=" atajos de taller "+caso[0];
+    }
     if (ejemplos[item.id]) item.example=ejemplos[item.id];
     if (!Object.hasOwn(fuentes,item.id)) continue;
     const [repo,license]=fuentes[item.id];
-    item.code="https://github.com/"+repo;
+    item.code=repo.startsWith("https://")?repo:"https://github.com/"+repo;
     item.license=license;
     item.tags+=" codigo abierto open source "+license;
   }
@@ -334,6 +398,10 @@ const catalogo = (() => {
   for(const family of Object.values(familias)) {
     for (const entry of Object.values(family)) entry[1]=entry[1].split(" ");
   }
+  familias.recursos={
+    taller:["Atajos de taller",Object.keys(casosTaller)],
+    scripts:["Scripts",scripts.map(r=>r.id)],
+  };
   for (const r of recursos) {
     if (familias.sistemas.testeo[1].includes(r.id)) r.tags+=" usb testeo rescate sistemas operativos";
     if (familias.software.basicos[1].includes(r.id)) r.tags+=" programas basicos post formateo";
@@ -347,6 +415,7 @@ const catalogo = (() => {
     taller:["Taller",idsDirectos.filter(id=>!sistemas.includes(id)&&!programas.includes(id))],
   };
   function coleccion(page,filtro="") {
+    if (page==="recursos" && !filtro) return null;
     const opciones=familias[page];
     if (!opciones) return null;
     if (Object.hasOwn(opciones,filtro)) return opciones[filtro][1];
@@ -357,6 +426,10 @@ const catalogo = (() => {
   const tareas = [
     {title:"Revisar el equipo", tip:"Identificá los componentes y comprobá cómo están el disco, los sensores y los puertos.",
       ids:["crystal","librehardware","cpuz","usbtree","batteryinfo","fastfetch"]},
+    {title:"Atajos de taller", tip:"Abrí una ficha para ver un caso práctico y la conversación que lo inspiró.",
+      ids:familias.recursos.taller[1].slice(0,6),coleccion:"taller"},
+    {title:"Scripts de PowerShell", tip:"Revisá el código, los permisos y el resultado esperado antes de copiarlo.",
+      ids:familias.recursos.scripts[1]},
     {title:"Investigar lentitud y bloqueos", tip:"Compará el equipo en reposo y mientras ocurre la falla.", guide:"pc-lenta",
       ids:["memtestplus","gsmart","procmon","windirstat","processexplorer","rammap"]},
     {title:"Rescatar datos y migrar discos", tip:"Identificá origen y destino por modelo y capacidad. Guardá la recuperación en otra unidad.", guide:"datos",

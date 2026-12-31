@@ -35,6 +35,33 @@ test("Las secciones y sus filtros incluyen una sola vez cada descarga disponible
   }
 });
 
+test("Los atajos de taller llevan a un caso, un hilo y una fuente independiente",()=>{
+  const atajos=lista.filter(r=>r.debate);
+  assert.deepEqual(coleccion("recursos","taller").slice().sort(),atajos.map(r=>r.id).sort());
+  for(const r of atajos) {
+    const [titulo,caso,guia]=r.example;
+    assert.ok(titulo && caso && (!guia || guias.some(g=>g.id===guia)),r.id);
+    assert.match(r.debate,/^https:\/\/www\.(technibble\.com\/forums\/threads|reddit\.com\/r)\//);
+    assert.notEqual(new URL(r.debate).hostname,new URL(r.url).hostname);
+  }
+  for(const [query,id] of Object.entries({
+    "drivers sin internet":"sdio","usb se desconecta":"usblog","ping router":"pinginfo",
+    "instalación desatendida":"unattend","memoria trucha":"h2testw","drivers faltantes":"ps-dispositivos",
+    "programas instalados":"ps-programas","respaldo drivers":"ps-drivers"
+  })) assert.equal(buscar(lista,query,categorias)[0].id,id,query);
+});
+
+test("La búsqueda de scripts prioriza el código local con permisos y efectos visibles",()=>{
+  const scripts=lista.filter(r=>r.script);
+  assert.deepEqual(coleccion("recursos","scripts"),scripts.map(r=>r.id));
+  assert.deepEqual(buscar(lista,"scripts",categorias).slice(0,scripts.length),scripts);
+  for (const r of scripts) {
+    assert.ok(r.script.includes(r.permisos) && r.script.includes(r.efecto) && r.lectura,r.id);
+    assert.equal(new URL(r.url).hostname,"learn.microsoft.com");
+    assert.doesNotMatch(r.script,/Invoke-Expression|ExecutionPolicy|Invoke-WebRequest|https?:\/\//i);
+  }
+});
+
 test("Las variantes conservan archivo, formato, procedencia y plataforma",()=>{
   for (const r of lista) {
     const todas=disponibles(r);

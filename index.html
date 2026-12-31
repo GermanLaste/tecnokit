@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#325bf6">
   <meta name="description" content="Biblioteca de recursos para técnicos de PC. Buscá por síntoma, descargá herramientas y seguí guías de diagnóstico paso a paso.">
+  <meta name="author" content="German Laste">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com/repos/">
   <title>TecnoKit · Biblioteca técnica</title>
@@ -12,6 +13,7 @@
   <link rel="stylesheet" href="src/estilos.css">
   <script defer src="src/iconos.js"></script>
   <script defer src="src/descargas.js"></script>
+  <script defer src="src/scripts.js"></script>
   <script defer src="src/catalogo.js"></script>
   <script defer src="src/guias.js"></script>
   <script defer src="src/busqueda.js"></script>
@@ -33,6 +35,7 @@
     </div>
     <div class="bar-actions">
       <button id="reviewButton" data-do="toggleReview" aria-controls="review" aria-expanded="false"><i data-icon="clipboard-list"></i>Revisar equipo</button>
+      <button class="icon-btn" data-do="theme" aria-label="Cambiar tema"></button>
       <button data-do="menu" class="icon-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
     </div>
   </header>
@@ -51,7 +54,6 @@
       <button class="btn primary" data-do="add"><i data-icon="plus"></i> Guardar recurso</button>
       <div class="side-settings">
         <button data-do="settings"><i data-icon="settings"></i>Ajustes</button>
-        <button class="icon-btn" data-do="theme" aria-label="Cambiar tema"></button>
       </div>
     </div>
   </aside>
@@ -102,7 +104,10 @@
       <div id="more"></div>
       </div>
       <section id="reader" hidden aria-label="Guía técnica"></section>
-      <footer>TecnoKit <span>·</span> <button data-do="about">Fuentes y uso responsable</button><span>·</span><button data-do="up">Volver arriba ↑</button></footer>
+      <footer>
+        <div class="creator">Creado por <a href="https://github.com/GermanLaste" target="_blank" rel="noopener noreferrer" aria-label="German Laste en GitHub">German Laste <i data-icon="arrow-up-right"></i></a></div>
+        <div class="footer-links"><button data-do="about">Fuentes y uso responsable</button><span aria-hidden="true">·</span><button data-do="up">Volver arriba ↑</button></div>
+      </footer>
     </div>
   </main>
   <dialog id="modal" aria-labelledby="dialogTitle"></dialog>

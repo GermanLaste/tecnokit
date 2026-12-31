@@ -7,7 +7,7 @@ const destacados=[
   ["cpuz","Identificá el procesador, la placa y la RAM."],
   ["win11","Prepará un USB o una ISO de Windows."],
   ["hiren","Arrancá desde USB para rescatar datos."],
-  ["7zip","Abrí y comprimí archivos ZIP, RAR y 7z."],
+  ["7zip","Creá ZIP y 7z, y extraé archivos RAR."],
 ];
 const revision=new Map();
 const controles=[["teclado","Teclado"],["pantalla","Pantalla"],["mouse","Mouse"],["sonido","Sonido"],["bateria","Batería"],["red","Internet"],["crystal","Disco · SMART"]];
@@ -89,5 +89,6 @@ function controlesDePrueba(id) {
     <div class="row">${["ok","issue","skip"].map(value=>`<button class="btn" data-do="markCheck" data-control="${id}" data-value="${value}">${estadosRevision[value]}</button>`).join("")}</div></div>`);
 }
 function botonRevision() {
-  return icon("clipboard-list")+"Revisar equipo"+(revision.size?" · "+revision.size+"/"+controles.length:"");
+  const avance=revision.size?" · "+revision.size+"/"+controles.length:"";
+  return icon("clipboard-list")+`<span>Revisar<span class="equipo"> equipo</span>${avance}</span>`;
 }

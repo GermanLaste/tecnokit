@@ -15,6 +15,7 @@ const biblioteca = (() => {
     const index = normalizar([title, item.tags, item.desc, item.os, category].join(" "));
     const compact = index.replaceAll(" ", "");
     let score = 1;
+    if (item.script && words.some(w=>["script","scripts","powershell","ps1"].includes(w))) score += 12;
     if (words.length>1 && index.includes(words.join(" "))) score += 5;
     if (terminos(title).join(" ").includes(words.join(" "))) score += 6;
     for (const word of words) {
