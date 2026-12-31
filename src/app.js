@@ -9,8 +9,28 @@ const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">$
 const modal = $("#modal"), search = $("#buscar");
 const storageKey = "tecnokit-v1";
 const clientMode = new URLSearchParams(location.search).has("cliente");
-const tituloBiblioteca=clientMode?"Modo cliente · TecnoKit":"TecnoKit · Biblioteca técnica";
 const localFile = location.protocol === "file:";
+const publicada = !localFile && !!document.body.dataset.titulo;
+const tituloBiblioteca = document.body.dataset.titulo || document.title;
+function direccionGuia(g) {
+  return publicada ? g.ruta+(clientMode?"?cliente":"") : "#guia/"+g.id;
+}
+function actualizarPagina(g) {
+  const titulo = g ? g.title+" · TecnoKit" : tituloBiblioteca;
+  document.title = clientMode && !g ? "Modo cliente · TecnoKit" : titulo;
+  if (!publicada) return;
+  const ruta = g ? g.ruta : "/";
+  const destino = ruta+location.search+(g?"":location.hash);
+  if (location.pathname+location.search+location.hash!==destino) history.replaceState(null,"",destino);
+  const url=new URL(ruta,$('link[rel="canonical"]').href).href;
+  const descripcion=g ? g.caso : document.body.dataset.descripcion;
+  $('link[rel="canonical"]').href=url;
+  $('meta[name="description"]').content=descripcion;
+  $('meta[property="og:title"]').content=titulo;
+  $('meta[property="og:description"]').content=descripcion;
+  $('meta[property="og:url"]').content=url;
+  $('meta[property="og:type"]').content=g?"article":"website";
+}
 const sections = {
   inicio:["Inicio","layout-grid"], recursos:["Catálogo","book-open"], descargas:["Descargas","download"], guias:["Guías por falla","route"],
   pruebas:["Pruebas sin instalar","activity"], trucos:["Trucos de taller","wrench"],
@@ -205,7 +225,7 @@ function card(item,{compacta=false,resumen}={}) {
   </article>`;
 }
 function guideCard(g) {
-  return `<a class="guide" href="#guia/${g.id}"><span class="fallback blue">${icon(g.icon)}</span>
+  return `<a class="guide" href="${direccionGuia(g)}"><span class="fallback blue">${icon(g.icon)}</span>
     <span><strong>${g.title}</strong><small>${escapeHTML(g.caso)}</small></span>${icon("chevron-right")}</a>`;
 }
 function filtrosDeSeccion() {
@@ -287,7 +307,7 @@ function results() {
     && (!type|| (type==="direct"?opcionesArchivo(r).length:type==="personal"?r.custom:!opcionesArchivo(r).length)));
   let items = buscar(pool, query,categorias);
   const suggest = page==="inicio" && query.length>=3 && guides.length>0 && !filters && !soloAbierto &&
-    (/\s/.test(query) || !items.length || /^(wifi|virus|bsod|lenta?|lento|ransomware|impresora|calor)$/i.test(query));
+    (/\s/.test(query) || !items.length || /^(wi-?fi|raw|virus|bsod|lenta?|lento|ransomware|impresora|calor)$/i.test(query));
   if (suggest && !items.length) {
     const related = new Set(guides[0].steps.flatMap(s=>s.slice(2)));
     items = pool.filter(r=>related.has(r.id));
@@ -302,7 +322,7 @@ function results() {
   $("#heading").textContent = inicio?"Herramientas de taller":page==="inicio"?"Resultados":pruebas?"Herramientas locales":(sections[page]||categorias[page])[0];
   $("#count").hidden=inicio||page==="comunidad"||(!count && !!extras.length);
   $("#count").textContent = count;
-  $("#context").innerHTML = suggest ? `<a class="suggestion" href="#guia/${guides[0].id}">${icon("route")}<span>Guía por falla · <b>${guides[0].title}</b></span>${icon("arrow-right")}</a>` :
+  $("#context").innerHTML = suggest ? `<a class="suggestion" href="${direccionGuia(guides[0])}">${icon("route")}<span>Guía por falla · <b>${guides[0].title}</b></span>${icon("arrow-right")}</a>` :
     page==="recientes" && state.recent.length ? '<button class="text-btn clear-recent" data-do="clearRecent">Borrar historial</button>':"";
   const target = $("#results");
   if (extras.length) $("#context").insertAdjacentHTML("beforeend",`<div class="row related">${extras.join("")}</div>`);
@@ -356,7 +376,7 @@ function menu(open) {
 }
 function changePage(id,sub="") {
   activeGuide=null;
-  document.title=tituloBiblioteca;
+  actualizarPagina();
   $("#reader").replaceChildren();
   $("#reader").hidden=true;
   $("#library").hidden=false;
@@ -378,7 +398,7 @@ function changePage(id,sub="") {
 }
 function route() {
   const hash = location.hash.slice(1);
-  const guide = guias.find(g=>"guia/"+g.id === hash);
+  const guide = guias.find(g=>hash ? "guia/"+g.id===hash : publicada && location.pathname===g.ruta);
   const utility = taller.utilidades.find(u=>"probar/"+u.id === hash);
   if (modal.open) modal.close();
   const wasReading=!!activeGuide;
@@ -404,7 +424,7 @@ function route() {
     const dest=Object.hasOwn(sections,id)||Object.hasOwn(categorias,id)?id:"inicio";
     const filter=Object.hasOwn(catalogo.familias[dest]||{},sub)?sub:"";
     if (wasReading && dest===page && filter===subgrupo) {
-      document.title=tituloBiblioteca;
+      actualizarPagina();
       menu(false);navigation();results();window.scrollTo(0,lecturaScroll);
     } else changePage(dest,filter);
   }
@@ -511,7 +531,7 @@ function showGuide(g) {
   refrescarRevision();
   $("#reader").hidden=false;
   $("#library").hidden=true;
-  document.title=g.title+" · TecnoKit";
+  actualizarPagina(g);
   if (!checks.has(g.id)) checks.set(g.id,new Set());
   const marked=checks.get(g.id);
   const volver=page+(subgrupo?"/"+subgrupo:"");
@@ -711,7 +731,8 @@ const actions = {
     showGuide(activeGuide);
     $(".worklog").scrollIntoView();
   },
-  share:btn=>copyLink(location.origin+location.pathname+"#guia/"+activeGuide.id,btn),
+  share:btn=>copyLink(publicada ? location.origin+activeGuide.ruta :
+    location.origin+location.pathname+"#guia/"+activeGuide.id,btn),
   summary:btn=>{
     const {id,title,steps}=activeGuide;
     const choice=activeGuide.choices[decisionesTomadas.get(id)];
@@ -758,6 +779,13 @@ document.addEventListener("click",e=>{
   if (action) return actions[action.dataset.do](action,get(action.dataset.id));
   const link=e.target.closest("a");
   if (link) {
+    if (publicada && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && !link.target &&
+        link.origin===location.origin && !link.hash && guias.some(g=>g.ruta===link.pathname)) {
+      e.preventDefault();
+      history.pushState(null,"",link.pathname+location.search);
+      route();
+      return;
+    }
     if (link.dataset.track) {
       track(link.dataset.track);
       if (page==="recientes") setTimeout(results,0);
@@ -799,12 +827,15 @@ search.onkeydown=e=>{
   if (primero) {e.preventDefault();primero.click();}
 };
 for (const select of filtros) select.onchange=()=>{limit=24;results();};
-window.addEventListener("hashchange",route);
+window.addEventListener(publicada?"popstate":"hashchange",route);
 matchMedia("(max-width: 820px)").onchange=()=>menu(false);
 for (const el of $$("[data-icon]")) el.outerHTML=icon(el.dataset.icon);
 $(".creator a").insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${marcas.github[1]}</svg>`);
 if (/Mac/.test(navigator.platform)) $("kbd").textContent="⌘ K";
-if (clientMode) document.body.classList.add("cliente");
+if (clientMode) {
+  document.body.classList.add("cliente");
+  for (const link of $$("#guideIndex a")) link.search="?cliente";
+}
 theme();
 route();
 if (memoryOnly) notify("Almacenamiento no disponible. La biblioteca funciona en memoria.");

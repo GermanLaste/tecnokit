@@ -544,6 +544,15 @@ dialog.keyboard-test{width:min(640px,95vw)}
 .dark .home .hero img{filter:brightness(.92)}
 .landing .toolbar{margin:15px 0 20px}
 .landing .toolbar h2{font-size:clamp(20px,1.7vw,25px)}
+#library:not(.landing) #guideIndex{display:none}
+#guideIndex{margin-top:34px;border-top:1px solid var(--line);padding-top:25px}
+#guideIndex h2{font-size:clamp(18px,1.5vw,22px);margin-bottom:10px}
+#guideIndex div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
+#guideIndex a,#guideIndex summary{padding:11px 0;font-size:14px;font-weight:550;line-height:1.45}
+#guideIndex a{color:var(--accent)}
+#guideIndex summary{cursor:pointer;color:var(--muted);width:fit-content}
+#guideIndex :is(a,summary):hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){#guideIndex div{grid-template-columns:1fr}}
 .essentials .card{min-height:115px;align-items:center;padding:22px;gap:18px}
 .essentials .card .logo{width:54px;height:54px}
 .compact .title:after{content:"";position:absolute;inset:0;border-radius:inherit}

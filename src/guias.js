@@ -162,49 +162,58 @@ const lecturas={
     "Identificá si es Intel o Apple Silicon y seguí el procedimiento de recuperación correspondiente. Antes de intentar reinstalar, mirá si Utilidad de Discos muestra el dispositivo físico. Si desaparece intermitentemente y faltan respaldos, suspendé la intervención.",
     "Comprobá el inicio sin discos externos, la sesión del titular y el acceso a una muestra de archivos. Si se obtuvo un código de Diagnóstico Apple, dejalo anotado."],
 };
+// Las direcciones publicadas se conservan aunque se edite el título.
+const rutasGuias = {
+  "no-arranca":"windows-no-arranca", "sin-energia":"pc-no-enciende", "pc-lenta":"pc-lenta-disco-al-100",
+  instalar:"instalar-windows-desde-usb", datos:"recuperar-archivos-disco-raw", azul:"pantalla-azul-reinicios",
+  wifi:"wifi-se-corta-sin-internet", migrar:"clonar-hdd-a-ssd", malware:"virus-publicidad-navegador",
+  calor:"notebook-se-recalienta", ssd:"windows-no-detecta-ssd", licencia:"windows-no-se-activa",
+  impresora:"impresora-no-imprime", pantalla:"pc-enciende-sin-imagen", bateria:"bateria-notebook-dura-poco",
+  audio:"sin-sonido-windows", mac:"mac-no-inicia"
+};
 const guias = [
-  ["no-arranca", "Windows no arranca", "power", "inicio no inicia bucle reparación automática winre", [
+  ["no-arranca", "Windows no arranca", "power", "pc computadora inicio no inicia bucle reparación automática winre 10 11", [
     ["Comprobá si llega al logo", "Anotá el mensaje exacto y el último cambio. Con el equipo apagado retirale los medios externos de arranque. Si arranca, revisá el orden de inicio sin modificar el disco.", "screen"],
     ["Protegé los datos", "Confirmá que hay respaldo y que el titular tiene la clave si usa BitLocker. Si el disco hace ruidos o desaparece, frená las pruebas.", "bitlocker","ddrescue"],
     ["Probá Reparación de inicio", "Desde el entorno de recuperación elegí Solucionar problemas, Opciones avanzadas y Reparación de inicio. Si el entorno no carga, prepará un USB en otro equipo.", "startup","media"],
     ["Revisá el último cambio", "Si falló la reparación, registrá el mensaje. Desde Opciones avanzadas probá Configuración de inicio → Reiniciar → Modo seguro. Si inicia, revisá el último controlador o actualización. Verificá dos arranques normales sin USB. Si sigue en bucle, preservá los datos antes de reinstalar.", "winre"],
   ]],
-  ["sin-energia","La PC no enciende","power","notebook no prende no arranca no enciende luces alimentación cargador fuente post pitidos",[
+  ["sin-energia","La PC no enciende","power","computadora notebook no prende no arranca no enciende luces alimentación cargador fuente post pitidos",[
     ["Revisá el estado exterior", "Si hay líquido, olor a quemado o una batería deformada, no vuelvas a energizar el equipo. Derivá la revisión.", "swollen"],
     ["Distinguí falta de energía de falta de imagen", "Con el equipo desconectado, revisá cables y conectores externos. Usá el manual del modelo para comprobar la alimentación sin abrir la fuente. Las guías de Dell sirven para sus equipos.", "nopower","ifixit"],
     ["Registrá las señales", "Anotá luces, pitidos y si aparece el logo. Si hay actividad pero no hay imagen, revisá el diagnóstico de arranque del modelo y la salida de video.", "post","screen"],
   ]],
-  ["pc-lenta","La PC está lenta","gauge","notebook cuelga tarda mucho inicio arranque lenta lento espacio disco lleno tilda congela",[
+  ["pc-lenta","La PC está lenta","gauge","notebook cuelga tarda mucho inicio arranque lenta lento espacio disco lleno 100 uso tilda congela",[
     ["Descartá una unidad en riesgo", "Revisá SMART y temperatura antes de exigirle trabajo al disco. Si hay alertas, priorizá una copia.", "crystal","smart"],
     ["Medí la demora", "Abrí el Administrador de tareas con Ctrl + Mayús + Esc. Ordená por CPU, memoria y disco. Anotá qué proceso sube y cuánto tarda en abrir la aplicación en frío. Compará con una segunda apertura.", "processexplorer","rammap"],
     ["Revisá espacio e inicio", "Ubicá archivos grandes y programas de arranque. Consultá antes de borrar datos o desactivar servicios.", "windirstat","autoruns"],
     ["Repetí la misma prueba", "Reiniciá y compará cuánto tarda en abrir la aplicación que motivó la consulta. Si la lentitud aumenta con el uso, revisá temperaturas.", "hwinfo"],
   ]],
-  ["instalar","Instalar Windows desde USB","usb","pc nueva pendrive formatear reinstalar iso bootear windows 11 booteable",[
+  ["instalar","Instalar Windows desde USB","usb","pc nueva pendrive formatear reinstalar iso bootear windows 11 windows 10 booteable no puedo instalar windows",[
     ["Identificá la edición", "Confirmá la licencia, la arquitectura, el respaldo de datos y la disponibilidad de la clave de recuperación.", "activate","bitbackup"],
     ["Prepará el pendrive", "Conseguí la imagen oficial. Confirmá que el USB se puede borrar antes de grabarlo. Prepará el controlador de red del modelo.", "win11","rufus","media"],
     ["Iniciá desde el USB", "Verificá el disco de destino por modelo y capacidad. Si no aparece, buscá el controlador de almacenamiento del fabricante.", "reinstall","rst"],
     ["Probá el equipo", "Verificá actualizaciones, activación, red, sonido y dispositivos sin reconocer. Restaurá los datos y probá abrir una muestra.", "update","activate","catalog"],
   ]],
-  ["datos","Recuperar archivos borrados","files","perdi fotos datos recuperar formatee sd pendrive disco raw",[
+  ["datos","Recuperar archivos borrados o de un disco RAW","files","perdi fotos datos recuperar formatee sd pendrive disco ssd aparece raw pide formatear inicializar unidad tarjeta",[
     ["Detené las escrituras", "No instales programas ni guardes resultados en la unidad afectada. Si hay ruido mecánico o cortes, derivá la recuperación.", "ddrescue"],
     ["Definí qué se perdió", "Acordá qué archivos importan y prepará otro disco con espacio para una imagen y los resultados. Trabajá sobre la copia.", "ddrescue"],
     ["Elegí según el daño", "Para particiones perdidas inspeccioná con TestDisk. Para contenido sin directorio usá PhotoRec. No modifiques la unidad original.", "testdisk","photorec"],
     ["Validá antes de entregar", "Abrí archivos de varios tipos con el cliente, revisá faltantes y acordá un respaldo.", "freefilesync"],
   ]],
-  ["azul","Pantallazo azul o reinicios","monitor-x","bsod pantalla azul error de detención se reinicia cuelga",[
+  ["azul","Pantallazo azul o reinicios","monitor-x","bsod pantalla azul error de detención pc computadora notebook se reinicia sola solo jugando juegos cuelga",[
     ["Registrá el código de detención", "Anotá cuándo falla y qué cambió recientemente. Compará los últimos volcados antes de atribuir la falla a un driver.", "bsod","bluescreen"],
     ["Revisá sensores y disco", "Comprobá temperatura y estado de almacenamiento. Si hay indicios de falla, preservá los datos antes de continuar.", "hwinfo","crystal"],
     ["Descartá la RAM", "Con el equipo estable y frío, probá la memoria desde USB y registrá los errores.", "memtest","memtestplus"],
     ["Validá una corrección por vez", "Revisá el controlador del componente implicado y repetí el uso que disparaba el reinicio.", "catalog","sfc"],
   ]],
-  ["wifi","Sin Wi-Fi o Internet","wifi-off","wifi red no conecta sin internet se corta dns lenta lento funciona ping alto microcortes estabilidad latencia perdida paquetes jitter",[
+  ["wifi","Sin Wi-Fi o Internet","wifi-off","wifi red pc notebook no tiene no conecta sin internet se corta cortan videollamada videollamadas dns lenta lento funciona ping alto microcortes estabilidad latencia perdida paquetes jitter",[
     ["Determiná el alcance", "Probá otro dispositivo en la misma red y la PC por cable si es posible. Verificá el modo avión y que el adaptador esté habilitado.", "wifi"],
     ["Aislá red local y DNS", "En Windows, ipconfig /all muestra la puerta de enlace del adaptador activo. Usá ping seguido de esa dirección y probá nslookup example.com. Si el router responde y el nombre no resuelve, compará el DNS con un equipo sano. Un ping bloqueado por sí solo no prueba un corte.", "ipconfig","ping"],
     ["Identificá el adaptador", "Si falta el controlador, buscá el ID de hardware o descargá el paquete del fabricante desde otro equipo.", "catalog","intelcenter"],
     ["Verificá estabilidad", "Probá ping, variación y pérdida por cable y por Wi-Fi contra el mismo servidor. Con permiso, contrastá la latencia bajo carga en Cloudflare (hasta 200 MB). Repetí la llamada en el puesto habitual. Si varios equipos fallan solo al salir a Internet, registrá horarios y derivá.", "meter","packetloss","cloudflare","iperf"],
   ]],
-  ["migrar","Migrar de HDD a SSD","hard-drive","clonar disco reemplazo pasar windows",[
+  ["migrar","Migrar de HDD a SSD","hard-drive","clonar cloné clonado disco reemplazo pasar windows no arranca inicia después sacar viejo",[
     ["Verificá compatibilidad", "Identificá interfaz, formato y capacidad del destino. Revisá el estado del disco original. Un disco en falla requiere otra estrategia.", "kingston","crystal"],
     ["Asegurá el respaldo", "Guardá los datos importantes por separado y verificá el acceso a la clave si hay cifrado.", "freefilesync","bitbackup"],
     ["Cloná la unidad", "Comprobá origen y destino por modelo y capacidad. El destino se sobrescribe. Incluí las particiones de arranque.", "rescuezilla","clonezilla"],
@@ -222,7 +231,7 @@ const guias = [
     ["Revisá la ventilación", "Con el equipo apagado y desconectado, consultá el manual exacto para inspeccionar rejillas, disipador y ventilador.", "ifixit","ifixmac"],
     ["Repetí la medición", "Probá la tarea habitual y verificá que no reaparezcan apagados, ruidos o caídas de frecuencia.", "hwinfo"],
   ]],
-  ["ssd","El instalador no ve el SSD","database","no aparece no detecta disco instalar windows nvme m2 controlador intel vmd rst",[
+  ["ssd","El instalador de Windows no ve el SSD","database","no aparece no detecta encuentra reconoce disco instalar instalación windows 10 11 nvme m2 controlador intel vmd rst",[
     ["Separá detección física y lógica", "Revisá si el firmware identifica la unidad. Si tampoco aparece allí, verificá formato y compatibilidad antes de buscar drivers.", "kingston","ifixit"],
     ["Confirmá el modelo", "Ubicá el paquete de almacenamiento del fabricante. En algunos equipos Intel hace falta cargar el controlador RST o VMD durante la instalación.", "rst","intelcenter"],
     ["Volvé al instalador", "Cargá el controlador correspondiente y verificá capacidad e identidad del disco. No alteres el modo del controlador de una instalación existente sin un plan de recuperación.", "reinstall"],
@@ -237,12 +246,12 @@ const guias = [
     ["Revisá la cola", "Comprobá trabajos trabados o en pausa. Consultá al usuario antes de cancelar impresiones pendientes.", "queue"],
     ["Confirmá el controlador", "Verificá modelo y sistema, instalá el controlador correspondiente y probá una página desde la aplicación habitual. En una multifunción, verificá el escáner por separado con una hoja de prueba.", "hp","epson","brother","naps2"],
   ]],
-  ["pantalla","Enciende pero no da imagen","monitor","negro pantalla negra señal sin video imagen",[
+  ["pantalla","Enciende pero no da imagen","monitor","pc computadora notebook prende monitor negro pantalla negra señal sin video imagen",[
     ["Separá monitor y equipo", "Revisá alimentación, entrada seleccionada y cable. Probá con otra pantalla y, en notebooks, con una salida externa.", "screen"],
     ["Identificá el momento de la falla", "Si hay logo y después se pierde el video, revisá el inicio de Windows y los últimos cambios del controlador.", "screen","winre"],
     ["Verificá el panel", "Si la salida externa funciona, consultá la guía del modelo y, cuando vuelva la imagen, probá uniformidad y píxeles.", "ifixit","eizo"],
   ]],
-  ["bateria","La batería dura poco","battery-low","notebook bateria no carga descarga rapido",[
+  ["bateria","La batería dura poco o deja de cargar al 80 %","battery-low","notebook bateria no carga descarga rapido no pasa queda 80 enchufada",[
     ["Buscá señales de daño", "Si hay deformación de la carcasa, detené el uso y la carga. No presiones la batería.", "swollen"],
     ["Compará capacidades", "En Windows, generá el informe con powercfg /batteryreport y abrí la ruta que indica. En Installed batteries anotá Design Capacity y Full Charge Capacity de la misma batería en mWh. También podés leerlas con BatteryInfoView. Evitá compartir el informe completo.", "battery","batteryinfo"],
     ["Confirmá el repuesto", "Usá el modelo exacto y la referencia del fabricante para evaluar un cambio. Consultá el procedimiento antes de abrir el equipo.", "ifixit","ifixmac"],
@@ -260,6 +269,6 @@ const guias = [
 ].map(([id,title,icon,tags,steps]) => {
   const [question,...choices]=decisiones[id];
   const [caso,explicacion,criterio,cierre]=lecturas[id];
-  return {id,title,icon,tags,steps,question,choices,caso,explicacion,criterio,cierre};
+  return {id,title,icon,tags,steps,question,choices,caso,explicacion,criterio,cierre,ruta:"/"+rutasGuias[id]+".html"};
 });
 if (typeof module !== "undefined") module.exports = guias;

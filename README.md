@@ -15,10 +15,11 @@ Buscá con **Ctrl + K** o **/**. **Enter** abre la primera sugerencia, prueba o 
 | Lo que pasa en el taller | Por dónde empezar |
 | --- | --- |
 | Reinstalaste Windows y la notebook quedó sin red | En [Atajos de taller](https://tecnokit-pi.vercel.app/#recursos/taller), buscá **Snappy Driver Installer Origin**. El ZIP trae el programa. Para usarlo sin conexión, prepará también los paquetes de red. |
-| La PC vieja no arranca y el cliente necesita sus datos | Leé [Recuperar archivos](https://tecnokit-pi.vercel.app/#guia/datos) antes de intervenir. Si el disco está sano, **Fab’s AutoBackup Pro** permite migrar perfiles. Es una herramienta paga. |
-| Una videollamada se corta aunque el test de velocidad da bien | Abrí [Pruebas de red](https://tecnokit-pi.vercel.app/#pruebas) y compará cable con Wi-Fi en la [guía de conexión](https://tecnokit-pi.vercel.app/#guia/wifi). |
+| La PC vieja no arranca y el cliente necesita sus datos | Leé [Recuperar archivos](https://tecnokit-pi.vercel.app/recuperar-archivos-disco-raw.html) antes de intervenir. Si el disco está sano, **Fab’s AutoBackup Pro** permite migrar perfiles. Es una herramienta paga. |
+| Una videollamada se corta aunque el test de velocidad da bien | Abrí [Pruebas de red](https://tecnokit-pi.vercel.app/#pruebas) y compará cable con Wi-Fi en la [guía de conexión](https://tecnokit-pi.vercel.app/wifi-se-corta-sin-internet.html). |
+| Windows no detecta el SSD al instalar | Compará lo que ve el firmware con lo que muestra el [instalador de Windows](https://tecnokit-pi.vercel.app/windows-no-detecta-ssd.html). |
 | Tenés que instalar las mismas aplicaciones en varias PC | Armá una lista reutilizable con **UniGetUI** o elegí un instalador en [Programas básicos](https://tecnokit-pi.vercel.app/#software/basicos). |
-| El SSD clonado solo arranca con el HDD conectado | Seguí la [guía de migración](https://tecnokit-pi.vercel.app/#guia/migrar) antes de borrar el disco anterior. |
+| El SSD clonado solo arranca con el HDD conectado | Seguí la [guía de migración](https://tecnokit-pi.vercel.app/clonar-hdd-a-ssd.html) antes de borrar el disco anterior. |
 
 El [catálogo](https://tecnokit-pi.vercel.app/#recursos) agrupa **174 recursos en 12 categorías**. Hay 41 fichas con código y licencia, [17 guías por falla](https://tecnokit-pi.vercel.app/#guias) y [10 trucos de taller](https://tecnokit-pi.vercel.app/#trucos). Las fichas de **Atajos de taller** enlazan al proyecto original y al hilo de la comunidad que inspiró cada caso.
 
@@ -107,6 +108,16 @@ node tests/pruebas-red.js
 ```
 
 ### Publicación
+
+El generador usa los mismos datos de [guías](src/guias.js) que la aplicación. Produce una portada, una página HTML por guía, [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título. La versión web admite enlaces anteriores con `#guia/`. El HTML portátil y el ZIP mantienen la navegación por fragmentos.
+
+Para probar la publicación en Edge, instalá la dependencia opcional indicada arriba. El último comando deja abierta la vista previa en el puerto 4173.
+
+```powershell
+node preparar-web.js
+node tests/web.js
+node servidor.js --web
+```
 
 Vercel publica los cambios de `main` en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Si mantenés el repositorio, ejecutá las pruebas antes de subir los cambios.
 

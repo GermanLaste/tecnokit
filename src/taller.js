@@ -1,7 +1,7 @@
 // Las herramientas trabajan con los valores ingresados, sin leer archivos del equipo.
 const taller = (() => {
   const utilidades = [
-    {id:"teclado",title:"Probar teclado",icon:"keyboard",tags:"teclas falla escribir keyboard test notebook pulsaciones",desc:"Comprobá qué teclas físicas reconoce el navegador y si responden juntas."},
+    {id:"teclado",title:"Probar teclado",icon:"keyboard",tags:"teclas falla escribir keyboard test notebook pulsaciones no funciona responden",desc:"Comprobá qué teclas físicas reconoce el navegador y si responden juntas."},
     {id:"sonido",title:"Probar sonido",icon:"sound",tags:"audio parlantes sonido altavoces auriculares izquierdo derecho canales stereo estereo",desc:"Escuchá un tono corto de cada lado para comprobar los parlantes o auriculares."},
     {id:"pantalla",title:"Probar pantalla",icon:"monitor",tags:"monitor colores pixeles muertos manchas panel",desc:"Recorré seis fondos lisos para localizar puntos fijos y manchas."},
     {id:"mouse",title:"Probar mouse",icon:"mouse-pointer-click",tags:"raton botones clic doble click rueda scroll",desc:"Contá pulsaciones, revisá los intervalos y el sentido de la rueda."},

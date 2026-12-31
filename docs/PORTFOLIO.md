@@ -1,6 +1,6 @@
 # TecnoKit · Biblioteca para técnicos de PC
 
-Creado por [German Laste](https://github.com/GermanLaste) · [Abrir la aplicación](https://tecnokit-pi.vercel.app/) · [Probar una guía de diagnóstico](https://tecnokit-pi.vercel.app/#guia/no-arranca)
+Creado por [German Laste](https://github.com/GermanLaste) · [Abrir la aplicación](https://tecnokit-pi.vercel.app/) · [Probar una guía de diagnóstico](https://tecnokit-pi.vercel.app/windows-no-arranca.html)
 
 Un técnico llega a una notebook que no inicia. Sabe qué falla, pero puede que todavía no sepa qué herramienta necesita. En TecnoKit puede escribir «no arranca Windows», abrir la guía sugerida y pasar del diagnóstico a la herramienta en el mismo lugar.
 
@@ -37,6 +37,10 @@ En el taller, los favoritos, recursos propios y preferencias quedan en el navega
 ![Vista de lista con el tema oscuro](vista-lista.png)
 
 ## Implementación y pruebas
+
+**Del problema al resultado medible.** Al buscar «cloné el disco y no arranca», la guía ya existía pero no aparecía. En una prueba de 20 consultas elegidas para el taller, la guía esperada apareció como primera sugerencia en 10 casos. Tras ajustar el vocabulario, apareció en los 20. El [recorrido de Playwright](../tests/web.js) permite repetir la prueba en Edge. La medición evalúa esas consultas concretas.
+
+**Generación estática con Node.js.** Un único conjunto de datos alimenta el lector interactivo, la versión portátil y 17 páginas que se pueden leer sin JavaScript. Cada guía tiene dirección y metadatos propios. Al entrar desde el buscador se mantiene el registro de la sesión y se puede compartir la guía sin enviar las observaciones.
 
 HTML, CSS, JavaScript e ilustraciones vectoriales originales. La búsqueda funciona localmente. Las fuentes y los íconos se sirven con el sitio. La sección Comunidad permite preparar propuestas con crédito y consultar temas de GitHub cuando son públicos.
 
