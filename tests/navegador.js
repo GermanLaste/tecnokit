@@ -64,6 +64,10 @@ async function run() {
     assert.ok(await el("#sidebar").isHidden());
     await click("#topbar [data-do=theme]");
     assert.ok(await el("#topbar [aria-label='Modo oscuro']").isVisible());
+    await click("#catalogLink");
+    await el(".families a[href='#recursos/taller']").waitFor();
+    await click("#topbar .brand");
+    await el(".landing").waitFor();
     await page.setViewportSize({width:1366,height:768});
     assert.equal(await el(".home .card").count(),6);
     assert.doesNotMatch(await text("#library"),/Detectar el cuello de botella/);

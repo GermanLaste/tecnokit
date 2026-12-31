@@ -534,7 +534,7 @@ dialog.keyboard-test{width:min(640px,95vw)}
 .home:not(.landing) .hero{padding-bottom:10px}
 .suggested a{font-size:13px;font-weight:510;color:var(--muted);min-height:30px}
 .suggested a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
-.home .orbits{display:block;position:absolute;inset:0 50% -22px;margin-inline:-50vw;overflow:clip;z-index:-2;background:radial-gradient(ellipse at 50% 20%,var(--soft),transparent 77%)}
+.home .orbits{display:block;position:absolute;inset:0 50% -22px;margin-inline:-50vw;overflow:clip;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 50% 20%,var(--soft),transparent 77%)}
 .orbits:before,.orbits:after{content:"";position:absolute;inset:0;pointer-events:none}
 .orbits:before{background-image:linear-gradient(#82a0e41b 1px,transparent 1px),linear-gradient(90deg,#82a0e41b 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 96%)}
 .orbits:after{background:repeating-radial-gradient(ellipse 435px 235px at 50% 91%,transparent 0 125px,#7297ee2b 126px,transparent 127px 152px);mask-image:radial-gradient(ellipse 77% 65% at 50% 44%,transparent 33%,#000 68%,transparent)}
