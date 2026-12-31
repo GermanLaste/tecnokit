@@ -67,7 +67,8 @@ function paginas() {
   <meta property="og:image" content="${sitio}/assets/tecnokit.png">
   <meta property="og:image:alt" content="Buscador y herramientas de diagnóstico de TecnoKit">
   <meta name="twitter:card" content="summary_large_image">
-  ${g?"":`<script type="application/ld+json">${JSON.stringify({
+  ${g?"":`<meta name="google-site-verification" content="ZDQLWHOPipmBhoBnSB00SnPb2G-hKb5IE7gBPNLFqLw" />
+  <script type="application/ld+json">${JSON.stringify({
     "@context":"https://schema.org","@type":"WebSite",name:"TecnoKit",url,inLanguage:"es-AR"
   })}</script>`}
   <noscript><style>#primaryNav,.bar-actions,.skip,.footer-links,.hero,.toolbar,#facets{display:none!important}</style></noscript>`;

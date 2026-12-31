@@ -16,6 +16,7 @@ test("El mapa incluye solo la portada y una página canónica por guía", () => 
   const identidad=JSON.parse(web["index.html"].match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   assert.equal(identidad.name,"TecnoKit");
   assert.equal(identidad.url,sitio+"/");
+  assert.match(web["index.html"],/<meta name="google-site-verification" content="[\w-]+" \/>/);
   assert.ok(fs.existsSync(path.join(__dirname,"../docs/biblioteca.png")));
   for (const url of urls) {
     const html=web[url.slice(sitio.length+1)||"index.html"];

@@ -26,7 +26,19 @@ const consultas={
   "la PC se reinicia sola":"azul",
   "pantalla azul":"azul",
   "mi notebook se apaga sola":"calor",
-  "no se activa Windows":"licencia"
+  "no se activa Windows":"licencia",
+  "no hay señal en monitor":"pantalla",
+  "no me aparece el disco al instalar windows 11":"ssd",
+  "pc con pantalla negra":"pantalla",
+  "no reconoce el m.2":"ssd",
+  "mi notebook calienta mucho":"calor",
+  "perdí fotos del pendrive":"datos",
+  "clonar hdd a ssd":"migrar",
+  "impresora no imprime por wifi":"impresora",
+  "no suena nada":"audio",
+  "notebook sin internet":"wifi",
+  "se me corta internet cada 5 minutos":"wifi",
+  "pantallazo azul al jugar":"azul"
 };
 async function probar() {
   const browser=await chromium.launch({channel:"msedge",headless:true});
@@ -110,7 +122,7 @@ async function probar() {
       await page.close();
     }
     assert.deepEqual(errores,[]);
-    console.log("OK. 17 guías con y sin JavaScript, 20 consultas, historial, enlace anterior, modo cliente y revisión.");
+    console.log("OK. 17 guías con y sin JavaScript, "+Object.keys(consultas).length+" consultas, historial, enlace anterior, modo cliente y revisión.");
   } finally {await browser.close();}
 }
 probar().then(()=>process.exit(0),err=>{console.error(err);process.exit(1);});

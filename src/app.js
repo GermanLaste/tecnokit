@@ -297,7 +297,9 @@ function results() {
   for (const view of ["grid","list"]) {
     $(`[data-do="${view}"]`).setAttribute("aria-pressed",state.view===view);
   }
-  const guides = buscar(guias,query);
+  // La frecuencia de una falla no es una versión de software ni un código de error.
+  const sintoma = query.replace(/\s+cada (?:\d+|unos?|unas?) (?:segundos?|minutos?|horas?)\b/gi,"");
+  const guides = buscar(guias,sintoma);
   const collection=catalogo.coleccion(page,subgrupo);
   const source = collection?[...state.custom.filter(r=>r.cat===page && !subgrupo),...collection.map(get)]:
     page==="favoritos"?state.favorites.map(get):page==="recientes"?state.recent.map(get):[...state.custom,...lista];

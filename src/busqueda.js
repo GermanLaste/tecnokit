@@ -1,7 +1,7 @@
 const biblioteca = (() => {
   function normalizar(value) {
     return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/wi[ -]fi/g, "wifi").replace(/hiren['’]s/g, "hirens")
+      .replace(/wi[ -]fi/g, "wifi").replace(/\bm\.2\b/g, "m2").replace(/hiren['’]s/g, "hirens")
       .replace(/[^a-z0-9+#]+/g, " ").trim();
   }
   const palabrasVacias = new Set("la las lo los el a en de del al un una con para que mi me se hay da puedo quiero como por y tengo anda esta".split(" "));

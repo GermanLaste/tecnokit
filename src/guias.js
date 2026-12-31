@@ -201,7 +201,7 @@ const guias = [
     ["Elegí según el daño", "Para particiones perdidas inspeccioná con TestDisk. Para contenido sin directorio usá PhotoRec. No modifiques la unidad original.", "testdisk","photorec"],
     ["Validá antes de entregar", "Abrí archivos de varios tipos con el cliente, revisá faltantes y acordá un respaldo.", "freefilesync"],
   ]],
-  ["azul","Pantallazo azul o reinicios","monitor-x","bsod pantalla azul error de detención pc computadora notebook se reinicia sola solo jugando juegos cuelga",[
+  ["azul","Pantallazo azul o reinicios","monitor-x","bsod pantalla azul error de detención pc computadora notebook se reinicia sola solo jugar jugando juegos cuelga",[
     ["Registrá el código de detención", "Anotá cuándo falla y qué cambió recientemente. Compará los últimos volcados antes de atribuir la falla a un driver.", "bsod","bluescreen"],
     ["Revisá sensores y disco", "Comprobá temperatura y estado de almacenamiento. Si hay indicios de falla, preservá los datos antes de continuar.", "hwinfo","crystal"],
     ["Descartá la RAM", "Con el equipo estable y frío, probá la memoria desde USB y registrá los errores.", "memtest","memtestplus"],
@@ -225,7 +225,7 @@ const guias = [
     ["Revisá las detecciones", "Ejecutá el análisis apropiado y revisá la cuarentena. Verificá también extensiones, publicidad y cambios del navegador.", "defender","adw"],
     ["Comprobá el resultado", "Reiniciá, repetí el análisis y revisá la persistencia de síntomas. Si hubo exposición de cuentas, pedí al titular que las proteja desde otro equipo limpio.", "eset"],
   ]],
-  ["calor","La notebook se recalienta","thermometer","temperatura cpu se apaga sola calor ruido ventilador",[
+  ["calor","La notebook se recalienta","thermometer","temperatura cpu se apaga sola calor calienta mucho ruido ventilador",[
     ["Inspeccioná el exterior", "Si la carcasa está levantada o la batería presenta deformación, suspendé el uso y la carga.", "swollen"],
     ["Observá sensores y procesos", "Compará temperaturas en reposo y durante el uso habitual con los límites del fabricante. Evitá las pruebas de estrés si ya se apaga.", "hwinfo","processexplorer","ark"],
     ["Revisá la ventilación", "Con el equipo apagado y desconectado, consultá el manual exacto para inspeccionar rejillas, disipador y ventilador.", "ifixit","ifixmac"],
@@ -241,7 +241,7 @@ const guias = [
     ["Consultá el error exacto", "Revisá el código y la conectividad. Si se cambió la placa madre, seguí el procedimiento de reactivación.", "acterror","reactivate"],
     ["Confirmá el estado", "Validá la activación en Configuración. Si persiste el error, usá el soporte del emisor de la licencia con el comprobante de compra.", "activate"],
   ]],
-  ["impresora","La impresora no imprime","printer","cola trabada sin conexión impresora error",[
+  ["impresora","La impresora no imprime","printer","cola trabada sin conexión impresora error wifi red usb",[
     ["Aislá el problema", "Probá una hoja desde el propio equipo. Revisá papel, avisos, conexión y la impresora seleccionada en Windows. Si es USB, comprobá si aparece en el puerto cuando la conectás.", "printer","usbtree"],
     ["Revisá la cola", "Comprobá trabajos trabados o en pausa. Consultá al usuario antes de cancelar impresiones pendientes.", "queue"],
     ["Confirmá el controlador", "Verificá modelo y sistema, instalá el controlador correspondiente y probá una página desde la aplicación habitual. En una multifunción, verificá el escáner por separado con una hoja de prueba.", "hp","epson","brother","naps2"],
@@ -256,7 +256,7 @@ const guias = [
     ["Compará capacidades", "En Windows, generá el informe con powercfg /batteryreport y abrí la ruta que indica. En Installed batteries anotá Design Capacity y Full Charge Capacity de la misma batería en mWh. También podés leerlas con BatteryInfoView. Evitá compartir el informe completo.", "battery","batteryinfo"],
     ["Confirmá el repuesto", "Usá el modelo exacto y la referencia del fabricante para evaluar un cambio. Consultá el procedimiento antes de abrir el equipo.", "ifixit","ifixmac"],
   ]],
-  ["audio","No se escucha el audio","volume-x","sin sonido microfono auriculares parlantes",[
+  ["audio","No se escucha el audio","volume-x","sin sonido no suena nada microfono auriculares parlantes",[
     ["Aislá la salida", "Confirmá el dispositivo predeterminado, el volumen de la aplicación y si el sonido se desvió a HDMI o Bluetooth.", "audio"],
     ["Contrastá con otro dispositivo", "Probá auriculares conocidos y revisá si Windows detecta el dispositivo integrado y sus controladores.", "audio","catalog"],
     ["Verificá con la aplicación original", "Reiniciá y probá la misma llamada o contenido con el usuario. Si ahora hay sonido pero se entrecorta, revisá si coincide con picos de latencia del sistema.", "audio","latencymon"],
