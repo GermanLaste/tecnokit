@@ -4,7 +4,11 @@
 
 [**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Descargas](https://tecnokit-pi.vercel.app/#descargas) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente) · [Pruebas sin instalar](https://tecnokit-pi.vercel.app/#pruebas) · [Proponer un aporte](CONTRIBUTING.md)
 
-![Inicio de TecnoKit con ocho pruebas rápidas y seis guías por falla](docs/biblioteca.png)
+![Portada de TecnoKit con el buscador y seis herramientas esenciales](docs/biblioteca.png)
+
+Para empezar, buscá una falla como `no arranca Windows` o el nombre de un programa. Si querés explorar, abrí el [catálogo por tarea](https://tecnokit-pi.vercel.app/#recursos). Tocá una ficha para ver la fuente, las precauciones y las versiones disponibles. La **vista de lista** te permite descargar desde el catálogo sin abrir cada ficha.
+
+El menú de la esquina superior derecha reúne las categorías, tus favoritos, la comunidad y los ajustes. En el celular también encontrás ahí Descargas, Pruebas y Guías.
 
 ## Revisá un equipo desde el inicio
 
@@ -12,7 +16,7 @@
 2. Abrí una prueba desde el panel. Marcá **Bien**, **Revisar** o **No aplica** según lo que observes. Los controles pendientes quedan como **Sin probar**. Para comprobar Internet y el estado del disco, seguí los enlaces y registrá el resultado al volver.
 3. Anotá la falla sin incluir datos del cliente. **Copiar resumen** prepara el texto para la orden de trabajo. La revisión dura hasta que la limpies, recargues o cierres la pestaña.
 
-En tu propia PC, usá el marcador de una tarjeta. **A mano** muestra hasta cinco favoritos y enlaces propios, dando prioridad a tus favoritos. El [catálogo completo](https://tecnokit-pi.vercel.app/#recursos) conserva las categorías, los filtros y las vistas de lista y cuadrícula.
+En tu propia PC, abrí una ficha y usá el marcador para guardarla. En la portada, **A mano** reemplaza la selección inicial con hasta seis favoritos y enlaces propios. Tus favoritos aparecen primero.
 
 ## Encontrá el archivo para el equipo que tenés delante
 
@@ -35,7 +39,7 @@ En [Descargas](https://tecnokit-pi.vercel.app/#descargas) hay **82 recursos y 18
 3. Si el problema aparece al subir archivos, revisá la [latencia bajo carga](https://speed.cloudflare.com/). Pedí permiso antes de abrir esa prueba. Puede empezar sola y consumir hasta 200 MB.
 4. Desplegá **Comparar cable y Wi-Fi** en la guía. Ingresá los valores de cada prueba para ver la diferencia. Repetí la llamada desde el puesto habitual y copiá el resumen con las mediciones en la orden de trabajo.
 
-La portada enlaza las pruebas externas en otra pestaña. Abrir TecnoKit no inicia mediciones. La latencia hasta un servidor de prueba no identifica por sí sola dónde está la falla.
+En [Pruebas](https://tecnokit-pi.vercel.app/#pruebas), los tres sitios externos se abren en otra pestaña. Abrir TecnoKit no inicia mediciones. La latencia hasta un servidor de prueba no identifica por sí sola dónde está la falla.
 
 ## Qué hay adentro
 
@@ -88,7 +92,7 @@ node portatil.js
 node tests/navegador.js
 ```
 
-El recorrido usa Edge instalado, un perfil temporal, datos de foro simulados y el puerto local 4181. Las capturas quedan en `build/`.
+El recorrido usa Edge instalado, un perfil temporal, datos de foro simulados y el puerto local 4181. Comprueba la navegación por menú y teclado, las dos vistas del catálogo, las descargas por plataforma y la apertura sin conexión. Las capturas quedan en `build/`.
 
 Con Internet, comprobá la interfaz de los tres tests de red y las respuestas de los destinos del catálogo. El segundo comando requiere PowerShell 7, curl.exe y la carpeta `build/`.
 

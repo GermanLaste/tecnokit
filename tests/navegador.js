@@ -19,6 +19,14 @@ async function run() {
     const el=selector=>page.locator(selector);
     const text=selector=>el(selector).innerText();
     const click=selector=>el(selector).click();
+    const abrirMenu=async()=>{
+      if(await el("#sidebar").isHidden()) await click("#topbar [data-do=menu]");
+    };
+    const navegar=async id=>{
+      await abrirMenu();
+      await click('#mainNav a[href="#'+id+'"]');
+      await el("#sidebar").waitFor({state:"hidden"});
+    };
     const search=query=>el("#buscar").fill(query);
     const act=name=>click('[data-do="'+name+'"]');
     const shot=name=>page.screenshot({path:"build/"+name+".png"});
@@ -30,11 +38,22 @@ async function run() {
     assert.equal(await text("#count"),String(lista.length));
     await page.evaluate(()=>document.fonts.ready);
     await shot("biblioteca");
-    assert.equal(await el(".desk .quick").count(),8);
-    assert.equal(await el(".cases a").count(),6);
+    assert.ok(await el("#sidebar").isHidden());
+    assert.equal(await el("#primaryNav a").count(),4);
+    assert.equal(await el(".home .card-foot,.home .bookmark").count(),0);
+    await abrirMenu();
+    await page.keyboard.press("Escape");
+    assert.ok(await el("#sidebar").isHidden());
+    assert.ok(await el("#topbar [data-do=menu]").evaluate(n=>n===document.activeElement));
+    await click("[data-card=rufus] .title");
+    assert.match(await text("#modal a.primary"),/Descargar/);
+    await act("close");
+    await page.setViewportSize({width:390,height:844});
+    await shot("portada-movil");
+    await page.setViewportSize({width:1366,height:768});
     assert.equal(await el(".home .card").count(),6);
     assert.doesNotMatch(await text("#library"),/Detectar el cuello de botella/);
-    await click(".launch [data-do=toggleReview]");
+    await click("#reviewButton");
     await el("[data-check=teclado]").selectOption("ok");
     await el("[data-check=red]").selectOption("issue");
     await el("[data-check=bateria]").selectOption("skip");
@@ -57,7 +76,7 @@ async function run() {
     await click('[data-do=markCheck][data-value=issue]');
     assert.equal(await el("[data-check=teclado]").inputValue(),"issue");
     await el("[data-check=teclado]").selectOption("ok");
-    await click(".network a[href='#probar/sonido']");
+    await click(".checks a[href='#probar/sonido']");
     for(const pan of [-1,1]){
       await click('[data-pan="'+pan+'"]');
       await el("#audioResult").filter({hasText:/Último canal/}).waitFor();
@@ -75,8 +94,12 @@ async function run() {
     assert.equal(await el("#reviewNote").inputValue(),"");
     assert.equal(await el("[data-check=teclado]").inputValue(),"");
     await el("[data-check=teclado]").selectOption("issue");
+    await click("#topbar .brand");
+    await el(".landing").waitFor();
+    await click("#reviewButton");
+    assert.equal(await el("[data-check=teclado]").inputValue(),"issue");
     await page.reload();
-    await click(".launch [data-do=toggleReview]");
+    await click("#reviewButton");
     assert.equal(await el("[data-check=teclado]").inputValue(),"");
     await click("#review [data-do=toggleReview]");
     await search("teclado");
@@ -85,13 +108,13 @@ async function run() {
     assert.equal(await el("[data-do=markCheck]").count(),0);
     await act("close");
     await act("clear");
-    await click(".launch a[href='#sistemas/windows']");
+    await click(".suggested a[href='#sistemas/windows']");
     await el("[data-variant=ltsc10]").waitFor();
     assert.equal(await el("[data-card=mint]").count(),0);
     await shot("windows");
     await el("[data-variant=ltsc10]").selectOption("1");
     assert.match(await el("[data-card=ltsc10] .download").getAttribute("href"),/es-es_.*51d721ea.iso$/);
-    assert.match(await el("[data-card=ltsc10] .variant a").getAttribute("href"),/es-es_.*51d721ea$/);
+    assert.match(await el("[data-card=ltsc10] .summary a").getAttribute("href"),/es-es_.*51d721ea$/);
     await click(".families a[href='#sistemas/linux']");
     await el("[data-card=mint]").waitFor();
     assert.equal(await el("[data-card=win11]").count(),0);
@@ -100,7 +123,7 @@ async function run() {
     await click(".families a[href='#sistemas/testeo']");
     await el("[data-card=hiren]").waitFor();
     assert.ok(await el("[data-card=memtestplus]").count());
-    await click("#mainNav a[href='#descargas']");
+    await click("#primaryNav a[href='#descargas']");
     await el(".families a[href='#descargas/apps']").waitFor();
     assert.equal(await text("#count"),String(lista.filter(r=>r.direct).length));
     for (const os of ["Windows","Linux","macOS","Arranque",""]) {
@@ -131,6 +154,7 @@ async function run() {
     await el("[data-card=ltsc10]").waitFor();
     await search("windows enterprise lsr");
     assert.equal(await el("#results [data-variant]").count(),2);
+    await abrirMenu();
     await click("#categories a[href='#software']");
     await click(".families a[href='#software/basicos']");
     for (const id of ["brave","ublock","ublock-lite","qbittorrent"]) await el("[data-card="+id+"]").waitFor();
@@ -150,7 +174,7 @@ async function run() {
     assert.equal(await el("#modal [data-variant=photorec]").inputValue(),"2");
     await act("close");
     await noOverflow();
-    await click("#mainNav a[href='#inicio']");
+    await click("#primaryNav a[href='#pruebas']");
     await el(".network").waitFor();
     assert.equal(await el(".quick[data-track]").count(),3);
     for(const id of ["meter","packetloss","cloudflare"]) {
@@ -158,14 +182,22 @@ async function run() {
       assert.equal(await quick.getAttribute("href"),lista.find(r=>r.id===id).url);
       assert.equal(await quick.getAttribute("target"),"_blank");
     }
+    await click("#topbar .brand");
     await click("#catalogLink");
+    await el("#results .compact").first().waitFor();
+    assert.equal(await el("#results .card-foot").count(),0);
+    await page.mouse.move(0,0);
+    await shot("catalogo");
+    await click("[data-card=crystal] .title");
+    assert.match(await text("#modal a.primary"),/Descargar/);
+    await act("close");
     await act("openCode");
     assert.equal(await text("#count"),String(lista.filter(r=>r.code).length));
     await click(".card:first-child .title");
     assert.match(await text("#modal"),/Código abierto/);
     await act("close");
     await act("openCode");
-    await click("#mainNav a[href='#pruebas']");
+    await click("#primaryNav a[href='#pruebas']");
     await click("a[href='#probar/bateria']");
     await el("#calc [name=a]").fill("50000");
     await el("#calc [name=b]").fill("38000");
@@ -181,9 +213,9 @@ async function run() {
     for(let i=0;i<6;i++) await click("#colorPanel");
     assert.ok(await el("#colorPanel").isHidden());
     await act("close");
-    await click("#mainNav a[href='#trucos']");
+    await navegar("trucos");
     assert.equal(await el("article.tip").count(),10);
-    await click("#mainNav a[href='#comunidad']");
+    await navegar("comunidad");
     await act("propose");
     await el("[name=titulo]").fill("Prueba local");
     await el("[name=uso]").fill("Probado en el taller");
@@ -211,8 +243,8 @@ async function run() {
     await click("#proposal > .primary");
     assert.match(await el("#sendDraft").getAttribute("href"),/^https:\/\/github.com\/GermanLaste\/tecnokit\/issues\/new\?title=/);
     await act("close");
-    await click("#mainNav a[href='#inicio']");
-    await click(".cases a[href='#guia/wifi']");
+    await navegar("inicio");
+    await click(".suggested a[href='#guia/wifi']");
     await el(".thread").waitFor();
     assert.ok(await el("#modal").isHidden());
     assert.match(await text(".case"),/videollamadas/);
@@ -230,7 +262,7 @@ async function run() {
     await act("restart");
     assert.equal(await el("#samples [name=wifi0]").inputValue(),"");
     await click(".reader-bar a");
-    await el(".network").waitFor();
+    await el(".suggested").waitFor();
     await page.keyboard.press("Control+k");
     assert.equal(await page.evaluate(()=>document.activeElement.id),"buscar");
     await search("no arranca windows");
@@ -255,11 +287,11 @@ async function run() {
     await search("windows 11");
     await click('[data-card=win11] .bookmark');
     await page.reload();
-    await el("#pins [data-id=win11]").waitFor();
-    await click("#pins [data-id=win11]");
+    await el(".essentials [data-id=win11]").waitFor();
+    await click(".essentials [data-id=win11]");
     assert.match(await text("#modal"),/microsoft.com/);
     await act("close");
-    await click('a[href="#favoritos"]');
+    await navegar("favoritos");
     assert.equal(await text("#count"),"1");
     await click("h3 .title");
     assert.match(await text("#modal"),/microsoft.com/);
@@ -267,7 +299,7 @@ async function run() {
     await search("fastfetch");
     await act("allSearch");
     await el("[data-card=fastfetch]").waitFor();
-    await click("#mainNav a[href='#recursos']");
+    await click("#primaryNav a[href='#recursos']");
     await act("filters");
     await el("#type").selectOption("direct");
     assert.equal(await text("#count"),String(lista.filter(r=>r.direct).length));
@@ -276,13 +308,16 @@ async function run() {
     await act("resetFilters");
     await act("filters");
     await act("list");
+    await abrirMenu();
     await act("theme");
     await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
     await shot("lista");
     await page.reload();
     assert.ok(await el(".dark #results.list").count());
+    await abrirMenu();
     await act("theme");
     await act("grid");
+    await abrirMenu();
     await click("#sidebar [data-do=add]");
     await el('[name=title]').fill("Prueba <segura>");
     await el('[name=url]').fill("javascript:alert(1)");
@@ -299,6 +334,7 @@ async function run() {
     await click("#editor .primary");
     await search("mi recurso nuevo");
     assert.equal(await text("h3"),"Mi recurso nuevo");
+    await abrirMenu();
     await act("settings");
     const pending=page.waitForEvent("download");
     await act("export");
@@ -309,6 +345,7 @@ async function run() {
     await act("delete");
     await act("remove");
     assert.equal(await text("#count"),"0");
+    await abrirMenu();
     await act("settings");
     await el("#inputFile").setInputFiles("build/copia.json");
     await el("#modal").waitFor({state:"hidden"});
@@ -320,17 +357,20 @@ async function run() {
     await click("#archiveForm button");
     assert.match(await page.evaluate(()=>window.destination),/archive.org\/search.*OS%2F2/);
     await act("close");
-    await click('a[href="#recientes"]');
+    await navegar("recientes");
     assert.equal(await text("#count"),"1");
     await act("clearRecent");
     assert.equal(await text("#count"),"0");
     await page.goto(site+"?cliente#favoritos");
     assert.equal(await text("#count"),"0");
-    await click("#mainNav a[href='#inicio']");
-    assert.equal(await el("#pins a,#pins button").count(),0);
-    await click('[data-card=crystal] .bookmark');
+    await navegar("inicio");
+    assert.equal(await el(".essentials .card").count(),6);
+    await click('[data-card=crystal] .title');
+    await click("#modal .bookmark");
+    await act("close");
+    assert.equal(await el(".essentials .card").count(),1);
     await page.reload();
-    await click('a[href="#favoritos"]');
+    await navegar("favoritos");
     assert.equal(await text("#count"),"0");
     await page.goto(site+"#favoritos");
     assert.equal(await text("#count"),"1");
@@ -338,6 +378,8 @@ async function run() {
     await el("[data-card=rufus]").waitFor();
     while (await el("#more button").count()) await act("more");
     assert.equal(await el(".card").count(),lista.length+1);
+    await act("list");
+    assert.equal(await el(".card-foot").count(),lista.length+1);
     for (const width of [1920,1440,1231,1101,1024,850,768,651,480,390,360,320]) {
       await page.setViewportSize({width,height:800});
       await noOverflow();
@@ -345,19 +387,20 @@ async function run() {
       assert.equal(overlap,0,"botones de acceso a "+width+" px");
     }
     await page.keyboard.press("Control+k");
-    await el(".desk").waitFor();
+    await el(".landing").waitFor();
     assert.equal(await page.evaluate(()=>document.activeElement.id),"buscar");
+    assert.equal(await el("#buscar").inputValue(),"");
     for (const width of [1920,1440,1231,1101,1024,850,768,651,480,390,360,320]) {
       await page.setViewportSize({width,height:800});
       await noOverflow();
-      await click(".launch [data-do=toggleReview]");
+      await click("#reviewButton");
       await noOverflow();
       await click("#review [data-do=toggleReview]");
     }
     await page.setViewportSize({width:390,height:844});
     await page.evaluate(()=>scrollTo(0,0));
-    await shot("portada-movil");
-    await click("#mobile [data-do=menu]");
+    await shot("favoritos-movil");
+    await click("#topbar [data-do=menu]");
     await click('#mainNav a[href="#guias"]');
     await click('a[href="#guia/migrar"]');
     await el("#reader .reply").waitFor();
@@ -365,12 +408,13 @@ async function run() {
     await shot("guia-movil");
     await click(".reader-bar a");
     await el(".guides").waitFor();
-    await click("#mobile [data-do=menu]");
+    await click("#topbar [data-do=menu]");
     await click('a[href="#licencias"]');
     await el("[data-card=mas]").waitFor();
     assert.ok(await el("[data-card=mas] .go").count());
     await page.goto(site+"#sistemas/windows");
     await el("[data-variant=ltsc10]").waitFor();
+    await act("grid");
     await shot("windows-movil");
     for (const width of [390,320,850,1040,1366]) {
       await page.setViewportSize({width,height:800});
@@ -385,7 +429,7 @@ async function run() {
       await page.goto(pathToFileURL(path.resolve(file)).href);
       assert.equal(await text("#count"),String(lista.length),errors.join("\n"));
       assert.ok(await page.evaluate(()=>[...document.images].every(img=>img.complete && img.naturalWidth)));
-      await click(".quick[href='#probar/teclado']");
+      await click(".suggested a[href='#probar/teclado']");
       await el("#keyZone").waitFor();
       await page.keyboard.press("Space");
       assert.equal(await el("#keyZone .seen").count(),1);

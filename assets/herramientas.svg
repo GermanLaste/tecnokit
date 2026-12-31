@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 288" fill="none">
+  <defs>
+    <linearGradient id="body" x2=".26" y2="1"><stop stop-color="#638cff"/><stop offset="1" stop-color="#2f58ec"/></linearGradient>
+    <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d4e1ff"/></linearGradient>
+    <linearGradient id="steel" x2=".65" y2="1"><stop stop-color="#fbfdff"/><stop offset="1" stop-color="#aec5ff"/></linearGradient>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#244dbe"/></pattern>
+    <path id="star" d="M0-12Q1-1 10 0 1 1 0 12Q-1 1-10 0-1-1 0-12Z"/>
+  </defs>
+  <path d="M29 214l167-46 135 47-163 55Z" fill="#a6bfff" opacity=".57"/>
+  <g stroke="#7499fa" stroke-width="1.5" stroke-linecap="round">
+    <path d="M36 232h61m147-77h93M263 240h49M51 148H20m156 110h54"/>
+    <path d="M40 128C14 73 68 72 87 72m203 35c31-14 39 23 23 41" stroke-dasharray="4 6"/>
+  </g>
+  <g stroke="#193778" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bandeja posterior -->
+    <path d="m68 151 133-35 72 21 1 73-138 42-68-27Z" fill="#365dda"/>
+    <path d="m68 151-20-40q-2-5 4-7l125-32q6-2 9 5l16 39Z" fill="#829ff9"/>
+    <path d="m75 145-16-32 119-31 13 31Z" fill="#4168cd"/>
+    <path d="m66 116 108-28 3 7-109 28" stroke="#c4d7ff"/>
+    <path d="m68 151 133-35 72 21-136 40Z" fill="#16337b"/>
+    <!-- Destornillador -->
+    <g transform="rotate(-26 120 125)">
+      <path d="M115 112h10v68h-10z" fill="url(#steel)"/>
+      <path d="M102 53q0-10 10-10h16q10 0 10 10v45q0 6-6 12h-24q-6-6-6-12Z" fill="url(#body)"/>
+      <path d="M105 53q0-6 7-6h13" stroke="white" stroke-width="3"/>
+      <path d="M112 63v34m13-34v34" stroke="#143993" stroke-width="6"/>
+      <path d="M110 63v32m13-32v32" stroke="#aac4ff" stroke-width="2.5"/>
+      <rect x="100" y="108" width="40" height="10" rx="4" fill="#bfceff"/>
+    </g>
+    <!-- Llave -->
+    <g transform="rotate(17 179 100)">
+      <path d="M185 20c-15 0-29 13-29 29 0 12 6 21 16 26l-7 98 29 1-4-101c19-9 22-33 8-45l-2 22-14 7-12-11 2-21Z" fill="#739bff"/>
+      <path d="M179 20c-15 0-29 13-29 29 0 12 6 21 16 26l-7 98 29 1-4-101c19-9 22-33 8-45l-2 22-14 7-12-11 2-21Z" fill="url(#steel)"/>
+      <path d="M160 33c-10 14-3 31 10 37l-5 74" stroke="#fff" stroke-width="4"/>
+      <path d="m175 85-2 55" stroke="#6d94ed" stroke-width="6"/>
+    </g>
+    <!-- Módulo de memoria -->
+    <g transform="translate(238 61) rotate(31)">
+      <rect width="43" height="114" rx="4" fill="#acc4ff"/>
+      <rect x="4" width="43" height="114" rx="3" fill="url(#body)"/>
+      <path d="M37 4v86" stroke="white"/>
+      <path d="M43 5v87" stroke="#cbdcff" stroke-width="5" stroke-dasharray="3 4" stroke-linecap="butt"/>
+      <path d="M11 9h18v22H11zM11 38h18v22H11zM11 67h18v22H11z" fill="#193476"/>
+      <path d="M14 26V12h12m-12 43V41h12m-12 43V70h12" stroke="#7194ec" stroke-width="1.7"/>
+    </g>
+    <!-- Frente, herrajes y cierre -->
+    <path d="m68 151 69 26-1 75-68-27Z" fill="#8faffb"/>
+    <path d="m137 177 136-40 1 73-138 42Z" fill="url(#body)"/>
+    <path d="m69 187 66 24-1 35-65-24Z" fill="url(#dots)" stroke="none"/>
+    <path d="m62 146 75 27 143-41v18l-143 43-75-28Z" fill="url(#edge)"/>
+    <path d="M62 146l6-3 69 25 136-39 7 3-143 41Z" fill="#fff"/>
+    <path d="m62 146 75 27v20l-75-28Z" fill="#b4caff"/>
+    <path d="m142 197 127-39" stroke="#9fbeff" stroke-width="3"/>
+    <path d="m150 232 110-34m-110 40 110-34" stroke="#163fbb" stroke-width="2"/>
+    <path d="m193 163 27-8v27l-27 9Z" fill="#9dbbff"/>
+    <path d="m198 165 17-5v10l-17 5Z" fill="#fff"/>
+    <path d="m202 182 8-3" stroke-width="3"/>
+    <path d="m86 191 31 12v7l-31-12Z" fill="#274998"/>
+    <path d="m185 207 14 4-14 13m19-6 13-4" stroke="white" stroke-width="4"/>
+  </g>
+  <g fill="#446eef"><use href="#star" x="40" y="54"/><use href="#star" x="278" y="38"/><use href="#star" x="313" y="190"/><circle cx="60" cy="69" r="3"/><circle cx="292" cy="179" r="3"/></g>
+</svg>

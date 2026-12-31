@@ -1,65 +1,30 @@
 // Acciones del taller. La revisión solo vive en memoria durante esta visita.
 pictos.keyboard='<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/>';
 pictos.sound='<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/>';
-const pruebasInicio=[
-  ["teclado","Teclado","Teclas y combinaciones","blue"],
-  ["pantalla","Pantalla","Píxeles y manchas","violet"],
-  ["mouse","Mouse","Botones y rueda","teal"],
-  ["sonido","Sonido","Izquierda y derecha","orange"],
-  ["bateria","Batería","Capacidad actual","green"],
+const destacados=[
+  ["rufus","Creá un USB de instalación."],
+  ["crystal","Consultá la salud de un HDD o SSD."],
+  ["cpuz","Identificá el procesador, la placa y la RAM."],
+  ["win11","Prepará un USB o una ISO de Windows."],
+  ["hiren","Arrancá desde USB para rescatar datos."],
+  ["7zip","Abrí y comprimí archivos ZIP, RAR y 7z."],
 ];
-const fallasInicio=["no-arranca","pc-lenta","wifi","pantalla","ssd","datos"];
 const revision=new Map();
-const controles=[...pruebasInicio.map(([id,label])=>[id,label]),["red","Internet"],["crystal","Disco · SMART"]];
+const controles=[["teclado","Teclado"],["pantalla","Pantalla"],["mouse","Mouse"],["sonido","Sonido"],["bateria","Batería"],["red","Internet"],["crystal","Disco · SMART"]];
 const estadosRevision={"":"Sin probar",ok:"Bien",issue:"Revisar",skip:"No aplica"};
 let revisando=false, observacion="";
 
-function accesosGuardados() {
-  const ids=[...new Set([...state.favorites,...state.custom.map(r=>r.id)])];
-  if (!ids.length) return "";
-  return `<div class="pins"><strong>${icon("bookmark")}A mano</strong>
-    ${ids.slice(0,5).map(id=>{
-      const r=get(id);
-      const body=logo(r)+`<span>${escapeHTML(r.title)}</span>`;
-      return r.direct?`<button data-do="details" data-id="${id}">${body}${icon("download")}</button>`:
-        `<a href="${escapeHTML(r.url)}" data-track="${id}" target="_blank" rel="noopener noreferrer">${body}${icon("arrow-up-right")}</a>`;
-    }).join("")}</div>`;
+function recursosInicio() {
+  const ids=new Set([...state.favorites,...state.custom.map(r=>r.id)]);
+  const guardados=ids.size>0;
+  const items=guardados?[...ids].slice(0,6).map(id=>[id]):destacados;
+  $("#heading").textContent=guardados?"A mano":"Herramientas esenciales";
+  return items.map(([id,resumen])=>card(get(id),{compacta:true,resumen})).join("");
 }
-function portada() {
-  const locales=pruebasInicio.map(([id,title,detail,color])=>{
-    const u=taller.utilidades.find(item=>item.id===id);
-    return `<a class="quick" href="#probar/${id}"><span class="fallback ${color}">${icon(u.icon)}</span>
-      <span>${title}<small>${detail}</small></span></a>`;
-  }).join("");
-  return `<div class="launch" role="navigation" aria-label="Accesos rápidos">
-      <a href="#descargas">${icon("download")}Descargas</a>
-      <a href="#sistemas/windows">${icon("monitor")}Windows</a>
-      <a href="#sistemas/linux">${icon("terminal")}Linux</a>
-      <a href="#sistemas/testeo">${icon("usb")}Testeo y rescate</a>
-      <a href="#drivers">${icon("cpu")}Drivers</a>
-      <a href="#software/basicos">${icon("blocks")}Programas básicos</a>
-      <button class="text-btn" data-do="toggleReview" aria-controls="review" aria-pressed="${revisando}">${botonRevision()}</button>
-    </div>
-    <div id="pins">${accesosGuardados()}</div>
-    <div class="desk">
-      <section class="network" aria-label="Pruebas rápidas">
-        <div class="section-head"><h2>Pruebas rápidas</h2>
-          <a class="text-btn" href="#pruebas">Ver todas ${icon("arrow-right")}</a></div>
-        <div class="quick-row">${locales}${accesosRed(red)}</div>
-      </section>
-      <section id="review">${panelInicio()}</section>
-    </div>`;
-}
-
 function panelInicio() {
-  if(!revisando) return `<div class="section-head"><h2>Guías por falla</h2>
-      <a class="text-btn" href="#guias">Ver todas ${icon("arrow-right")}</a></div>
-    <div class="cases">${fallasInicio.map(id=>{
-      const g=guias.find(item=>item.id===id);
-      return `<a href="#guia/${id}">${icon(g.icon)}<span>${escapeHTML(g.title)}</span>${icon("chevron-right")}</a>`;
-    }).join("")}</div>`;
-  return `<div class="section-head"><h2>Revisión de PC</h2>
-      <button class="text-btn" data-do="toggleReview">${icon("arrow-left")} Ver guías</button></div>
+  if(!revisando) return "";
+  return `<section id="review"><div class="section-head"><h2>Revisión de PC</h2>
+      <button class="text-btn" data-do="toggleReview">Cerrar ${icon("x")}</button></div>
     <div class="checks">${controles.map(([id,name])=>`<div>
       ${id==="crystal"?`<button data-do="details" data-id="crystal">${name}</button>`:
         `<a href="${id==="red"?"#guia/wifi":"#probar/"+id}">${name}</a>`}
@@ -71,13 +36,12 @@ function panelInicio() {
       <textarea id="reviewNote" rows="2" maxlength="350" autocomplete="off" placeholder="Anotá la falla sin datos del cliente">${escapeHTML(observacion)}</textarea>
       <div class="review-buttons"><button data-do="clearReview" class="text-btn">Limpiar</button>
       <button class="btn primary" data-do="copyReview">${icon("copy")} Copiar resumen</button></div>
-    </div><small>Solo en esta pestaña. Se borra al recargar.</small>`;
+    </div><small>Solo en esta pestaña. Se borra al recargar.</small></section>`;
 }
 
 function refrescarRevision() {
-  $("#review").innerHTML=panelInicio();
-  const btn=$(".launch [data-do=toggleReview]");
-  btn.setAttribute("aria-pressed",revisando);
+  const btn=$("#reviewButton");
+  btn.setAttribute("aria-expanded",!!$("#review") && !activeGuide);
   btn.innerHTML=botonRevision();
 }
 const accionesInicio={
@@ -86,14 +50,15 @@ const accionesInicio={
     closeModal();
   },
   toggleReview:()=>{
-    revisando=!revisando;
-    refrescarRevision();
+    revisando=!$("#review")||!!activeGuide;
+    if(page!=="inicio"||activeGuide) history.pushState(null,"","#inicio");
+    changePage("inicio");
     if(revisando) {
       $("#review select").focus({preventScroll:true});
       $("#review").scrollIntoView({block:"nearest"});
-    } else $(".launch [data-do=toggleReview]").focus({preventScroll:true});
+    } else $("#reviewButton").focus({preventScroll:true});
   },
-  clearReview:()=>{revision.clear();observacion="";refrescarRevision();},
+  clearReview:()=>{revision.clear();observacion="";results();},
   copyReview:btn=>{
     const lines=controles.map(([id,name])=>name+" · "+estadosRevision[revision.get(id)||""]);
     if(observacion.trim()) lines.push("Observaciones · "+observacion.trim());
@@ -113,7 +78,7 @@ function registrarControl(id,value) {
   select.value=value;
   select.className=value;
   $("#review #manualCopy")?.remove();
-  $(".launch [data-do=toggleReview]").innerHTML=botonRevision();
+  refrescarRevision();
 }
 document.addEventListener("change",e=>{
   if(e.target.dataset.check) registrarControl(e.target.dataset.check,e.target.value);

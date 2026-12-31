@@ -23,10 +23,18 @@
 </head>
 <body>
   <a class="skip" href="#buscar">Saltar al buscador</a>
-  <header id="mobile">
-    <button data-do="menu" class="icon-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+  <header id="topbar">
     <a href="#inicio" class="brand"><img src="assets/tecnokit.svg" alt="">TecnoKit</a>
-    <button data-do="add" class="icon-btn primary" aria-label="Agregar recurso"><i data-icon="plus"></i></button>
+    <div id="primaryNav" role="navigation" aria-label="Accesos principales">
+      <a href="#recursos">Catálogo</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#pruebas">Pruebas</a>
+      <a href="#guias">Guías</a>
+    </div>
+    <div class="bar-actions">
+      <button id="reviewButton" data-do="toggleReview" aria-controls="review" aria-expanded="false"><i data-icon="clipboard-list"></i>Revisar equipo</button>
+      <button data-do="menu" class="icon-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+    </div>
   </header>
   <div id="overlay" hidden data-do="menu"></div>
   <aside id="sidebar" aria-label="Biblioteca">
@@ -51,14 +59,22 @@
     <div class="wrap">
       <div id="library">
       <section class="hero" aria-label="Búsqueda">
+        <div class="orbits" aria-hidden="true"></div>
+        <img class="tool-art" src="assets/herramientas.svg" alt="">
         <img class="hero-art" src="assets/taller.svg" alt="">
-        <h1>Biblioteca técnica</h1>
-        <p>Descargas, pruebas y soluciones para el taller.</p>
+        <h1>¿Qué necesitás <span>resolver?</span></h1>
+        <p>Modo cliente · Los cambios se borran al recargar o cerrar.</p>
         <div class="search" role="search">
           <i data-icon="search"></i>
           <input id="buscar" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar recursos o fallas" placeholder="Buscar herramientas, fallas o categorías…">
           <kbd>Ctrl K</kbd>
           <button class="icon-btn" data-do="clear" hidden aria-label="Borrar búsqueda"><i data-icon="x"></i></button>
+        </div>
+        <div class="suggested" aria-label="Búsquedas sugeridas">
+          <a href="#sistemas/windows">Windows</a>
+          <a href="#sistemas/linux">Linux</a>
+          <a href="#probar/teclado">Teclado</a>
+          <a href="#guia/wifi">Wi-Fi</a>
         </div>
       </section>
       <div id="shortcuts"></div>

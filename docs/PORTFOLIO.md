@@ -4,17 +4,21 @@
 
 Un técnico llega a una notebook que no inicia. Sabe qué falla, pero puede que todavía no sepa qué herramienta necesita. En TecnoKit puede escribir «no arranca Windows», abrir la guía sugerida y pasar del diagnóstico a la herramienta en el mismo lugar.
 
-![Panel de TecnoKit con el catálogo y el buscador](biblioteca.png)
+![Buscador y herramientas esenciales de TecnoKit](biblioteca.png)
 
 ## Del síntoma a una prueba concreta
 
-El buscador reconoce nombres, categorías y expresiones habituales del taller, con o sin tildes. En [Descargas](https://tecnokit-pi.vercel.app/#descargas), cada tarjeta muestra el archivo para el sistema elegido y mantiene un enlace a la fuente. Para buscar un controlador o una extensión, se puede ir directamente al selector de modelos o a la tienda.
+El buscador reconoce nombres, categorías y expresiones habituales del taller, con o sin tildes. El [catálogo](https://tecnokit-pi.vercel.app/#recursos) agrupa las herramientas por tarea. En la cuadrícula alcanza con leer para qué sirve cada una. Al abrir la ficha se pueden consultar la fuente, las precauciones y las opciones de descarga.
+
+![Catálogo por tarea con herramientas para revisar el equipo](catalogo.png)
+
+La vista de lista y [Descargas](https://tecnokit-pi.vercel.app/#descargas) permiten elegir el archivo sin abrir la ficha. Para buscar un controlador o una extensión, se puede ir directamente al selector de modelos o a la tienda.
 
 ![Descargas de programas filtradas por Linux](descargas.png)
 
 Las guías tienen formato de consulta técnica. En una página se leen el síntoma, la explicación, las pruebas posibles y cómo comprobar la solución. El registro de trabajo permite marcar pasos, detectar cuándo detenerse y copiar un resumen para la orden de trabajo.
 
-En una visita por cortes de Internet, la portada da acceso directo a pruebas de ping, pérdida de paquetes y latencia bajo carga. Para una revisión general, el técnico puede probar teclado, pantalla, mouse y sonido desde el navegador, registrar lo que observó y copiar el resumen antes de pasar al siguiente equipo.
+En una visita por cortes de Internet, la sección [Pruebas](https://tecnokit-pi.vercel.app/#pruebas) reúne mediciones de ping, pérdida de paquetes y latencia bajo carga. Para una revisión general, el técnico puede probar teclado, pantalla, mouse y sonido desde el navegador, registrar lo que observó y copiar el resumen antes de pasar al siguiente equipo.
 
 ![Revisión temporal de siete puntos con observaciones y resumen para copiar](revision.png)
 
@@ -28,7 +32,7 @@ En el taller, los favoritos, recursos propios y preferencias quedan en el navega
 
 ## Implementación y pruebas
 
-HTML, CSS, JavaScript y una ilustración vectorial original. La búsqueda funciona localmente. Las fuentes y los íconos se sirven con el sitio. La sección Comunidad permite preparar propuestas con crédito y consultar temas de GitHub cuando son públicos.
+HTML, CSS, JavaScript e ilustraciones vectoriales originales. La búsqueda funciona localmente. Las fuentes y los íconos se sirven con el sitio. La sección Comunidad permite preparar propuestas con crédito y consultar temas de GitHub cuando son públicos.
 
 Se probaron 12 anchos entre 320 y 1920 píxeles en Edge, las guías interactivas, los filtros, la recuperación de una copia de favoritos, el modo cliente y la apertura del archivo portátil sin conexión.
 
