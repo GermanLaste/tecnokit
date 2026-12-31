@@ -2,7 +2,8 @@
 
 ## Estado actual
 
-- Portada con buscador, seis accesos y guías por falla. La web genera 17 páginas de lectura, enlaces canónicos y [sitemap](https://tecnokit-pi.vercel.app/sitemap.xml). Conservar la etiqueta de Search Console en la portada y controlar la indexación.
+- Web con 17 guías y seis pruebas con URL propia. [Mapa de 24 páginas](https://tecnokit-pi.vercel.app/sitemap.xml). Search Console verificada. Mantener las verificaciones públicas de Google e IndexNow.
+- TypeScript estricto en el buscador, la instalación y el service worker. PWA con caché versionada de contenido público, sin datos de revisión. Ver [compilación y pruebas](README.md).
 - QA en Edge con y sin JavaScript. 32 consultas de prueba cubiertas. Revisión en memoria, 6 pruebas locales y 3 de red externas.
 - 174 fichas, incluidas 12 con casos de foros y 6 scripts de PowerShell. 41 herramientas con código y licencia, 17 guías y 10 trucos. Tema en la barra superior y crédito a German Laste en el pie. [Uso y pruebas](README.md) · [Fuentes](docs/FUENTES.md).
 - [Repositorio público](https://github.com/GermanLaste/tecnokit) con despliegue de `main` en [Vercel](https://tecnokit-pi.vercel.app/). [Modo cliente](https://tecnokit-pi.vercel.app/?cliente), HTML portátil y ZIP disponibles.

@@ -1,5 +1,26 @@
 // Las herramientas trabajan con los valores ingresados, sin leer archivos del equipo.
 const taller = (() => {
+  // Cada prueba tiene una dirección estable y una explicación que se puede leer sin JavaScript.
+  const pruebas = {
+    teclado:["test-teclado","Test de teclado online para PC y notebook",
+      "Pulsá una tecla por vez y soltala. Después probá la combinación que falla. Mirá si la tecla queda marcada como activa tras soltarla.",
+      "El navegador recibe la posición física de muchas teclas. La letra impresa puede cambiar con la distribución. Si una combinación no llega, comprobá si el sistema operativo la reserva antes de dar el teclado por dañado."],
+    sonido:["test-sonido-estereo","Prueba de sonido estéreo izquierdo y derecho",
+      "Empezá con volumen bajo. Elegí la salida que querés probar y escuchá cada canal por separado. Repetí la prueba con auriculares conocidos.",
+      "Si ambos canales funcionan acá y falla una llamada, revisá la salida configurada en esa aplicación. Si el tono suena de ambos lados, comprobá el ajuste de audio mono del equipo."],
+    pantalla:["test-pantalla-pixeles","Test de pantalla y píxeles muertos",
+      "Usá el brillo habitual y recorré los fondos blanco, negro, rojo, verde, azul y gris. Buscá un punto que permanezca en la misma ubicación al cambiar de color.",
+      "Un punto que aparece solo sobre un color puede corresponder a un subpíxel. Compará con otra imagen y descartá suciedad. La prueba visual permite registrar lo observado, sin determinar la cobertura de garantía."],
+    mouse:["test-mouse-doble-clic","Test de mouse, doble clic y rueda",
+      "Hacé diez clics individuales lentos en el área de prueba. Compará el total con el contador del botón izquierdo. Repetí con el derecho, el central y la rueda.",
+      "Si aparecen más eventos que pulsaciones, repetí con otro puerto y otro mouse. Un intervalo breve por sí solo no confirma una falla. La rueda indica dirección, no la precisión del sensor."],
+    bateria:["calcular-salud-bateria","Calculadora de salud de batería de notebook",
+      "En el informe de Windows buscá Design Capacity y Full Charge Capacity de la misma batería. Ingresá ambos valores en mWh, sin separadores de miles. El cálculo se hace en tu navegador.",
+      "Dividí la capacidad de carga completa por la de diseño y multiplicá por 100. Con 38 000 y 50 000 mWh da 76 %. Esa relación no indica la carga actual ni predice por sí sola cuántas horas durará."],
+    copia:["calcular-tiempo-copia","Calculadora de tiempo de copia de archivos",
+      "Ingresá el tamaño en GB decimales y la velocidad sostenida. Elegí MB/s si usás el dato del explorador de archivos o Mbps si partís de una tasa en megabits por segundo.",
+      "A 80 MB/s, copiar 120 GB tarda unos 25 minutos. A 80 Mbps la misma cantidad tarda unas 3 h 20 min. Muchos archivos pequeños o una velocidad variable pueden alargar el proceso."]
+  };
   const utilidades = [
     {id:"teclado",title:"Probar teclado",icon:"keyboard",tags:"teclas falla escribir keyboard test notebook pulsaciones no funciona responden",desc:"Comprobá qué teclas físicas reconoce el navegador y si responden juntas."},
     {id:"sonido",title:"Probar sonido",icon:"sound",tags:"audio parlantes sonido altavoces auriculares izquierdo derecho canales stereo estereo",desc:"Escuchá un tono corto de cada lado para comprobar los parlantes o auriculares."},
@@ -7,7 +28,10 @@ const taller = (() => {
     {id:"mouse",title:"Probar mouse",icon:"mouse-pointer-click",tags:"raton botones clic doble click rueda scroll",desc:"Contá pulsaciones, revisá los intervalos y el sentido de la rueda."},
     {id:"bateria",title:"Salud de batería",icon:"battery-low",tags:"capacidad notebook desgaste informe powercfg",desc:"Compará capacidad de diseño y carga completa del informe de batería."},
     {id:"copia",title:"Tiempo de copia",icon:"clock-3",tags:"migracion clonar transferencia respaldo velocidad disco red",desc:"Estimá cuánto durará una transferencia según la velocidad observada."},
-  ];
+  ].map(u=>{
+    const [slug,tituloWeb,uso,lectura]=pruebas[u.id];
+    return {...u,ruta:"/"+slug+".html",tituloWeb,uso,lectura};
+  });
 
   function numero(input) {
     const value=String(input).trim().replace(",",".");

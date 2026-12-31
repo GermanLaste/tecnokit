@@ -4,10 +4,11 @@ const fs = require("node:fs");
 const path = require("node:path");
 const types = {html:"text/html; charset=utf-8",js:"text/javascript; charset=utf-8",
   css:"text/css; charset=utf-8",svg:"image/svg+xml",png:"image/png",woff2:"font/woff2",txt:"text/plain; charset=utf-8",
-  xml:"application/xml; charset=utf-8"};
+  xml:"application/xml; charset=utf-8",webmanifest:"application/manifest+json; charset=utf-8"};
 const web=process.argv.includes("--web");
 const raiz=web?path.join(__dirname,"dist","web"):__dirname;
-const paginas=new Set(web?["/sitemap.xml","/robots.txt",...require("./src/guias").map(g=>g.ruta)]:[]);
+const paginas=new Set(web?["/sitemap.xml","/robots.txt","/manifest.webmanifest","/sw.js",
+  "/"+require("./preparar-web").claveIndexNow+".txt",...require("./preparar-web").contenido.map(g=>g.ruta)]:[]);
 const server = http.createServer((request, response) => {
   const route = request.url.split("?")[0];
   const file = route === "/" ? "/index.html" : route;

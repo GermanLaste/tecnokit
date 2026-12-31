@@ -2,6 +2,7 @@
 const {chromium} = require("../build/node_modules/playwright-core");
 const assert = require("node:assert/strict");
 const guias = require("../src/guias");
+const {utilidades}=require("../src/taller");
 process.env.PORT="4183";
 process.argv.push("--web");
 require("../servidor");
@@ -54,7 +55,7 @@ async function probar() {
       const el=s=>page.locator(s);
       const ancho=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url());
       await page.goto(sitio+"/");
-      assert.equal(await el("#guideIndex a").count(),guias.length);
+      assert.equal(await el("#guideIndex a").count(),guias.length+utilidades.length);
       await el("#guideIndex summary").click();
       await ancho();
       for (const g of guias) {
@@ -64,6 +65,18 @@ async function probar() {
         assert.equal(await el("#reader .paths section").count(),g.choices.length);
         assert.equal(await el("#reader ol li").count(),g.steps.length);
         assert.equal(await el("link[rel=canonical]").getAttribute("href"),"https://tecnokit-pi.vercel.app"+g.ruta);
+        await ancho();
+      }
+      for (const u of utilidades) {
+        assert.equal((await page.goto(sitio+u.ruta)).status(),200);
+        assert.equal(await el("link[rel=canonical]").getAttribute("href"),"https://tecnokit-pi.vercel.app"+u.ruta);
+        if (javaScriptEnabled) {
+          assert.equal(await el("#dialogTitle").innerText(),u.title);
+          await el(".uso-prueba summary").click();
+          assert.ok((await el(".uso-prueba").innerText()).includes(u.lectura));
+          await page.keyboard.press("Escape");
+          await page.waitForURL(sitio+"/#pruebas");
+        } else assert.equal(await el("h1:visible").innerText(),u.tituloWeb);
         await ancho();
       }
       if (!javaScriptEnabled) {await page.close();continue;}

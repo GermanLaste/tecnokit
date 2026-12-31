@@ -16,20 +16,20 @@ function direccionGuia(g) {
   return publicada ? g.ruta+(clientMode?"?cliente":"") : "#guia/"+g.id;
 }
 function actualizarPagina(g) {
-  const titulo = g ? g.title+" · TecnoKit" : tituloBiblioteca;
+  const titulo = g ? (g.tituloWeb||g.title)+" · TecnoKit" : tituloBiblioteca;
   document.title = clientMode && !g ? "Modo cliente · TecnoKit" : titulo;
   if (!publicada) return;
   const ruta = g ? g.ruta : "/";
   const destino = ruta+location.search+(g?"":location.hash);
   if (location.pathname+location.search+location.hash!==destino) history.replaceState(null,"",destino);
   const url=new URL(ruta,$('link[rel="canonical"]').href).href;
-  const descripcion=g ? g.caso : document.body.dataset.descripcion;
+  const descripcion=g ? g.caso||g.desc : document.body.dataset.descripcion;
   $('link[rel="canonical"]').href=url;
   $('meta[name="description"]').content=descripcion;
   $('meta[property="og:title"]').content=titulo;
   $('meta[property="og:description"]').content=descripcion;
   $('meta[property="og:url"]').content=url;
-  $('meta[property="og:type"]').content=g?"article":"website";
+  $('meta[property="og:type"]').content=g?.steps?"article":"website";
 }
 const sections = {
   inicio:["Inicio","layout-grid"], recursos:["Catálogo","book-open"], descargas:["Descargas","download"], guias:["Guías por falla","route"],
@@ -401,7 +401,7 @@ function changePage(id,sub="") {
 function route() {
   const hash = location.hash.slice(1);
   const guide = guias.find(g=>hash ? "guia/"+g.id===hash : publicada && location.pathname===g.ruta);
-  const utility = taller.utilidades.find(u=>"probar/"+u.id === hash);
+  const utility = taller.utilidades.find(u=>hash ? "probar/"+u.id===hash : publicada && location.pathname===u.ruta);
   if (modal.open) modal.close();
   const wasReading=!!activeGuide;
   if (!wasReading && guide) lecturaScroll=window.scrollY;
@@ -411,8 +411,10 @@ function route() {
   activeGuide = null;
   if (utility) {
     if (!page) changePage("pruebas");
+    if (publicada) actualizarPagina(utility);
     mostrarUtilidad(utility);
     controlesDePrueba(utility.id);
+    modal.insertAdjacentHTML("beforeend",`<details class="uso-prueba"><summary>Cómo interpretar la prueba</summary><p>${escapeHTML(utility.uso)}</p><p>${escapeHTML(utility.lectura)}</p></details>`);
   } else if (guide) {
     if (!page) changePage("guias");
     menu(false);
@@ -440,7 +442,10 @@ function show(title,html,kind="") {
 }
 function closeModal() {
   modal.close();
-  if (location.hash.startsWith("#probar/")) {
+  if (publicada && taller.utilidades.some(u=>u.ruta===location.pathname)) {
+    history.replaceState(null,"","/"+location.search+"#"+page+(subgrupo?"/"+subgrupo:""));
+    actualizarPagina();
+  } else if (location.hash.startsWith("#probar/")) {
     history.replaceState(null,"","#"+page+(subgrupo?"/"+subgrupo:""));
   }
 }
@@ -782,7 +787,7 @@ document.addEventListener("click",e=>{
   const link=e.target.closest("a");
   if (link) {
     if (publicada && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && !link.target &&
-        link.origin===location.origin && !link.hash && guias.some(g=>g.ruta===link.pathname)) {
+        link.origin===location.origin && !link.hash && [...guias,...taller.utilidades].some(g=>g.ruta===link.pathname)) {
       e.preventDefault();
       history.pushState(null,"",link.pathname+location.search);
       route();

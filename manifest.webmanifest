@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "TecnoKit · Herramientas para técnicos de PC",
+  "short_name": "TecnoKit",
+  "description": "Buscá herramientas, seguí guías de diagnóstico y probá una PC incluso sin conexión.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fc",
+  "theme_color": "#325bf6",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {"src": "/assets/tecnokit-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/tecnokit-512.png", "sizes": "512x512", "type": "image/png"}
+  ],
+  "shortcuts": [
+    {"name": "Guías por falla", "url": "/#guias"},
+    {"name": "Pruebas locales", "url": "/#pruebas"}
+  ]
+}

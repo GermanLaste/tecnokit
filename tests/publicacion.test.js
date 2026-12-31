@@ -3,15 +3,16 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const archivos = require("../publicos.json");
-const {paginas} = require("../preparar-web");
+const {paginas,contenido,claveIndexNow} = require("../preparar-web");
 const guias = require("../src/guias");
 
-test("El mapa incluye solo la portada y una página canónica por guía", () => {
+test("El mapa incluye solo la portada y una página canónica por guía y prueba", () => {
   const web=paginas();
   const sitio="https://tecnokit-pi.vercel.app";
   const urls=Array.from(web["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g), m=>m[1]);
-  assert.deepEqual(urls,[sitio+"/",...guias.map(g=>sitio+g.ruta)]);
-  assert.equal(new Set(urls).size,guias.length+1);
+  assert.deepEqual(urls,[sitio+"/",...contenido.map(g=>sitio+g.ruta)]);
+  assert.equal(new Set(urls).size,contenido.length+1);
+  assert.equal(web[claveIndexNow+".txt"],claveIndexNow);
   assert.ok(web["robots.txt"].includes("Sitemap: "+sitio+"/sitemap.xml"));
   const identidad=JSON.parse(web["index.html"].match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
   assert.equal(identidad.name,"TecnoKit");
@@ -23,6 +24,24 @@ test("El mapa incluye solo la portada y una página canónica por guía", () => 
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`),url);
     assert.ok(html.includes(`property="og:url" content="${url}"`),url);
     assert.equal(html.match(/rel="canonical"/g).length,1);
+  }
+});
+
+test("Las pruebas tienen explicación propia y la aplicación tiene iconos instalables",()=>{
+  const web=paginas();
+  for(const u of require("../src/taller").utilidades) {
+    assert.ok(web["index.html"].includes(`href="${u.ruta}"`));
+    const html=web[u.ruta.slice(1)];
+    for(const texto of [u.tituloWeb,u.desc,u.uso,u.lectura]) assert.ok(html.includes(texto),u.id);
+  }
+  const manifiesto=JSON.parse(fs.readFileSync(path.join(__dirname,"../manifest.webmanifest"),"utf8"));
+  assert.equal(manifiesto.start_url,"/");
+  assert.equal(manifiesto.display,"standalone");
+  for(const lado of [192,512]){
+    const icono=manifiesto.icons.find(i=>i.sizes===lado+"x"+lado);
+    const bytes=fs.readFileSync(path.join(__dirname,"..",icono.src));
+    assert.equal(bytes.readUInt32BE(16),lado);
+    assert.equal(bytes.readUInt32BE(20),lado);
   }
 });
 

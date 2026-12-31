@@ -55,6 +55,13 @@ nav a small{margin-left:auto;font-size:12px}
 .side-end>.btn .icon{width:19px;height:19px}
 .side-settings{justify-content:space-between;margin-top:12px}
 .side-settings button:first-child{margin:0;height:36px;padding-left:8px}
+.side-settings #pwaOpen{order:2;padding:0 6px;font-size:13px;color:var(--accent)}
+.side-settings #pwaOpen+button{gap:10px;color:var(--muted);height:36px;padding:0 8px;border-radius:9px}
+.side-settings #pwaOpen+button:hover{background:var(--hover);color:var(--ink)}
+#pwaStatus{margin:0;background:var(--soft);padding:10px var(--gap);text-align:center;font-size:13px;line-height:1.5;color:var(--ink)}
+#pwaCopy{background:var(--soft);color:var(--ink);padding:13px 15px;border-radius:10px}
+.uso-prueba{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.uso-prueba summary{cursor:pointer;font-weight:550;color:var(--accent);font-size:14px}
 
 /* Encabezado de búsqueda */
 main{min-width:0;overflow-x:clip}
@@ -547,6 +554,8 @@ dialog.keyboard-test{width:min(640px,95vw)}
 #library:not(.landing) #guideIndex{display:none}
 #guideIndex{margin-top:34px;border-top:1px solid var(--line);padding-top:25px}
 #guideIndex h2{font-size:clamp(18px,1.5vw,22px);margin-bottom:10px}
+#guideIndex p{font-size:14px;line-height:1.6;color:var(--muted);max-width:78ch;margin:0 0 6px}
+#guideIndex details+h2{margin-top:24px}
 #guideIndex div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
 #guideIndex a,#guideIndex summary{padding:11px 0;font-size:14px;font-weight:550;line-height:1.45}
 #guideIndex a{color:var(--accent)}

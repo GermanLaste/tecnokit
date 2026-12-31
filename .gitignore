@@ -20,6 +20,8 @@ __pycache__/
 *.pyo
 .pytest_cache/
 node_modules/
+/src/pwa.js
+/src/sw.js
 .next/
 coverage/
 dist/

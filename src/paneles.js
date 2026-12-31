@@ -1,6 +1,7 @@
 // Vistas complementarias de la biblioteca. Se montan al entrar a cada sección.
 function enlaceUtilidad(u) {
-  return `<a class="shortcut" href="#probar/${u.id}">${icon(u.icon)}${u.title}</a>`;
+  const url=publicada?u.ruta+(clientMode?"?cliente":""):"#probar/"+u.id;
+  return `<a class="shortcut" href="${url}">${icon(u.icon)}${u.title}</a>`;
 }
 function mostrarUtilidad(u) {
   const bateria=u.id==="bateria";

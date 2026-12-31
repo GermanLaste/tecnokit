@@ -1,0 +1,14 @@
+{
+  "name": "tecnokit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "compile": "tsc -p tsconfig.json && tsc -p tsconfig.sw.json",
+    "check": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.sw.json --noEmit",
+    "test": "node --test",
+    "build": "npm run compile && npm test && node preparar-web.js"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

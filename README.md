@@ -55,7 +55,13 @@ En [Scripts](https://tecnokit-pi.vercel.app/#recursos/scripts) podés leer, copi
 
 En tu computadora, marcá tus herramientas favoritas para tener hasta seis accesos en la portada. El ícono de luna o sol de la barra superior cambia el tema. **Menú → Ajustes** permite exportar e importar enlaces propios y favoritos en JSON.
 
-## Descargar y trabajar sin conexión
+## Instalar TecnoKit y trabajar sin conexión
+
+Abrí la [web](https://tecnokit-pi.vercel.app/) con Internet en tu equipo. Elegí **Menú → Instalar TecnoKit** y esperá el mensaje de disponibilidad sin conexión. En navegadores compatibles podés instalar la aplicación. En iPhone o iPad, usá Compartir y Agregar a inicio. También podés volver con el mismo navegador sin instalarla.
+
+El service worker guarda únicamente la portada, las guías, las pruebas y sus archivos públicos. En un navegador nuevo, el modo cliente no registra el worker. No guarda notas de revisión, consultas, archivos de terceros ni respuestas del foro. La copia puede desaparecer si borrás los datos del sitio o el navegador libera espacio. Para actualizar, copiá primero tus notas y cerrá todas las pestañas y ventanas de TecnoKit.
+
+Probá el [teclado](https://tecnokit-pi.vercel.app/test-teclado.html), el [mouse](https://tecnokit-pi.vercel.app/test-mouse-doble-clic.html), la [pantalla](https://tecnokit-pi.vercel.app/test-pantalla-pixeles.html) y el [sonido estéreo](https://tecnokit-pi.vercel.app/test-sonido-estereo.html). También podés calcular la [salud de la batería](https://tecnokit-pi.vercel.app/calcular-salud-bateria.html) y el [tiempo de copia](https://tecnokit-pi.vercel.app/calcular-tiempo-copia.html).
 
 [Descargas](https://tecnokit-pi.vercel.app/#descargas) reúne **91 fichas y 195 opciones de archivo**. Elegí sistema y arquitectura desde la tarjeta o usá la vista de lista del catálogo. Para preparar un USB, entrá en [Windows](https://tecnokit-pi.vercel.app/#sistemas/windows), [Linux](https://tecnokit-pi.vercel.app/#sistemas/linux), [macOS](https://tecnokit-pi.vercel.app/#sistemas/macos) o [Testeo y rescate](https://tecnokit-pi.vercel.app/#sistemas/testeo).
 
@@ -87,7 +93,9 @@ Abrí [127.0.0.1:4173](http://127.0.0.1:4173/) y cerrá el servidor con Ctrl + C
 | `./tests/scripts.ps1` | Repite el control en la sesión de PowerShell actual. No genera informes reales ni exporta controladores. |
 | `node portatil.js` | Genera `dist/TecnoKit.html` para llevar en un USB. |
 | `./empaquetar.ps1` | Regenera el HTML y crea `dist/TecnoKit-web.zip` con los archivos de [publicos.json](publicos.json) verificados. Requiere PowerShell 7. |
-| `node --test && node preparar-web.js` | Ejecuta la preparación de [Vercel](vercel.json) en `dist/web/`. |
+| `npm ci` | Instala TypeScript desde la versión fijada en el archivo de bloqueo. |
+| `npm run check` | Comprueba el buscador, la instalación y el service worker en modo estricto. |
+| `npm run build` | Compila TypeScript, ejecuta las pruebas y prepara [Vercel](vercel.json) en `dist/web/`. |
 
 ### Pruebas opcionales en Edge
 
@@ -109,13 +117,16 @@ node tests/pruebas-red.js
 
 ### Publicación
 
-El generador usa los mismos datos de [guías](src/guias.js) que la aplicación. Produce una portada, una página HTML por guía, [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título. La versión web admite enlaces anteriores con `#guia/`. El HTML portátil y el ZIP mantienen la navegación por fragmentos.
+El generador usa los mismos datos de [guías](src/guias.js) y [pruebas](src/taller.js) que la aplicación. Produce una portada, 17 guías, 6 pruebas, [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título. La versión web admite enlaces anteriores con `#guia/` y `#probar/`. El HTML portátil y el ZIP mantienen la navegación por fragmentos.
+
+Editá [busqueda.ts](src/busqueda.ts) y ejecutá `npm run compile` para regenerar el JavaScript que se incluye en el repositorio para abrir la página con doble clic. La PWA se habilita en la compilación web con HTTPS o en la vista previa local. La prueba de instalación usa un perfil temporal de Edge.
 
 Para probar la publicación en Edge, instalá la dependencia opcional indicada arriba. El último comando deja abierta la vista previa en el puerto 4173.
 
 ```powershell
-node preparar-web.js
+npm run build
 node tests/web.js
+node tests/pwa.js
 node servidor.js --web
 ```
 

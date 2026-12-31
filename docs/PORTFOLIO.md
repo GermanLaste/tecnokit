@@ -38,6 +38,8 @@ En el taller, los favoritos, recursos propios y preferencias quedan en el navega
 
 ## Implementación y pruebas
 
+**TypeScript y aplicación web progresiva.** El buscador usa genéricos para devolver el tipo de ficha que recibe y valida las importaciones antes de aceptarlas. La instalación y el service worker se compilan por separado con las interfaces de navegador y de trabajador web. El navegador guarda una versión de los archivos públicos. Las actualizaciones esperan a que se cierren las sesiones anteriores para conservar las revisiones en curso. La [prueba sin conexión](../tests/pwa.js) abre las guías con la red desactivada.
+
 **Del problema al resultado medible.** Al buscar «cloné el disco y no arranca», la guía ya existía pero no aparecía. En una prueba de 20 consultas elegidas para el taller, la guía esperada apareció como primera sugerencia en 10 casos. Tras ajustar el vocabulario, apareció en los 20. El [recorrido de Playwright](../tests/web.js) incluye también 12 consultas posteriores, como «no reconoce el M.2» y «se me corta internet cada 5 minutos». La medición evalúa esas consultas concretas.
 
 **Generación estática con Node.js.** Un único conjunto de datos alimenta el lector interactivo, la versión portátil y 17 páginas que se pueden leer sin JavaScript. Cada guía tiene dirección y metadatos propios. Al entrar desde el buscador se mantiene el registro de la sesión y se puede compartir la guía sin enviar las observaciones.
