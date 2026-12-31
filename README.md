@@ -65,7 +65,7 @@ En tu computadora, marcá tus herramientas favoritas para tener hasta seis acces
 
 **Guardar recurso** incorpora un enlace a tu biblioteca personal. Para recomendarlo al resto, abrí [Comunidad](https://tecnokit-pi.vercel.app/#comunidad), explicá en qué equipo lo probaste, qué resolvió y cómo querés figurar en los créditos. Podés copiar el borrador sin enviarlo.
 
-La lectura del foro de GitHub se inicia al elegir **Consultar foro**. Mientras el repositorio sea privado, la comunidad puede preparar borradores. La publicación en GitHub requiere una cuenta y que los Issues sean públicos. Los aportes se revisan antes de incorporarlos al catálogo.
+Elegí **Consultar foro** para leer los [temas públicos de GitHub](https://github.com/GermanLaste/tecnokit/issues) sin iniciar sesión. Después, **Proponer un aporte** te permite preparar un borrador y **Revisar en GitHub** abre el formulario para publicarlo con tu cuenta. Omití datos de clientes. Los aportes se revisan antes de incorporarlos al catálogo.
 
 [Cómo contribuir](CONTRIBUTING.md) · [Créditos gráficos](assets/licencias/index.txt) · [Presentación del proyecto](docs/PORTFOLIO.md)
 
@@ -108,7 +108,7 @@ node tests/pruebas-red.js
 
 ### Publicación
 
-La integración con Vercel publica los cambios enviados a `main` en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Los cambios locales no llegan a la web hasta subirlos. El sitio puede estar publicado aunque el repositorio sea privado.
+Vercel publica los cambios de `main` en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Si mantenés el repositorio, ejecutá las pruebas antes de subir los cambios.
 
 ```powershell
 git push origin main
@@ -116,4 +116,6 @@ git push origin main
 
 ## Autor y créditos
 
-[German Laste](https://github.com/GermanLaste) creó y mantiene TecnoKit. El código de cada herramienta externa, sus marcas y sus licencias pertenecen a sus respectivos titulares. Los casos de taller enlazan las conversaciones originales. Las [fuentes de los scripts](src/scripts.js) incluyen las referencias técnicas de Microsoft.
+[German Laste](https://github.com/GermanLaste) creó y mantiene TecnoKit. En su [portfolio](https://portfolio-germanlaste.vercel.app/#tecnokit) explica cómo funciona la versión sin conexión.
+
+El código de cada herramienta externa, sus marcas y sus licencias pertenecen a sus respectivos titulares. Los casos de taller enlazan las conversaciones originales. Las [fuentes de los scripts](src/scripts.js) incluyen las referencias técnicas de Microsoft.

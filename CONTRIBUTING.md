@@ -3,10 +3,10 @@
 ¿Te sirvió una herramienta poco conocida? ¿Encontraste un paso que falta en una guía? Podés aportar sin saber programar.
 
 1. Buscá si ya existe la ficha o el tema en [Comunidad](https://tecnokit-pi.vercel.app/#comunidad). Si lo encontraste, sumá lo que probaste al hilo existente.
-2. Elegí **Consultar foro** y después **Proponer un aporte**. Indicá recurso, truco, caso resuelto o corrección. Si el foro todavía no es público, podés copiar el borrador y conservarlo.
+2. Elegí **Consultar foro** y después **Proponer un aporte**. Indicá recurso, truco, caso resuelto o corrección. También podés [abrir un tema en GitHub](https://github.com/GermanLaste/tecnokit/issues/new?template=aporte.md).
 3. Explicá el síntoma, las condiciones de la prueba y qué cambió. Contá cómo verificaste el resultado y en qué caso hay que frenar. Para recomendar una herramienta incluí la fuente original HTTPS.
 4. Dejá un alias si querés que aparezca en la ficha. Si la idea es de otra persona, citá la fuente y respetá su licencia. Podés pedir que no agreguemos una mención personal.
-5. Cuando el foro esté abierto, **Revisar en GitHub** pasa el borrador en la dirección de la página. Revisalo antes de abrir ese enlace y confirmá la publicación en GitHub. Tu cuenta quedará visible en el hilo aunque no pidas crédito en la ficha.
+5. **Revisar en GitHub** incluye el borrador en la dirección de la página. Revisalo antes de abrir ese enlace y confirmá la publicación en GitHub. Tu cuenta quedará visible en el hilo aunque no pidas crédito en la ficha.
 
 **Protegé al cliente.** Omití nombres, IP, números de serie, claves, informes completos, capturas identificables y enlaces privados. No subas ejecutables. Si encontrás una vulnerabilidad o datos expuestos, evitá publicarlos en un hilo abierto.
 
