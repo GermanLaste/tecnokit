@@ -27,7 +27,7 @@ function panelInicio() {
       <button class="text-btn" data-do="toggleReview">Cerrar ${icon("x")}</button></div>
     <div class="checks">${controles.map(([id,name])=>`<div>
       ${id==="crystal"?`<button data-do="details" data-id="crystal">${name}</button>`:
-        `<a href="${id==="red"?"#guia/wifi":"#probar/"+id}">${name}</a>`}
+        `<a href="${id==="red"?direccionFicha("guia","wifi"):direccionFicha("probar",id)}">${name}</a>`}
       <select aria-label="Resultado de ${name}" data-check="${id}" class="${revision.get(id)||""}">
         ${Object.entries(estadosRevision).map(([value,label])=>
           `<option value="${value}" ${revision.get(id)===value?"selected":""}>${label}</option>`).join("")}

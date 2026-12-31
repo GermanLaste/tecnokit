@@ -12,8 +12,14 @@ const clientMode = new URLSearchParams(location.search).has("cliente");
 const localFile = location.protocol === "file:";
 const publicada = !localFile && !!document.body.dataset.titulo;
 const tituloBiblioteca = document.body.dataset.titulo || document.title;
-function direccionGuia(g) {
-  return publicada ? g.ruta+(clientMode?"?cliente":"") : "#guia/"+g.id;
+function direccionFicha(tipo,id) {
+  if (!publicada) return "#"+tipo+"/"+id;
+  const fichas=tipo==="guia"?guias:taller.utilidades;
+  return fichas.find(f=>f.id===id).ruta+(clientMode?"?cliente":"");
+}
+function enlaceDerivacion(id) {
+  const otra=guias.find(g=>g.id===id);
+  return `<a class="text-btn" href="${direccionFicha("guia",id)}">${escapeHTML(otra.title)} ${icon("arrow-right")}</a>`;
 }
 function actualizarPagina(g) {
   const titulo = g ? (g.tituloWeb||g.title)+" · TecnoKit" : tituloBiblioteca;
@@ -30,6 +36,7 @@ function actualizarPagina(g) {
   $('meta[property="og:description"]').content=descripcion;
   $('meta[property="og:url"]').content=url;
   $('meta[property="og:type"]').content=g?.steps?"article":"website";
+  $('script[type="application/ld+json"]').textContent=JSON.stringify(datosPagina(g,url,descripcion));
 }
 const sections = {
   inicio:["Inicio","layout-grid"], recursos:["Catálogo","book-open"], descargas:["Descargas","download"], guias:["Guías por falla","route"],
@@ -225,7 +232,7 @@ function card(item,{compacta=false,resumen}={}) {
   </article>`;
 }
 function guideCard(g) {
-  return `<a class="guide" href="${direccionGuia(g)}"><span class="fallback blue">${icon(g.icon)}</span>
+  return `<a class="guide" href="${direccionFicha("guia",g.id)}"><span class="fallback blue">${icon(g.icon)}</span>
     <span><strong>${g.title}</strong><small>${escapeHTML(g.caso)}</small></span>${icon("chevron-right")}</a>`;
 }
 function filtrosDeSeccion() {
@@ -248,7 +255,7 @@ function accesosRed(entries) {
 function pruebasRed(entries) {
   if (!entries.length) return "";
   return `<section class="network"><div class="section-head"><h2>Pruebas de red</h2>
-    <a class="text-btn" href="#guia/wifi">Guía de conexión ${icon("arrow-right")}</a></div>
+    <a class="text-btn" href="${direccionFicha("guia","wifi")}">Guía de conexión ${icon("arrow-right")}</a></div>
     <div class="quick-row">${accesosRed(entries)}</div></section>`;
 }
 function catalogoPorTarea() {
@@ -261,7 +268,7 @@ function catalogoPorTarea() {
     disponibles-=ids.length;
     html+=`<div class="group"><div class="section-head"><h3>${group.title}</h3>
       ${group.coleccion?`<a class="text-btn" href="#recursos/${group.coleccion}">Ver los ${catalogo.coleccion("recursos",group.coleccion).length} ${icon("arrow-right")}</a>`:""}
-      ${group.guide?`<a class="text-btn" href="#guia/${group.guide}">Ver guía ${icon("arrow-right")}</a>`:""}</div>
+      ${group.guide?`<a class="text-btn" href="${direccionFicha("guia",group.guide)}">Ver guía ${icon("arrow-right")}</a>`:""}</div>
       ${group.tip?`<p>${group.tip}</p>`:""}</div>${ids.map(id=>card(get(id),{compacta})).join("")}`;
   }
   return html;
@@ -324,7 +331,7 @@ function results() {
   $("#heading").textContent = inicio?"Herramientas de taller":page==="inicio"?"Resultados":pruebas?"Herramientas locales":(sections[page]||categorias[page])[0];
   $("#count").hidden=inicio||page==="comunidad"||(!count && !!extras.length);
   $("#count").textContent = count;
-  $("#context").innerHTML = suggest ? `<a class="suggestion" href="${direccionGuia(guides[0])}">${icon("route")}<span>Guía por falla · <b>${guides[0].title}</b></span>${icon("arrow-right")}</a>` :
+  $("#context").innerHTML = suggest ? `<a class="suggestion" href="${direccionFicha("guia",guides[0].id)}">${icon("route")}<span>Guía por falla · <b>${guides[0].title}</b></span>${icon("arrow-right")}</a>` :
     page==="recientes" && state.recent.length ? '<button class="text-btn clear-recent" data-do="clearRecent">Borrar historial</button>':"";
   const target = $("#results");
   if (extras.length) $("#context").insertAdjacentHTML("beforeend",`<div class="row related">${extras.join("")}</div>`);
@@ -458,7 +465,7 @@ function detalleScript(r) {
       <button class="btn" data-do="saveScript" data-id="${r.id}">${icon("download")} Bajar .ps1</button>${bookmark(r)}</div>
     <small>Revisá el código antes de usarlo en Windows PowerShell. TecnoKit no lo ejecuta.</small>
     <p>${escapeHTML(r.lectura)}</p>
-    ${r.id==="ps-bateria"?'<a class="text-btn" href="#probar/bateria">Calcular salud de batería</a>':""}
+    ${r.id==="ps-bateria"?`<a class="text-btn" href="${direccionFicha("probar","bateria")}">Calcular salud de batería</a>`:""}
     ${external(r,false,"Documentación de Microsoft","text-btn")}
   `,"script-view");
 }
@@ -473,7 +480,7 @@ function details(r) {
     <div class="tags">${badge(r)} <span>${r.os==="Windows Linux macOS"?"Windows · Linux · macOS":r.os}</span></div>
     <p>${escapeHTML(r.desc)}</p>
     ${r.example?`<h3>${escapeHTML(r.example[0])}</h3><p>${escapeHTML(r.example[1])}</p>`:""}
-    ${guia?`<a class="text-btn" href="#guia/${guia.id}">${icon("book-open")}${guia.title}</a>`:""}
+    ${guia?`<a class="text-btn" href="${direccionFicha("guia",guia.id)}">${icon("book-open")}${guia.title}</a>`:""}
     ${elegirArchivo(r)}
     ${r.id==="archive"?`<form id="archiveForm"><label>Buscar software en Internet Archive<input type="search" required maxlength="100" placeholder="Ej. Windows XP, MS-DOS, OS/2"></label>
       <button class="btn" type="submit">${icon("search")} Buscar en el archivo ${icon("arrow-up-right")}</button></form>`:""}
@@ -558,7 +565,7 @@ function showGuide(g) {
       <h2>${escapeHTML(g.question)}</h2>
       <div class="paths">${g.choices.map(([label,next,go,stop])=>`<section class="${stop?"stop":""}">
         <h3>${escapeHTML(label)}</h3><p>${escapeHTML(next)}</p>
-        ${go?`<a class="text-btn" href="#guia/${go}">${guias.find(other=>other.id===go).title} ${icon("arrow-right")}</a>`:""}
+        ${go?enlaceDerivacion(go):""}
       </section>`).join("")}</div>
       <h2>Cómo confirmar el resultado</h2><p>${escapeHTML(g.cierre)}</p>
       <a href="#comunidad" class="text-btn">${icon("share-2")} Aportar otra solución</a>
@@ -601,7 +608,7 @@ function showGuide(g) {
     $("#guideWork").hidden=$(".progress").hidden=!!stop;
     $("#nextStep").className=stop?"stop":"";
     $("#nextStep").innerHTML=next?`<strong>${stop?"Detené la prueba":"Siguiente paso"}</strong>${escapeHTML(next)}
-      ${go?`<a class="text-btn" href="#guia/${go}">${guias.find(other=>other.id===go).title} ${icon("arrow-right")}</a>`:""}`:"";
+      ${go?enlaceDerivacion(go):""}`:"";
   };
   answer.onchange();
   if (g.id==="wifi") activarComparacion();
@@ -841,7 +848,9 @@ $(".creator a").insertAdjacentHTML("afterbegin",`<svg viewBox="0 0 24 24" fill="
 if (/Mac/.test(navigator.platform)) $("kbd").textContent="⌘ K";
 if (clientMode) {
   document.body.classList.add("cliente");
-  for (const link of $$("#guideIndex a")) link.search="?cliente";
+  if (publicada) {
+    for (const link of $$('#guideIndex a, .suggested a[href^="/"]')) link.search="?cliente";
+  }
 }
 theme();
 route();

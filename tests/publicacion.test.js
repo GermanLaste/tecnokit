@@ -3,12 +3,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const archivos = require("../publicos.json");
-const {paginas,contenido,claveIndexNow} = require("../preparar-web");
+const {paginas,contenido,claveIndexNow,sitio} = require("../preparar-web");
 const guias = require("../src/guias");
 
 test("El mapa incluye solo la portada y una página canónica por guía y prueba", () => {
   const web=paginas();
-  const sitio="https://tecnokit-pi.vercel.app";
+  assert.equal(sitio,"https://tecnokit-pi.vercel.app");
   const urls=Array.from(web["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g), m=>m[1]);
   assert.deepEqual(urls,[sitio+"/",...contenido.map(g=>sitio+g.ruta)]);
   assert.equal(new Set(urls).size,contenido.length+1);
@@ -24,6 +24,25 @@ test("El mapa incluye solo la portada y una página canónica por guía y prueba
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`),url);
     assert.ok(html.includes(`property="og:url" content="${url}"`),url);
     assert.equal(html.match(/rel="canonical"/g).length,1);
+  }
+});
+
+test("Los enlaces del HTML y los datos estructurados señalan la misma página pública",()=>{
+  const web=paginas();
+  for (const ficha of [null,...contenido]) {
+    const html=web[ficha?ficha.ruta.slice(1):"index.html"];
+    assert.doesNotMatch(html,/href="#(?:guia|probar)\//);
+    const bloques=[...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/g)];
+    assert.equal(bloques.length,1,ficha?.ruta);
+    const datos=JSON.parse(bloques[0][1]);
+    assert.equal(datos.url,sitio+(ficha?.ruta||"/"));
+    assert.equal(datos.inLanguage,"es-AR");
+    assert.equal(datos["@type"],!ficha?"WebSite":ficha.steps?"TechArticle":"WebPage");
+    if (!ficha) continue;
+    assert.equal(datos.isPartOf.url,sitio+"/");
+    assert.equal(datos.name,ficha.tituloWeb||ficha.title);
+    assert.equal(datos.description,ficha.caso||ficha.desc);
+    if (ficha.steps) assert.equal(datos.headline,ficha.title);
   }
 });
 

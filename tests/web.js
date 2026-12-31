@@ -53,8 +53,16 @@ async function probar() {
       page.on("response",r=>{if(r.status()>=400) errores.push([r.status(),r.url()]);});
       page.setDefaultTimeout(4500);
       const el=s=>page.locator(s);
+      const verificarFicha=async (ruta="/")=>{
+        const datos=JSON.parse(await el('script[type="application/ld+json"]').textContent());
+        assert.equal(datos.url,"https://tecnokit-pi.vercel.app"+ruta);
+        assert.equal(datos.url,await el("link[rel=canonical]").getAttribute("href"));
+        assert.equal(datos.description,await el('meta[name="description"]').getAttribute("content"));
+        assert.equal(await el('a[href^="#guia/"], a[href^="#probar/"]').count(),0,page.url());
+      };
       const ancho=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),page.url());
       await page.goto(sitio+"/");
+      await verificarFicha();
       assert.equal(await el("#guideIndex a").count(),guias.length+utilidades.length);
       await el("#guideIndex summary").click();
       await ancho();
@@ -64,18 +72,21 @@ async function probar() {
         assert.equal(await el("h1:visible").innerText(),g.title);
         assert.equal(await el("#reader .paths section").count(),g.choices.length);
         assert.equal(await el("#reader ol li").count(),g.steps.length);
-        assert.equal(await el("link[rel=canonical]").getAttribute("href"),"https://tecnokit-pi.vercel.app"+g.ruta);
+        await verificarFicha(g.ruta);
+        const destinos=g.choices.filter(c=>c[2]).map(c=>ruta(c[2]));
+        assert.deepEqual(await el("#reader .paths a").evaluateAll(as=>as.map(a=>a.getAttribute("href"))),destinos);
         await ancho();
       }
       for (const u of utilidades) {
         assert.equal((await page.goto(sitio+u.ruta)).status(),200);
-        assert.equal(await el("link[rel=canonical]").getAttribute("href"),"https://tecnokit-pi.vercel.app"+u.ruta);
+        await verificarFicha(u.ruta);
         if (javaScriptEnabled) {
           assert.equal(await el("#dialogTitle").innerText(),u.title);
           await el(".uso-prueba summary").click();
           assert.ok((await el(".uso-prueba").innerText()).includes(u.lectura));
           await page.keyboard.press("Escape");
           await page.waitForURL(sitio+"/#pruebas");
+          await verificarFicha();
         } else assert.equal(await el("h1:visible").innerText(),u.tituloWeb);
         await ancho();
       }
@@ -93,6 +104,7 @@ async function probar() {
       await el("#buscar").fill("Windows 11 no detecta el SSD");
       await el("#buscar").press("Enter");
       await page.waitForURL(sitio+ruta("ssd"));
+      await verificarFicha(ruta("ssd"));
       await el("#guideWork input").first().check();
       await page.goBack();
       assert.equal(await el("#buscar").inputValue(),"Windows 11 no detecta el SSD");
@@ -111,12 +123,13 @@ async function probar() {
       assert.equal(new URL(page.url()).pathname,"/");
       await page.goto(sitio+"/?cliente#guia/datos");
       await page.waitForURL(sitio+ruta("datos")+"?cliente");
+      await verificarFicha(ruta("datos"));
       assert.equal(await el("#guideIndex a").first().getAttribute("href"),sitio+ruta("no-arranca")+"?cliente");
       await el("[data-do=share]").click();
       assert.equal(await page.evaluate(()=>window.copia),sitio+ruta("datos"));
       await el("#reviewButton").click();
       await el("#reviewNote").fill("Nota temporal");
-      await el(".checks a[href='#guia/wifi']").click();
+      await el(`.checks a[href="${ruta("wifi")}?cliente"]`).click();
       await page.waitForURL(sitio+ruta("wifi")+"?cliente");
       await el(".reader-bar a").click();
       assert.equal(await el("#reviewNote").inputValue(),"Nota temporal");
@@ -128,6 +141,9 @@ async function probar() {
       await page.screenshot({path:"build/qa-indice.png",fullPage:true});
       await el("#guideIndex a").first().click();
       await page.waitForURL(sitio+ruta("no-arranca"));
+      await el("#reader .paths a").first().click();
+      await page.waitForURL(sitio+ruta("sin-energia"));
+      await verificarFicha(ruta("sin-energia"));
       await el("#primaryNav a[href='#descargas']").click();
       await page.waitForURL(sitio+"/#descargas");
       await el("#results .card").first().waitFor();

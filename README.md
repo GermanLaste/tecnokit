@@ -117,7 +117,9 @@ node tests/pruebas-red.js
 
 ### Publicación
 
-El generador usa los mismos datos de [guías](src/guias.js) y [pruebas](src/taller.js) que la aplicación. Produce una portada, 17 guías, 6 pruebas, [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título. La versión web admite enlaces anteriores con `#guia/` y `#probar/`. El HTML portátil y el ZIP mantienen la navegación por fragmentos.
+El generador usa los mismos datos de [guías](src/guias.js) y [pruebas](src/taller.js) que la aplicación. Produce una portada, 17 guías, 6 pruebas, [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título.
+
+Los enlaces de la web llevan a cada página directamente. El HTML portátil y el ZIP mantienen la navegación por fragmentos. La web también admite los enlaces anteriores con `#guia/` y `#probar/`. Los [datos estructurados](src/seo.js) describen el contenido público de cada URL y se actualizan al navegar. Las búsquedas, las notas y el parámetro `?cliente` quedan fuera de esos datos.
 
 Editá [busqueda.ts](src/busqueda.ts) y ejecutá `npm run compile` para regenerar el JavaScript que se incluye en el repositorio para abrir la página con doble clic. La PWA se habilita en la compilación web con HTTPS o en la vista previa local. La prueba de instalación usa un perfil temporal de Edge.
 
@@ -129,6 +131,8 @@ node tests/web.js
 node tests/pwa.js
 node servidor.js --web
 ```
+
+La prueba `node tests/web.js` compara los enlaces y las direcciones canónicas con los datos estructurados de cada página, con y sin JavaScript. Para comprobar qué páginas de la versión pública aparecen en Google, revisá **Sitemaps** e **Inspección de URLs** en [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Ftecnokit-pi.vercel.app%2F). El total de páginas descubiertas puede superar el de páginas indexadas.
 
 Vercel publica los cambios de `main` en [tecnokit-pi.vercel.app](https://tecnokit-pi.vercel.app/). Si mantenés el repositorio, ejecutá las pruebas antes de subir los cambios.
 

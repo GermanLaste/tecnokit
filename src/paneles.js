@@ -1,6 +1,6 @@
 // Vistas complementarias de la biblioteca. Se montan al entrar a cada sección.
 function enlaceUtilidad(u) {
-  const url=publicada?u.ruta+(clientMode?"?cliente":""):"#probar/"+u.id;
+  const url=direccionFicha("probar",u.id);
   return `<a class="shortcut" href="${url}">${icon(u.icon)}${u.title}</a>`;
 }
 function mostrarUtilidad(u) {
@@ -136,7 +136,7 @@ function probarSonido(title,intro) {
     <button class="btn" data-pan="1">Derecho ${icon("arrow-right")}</button></div>
     <output id="audioResult" aria-live="polite">Listo para probar</output>
     <small>Si suenan ambos lados, comprobá que el audio mono esté desactivado y revisá la salida seleccionada.</small>
-    <a class="text-btn" href="#guia/audio">Guía de audio ${icon("arrow-right")}</a>`);
+    <a class="text-btn" href="${direccionFicha("guia","audio")}">Guía de audio ${icon("arrow-right")}</a>`);
   const botones=$$(".stereo button"), info=$("#audioResult");
   let contexto;
   modal.addEventListener("close",()=>{contexto?.close();},{once:true});
@@ -200,7 +200,7 @@ function truco(t) {
   return `<article class="tip">
     <header><span class="fallback teal">${icon(t.icon)}</span><h3>${escapeHTML(t.title)}</h3></header>
     <p>${escapeHTML(t.desc)}</p><p><b>Cómo interpretarlo</b> · ${escapeHTML(t.lectura)}</p>
-    <div class="row"><a href="#guia/${t.guide}" class="text-btn">Ver guía ${icon("arrow-right")}</a>
+    <div class="row"><a href="${direccionFicha("guia",t.guide)}" class="text-btn">Ver guía ${icon("arrow-right")}</a>
     ${external(r,false,escapeHTML(r.title))}</div>
     <small>${escapeHTML(t.credit||"TecnoKit")}</small></article>`;
 }

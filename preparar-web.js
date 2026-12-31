@@ -4,13 +4,14 @@ const path = require("node:path");
 const {createHash} = require("node:crypto");
 const archivos = require("./publicos.json");
 const guias = require("./src/guias");
+const datosPagina = require("./src/seo");
 const {utilidades} = require("./src/taller");
 const {lista} = require("./src/catalogo");
 const contenido = [...guias,...utilidades];
 const claveIndexNow = "19393864b7374f4bb7996ebd4a16e2c6";
 const sitio = "https://tecnokit-pi.vercel.app";
 const salida = path.join(__dirname, "dist", "web");
-const extras = ["manifest.webmanifest","src/pwa.js","assets/tecnokit-192.png","assets/tecnokit-512.png"];
+const extras = ["manifest.webmanifest","src/pwa.js","src/seo.js","assets/tecnokit-192.png","assets/tecnokit-512.png"];
 const texto = valor => String(valor).replace(/[&<>"]/g, c =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 
@@ -76,11 +77,14 @@ function paginas() {
     const url = sitio+ruta;
     urls.push(url);
     const title = g ? texto(g.tituloWeb||g.title)+" · TecnoKit" : titulo;
-    const desc = g ? texto(g.caso||g.desc) : descripcion;
+    const resumen = g ? g.caso||g.desc : descripcion;
+    const desc = texto(resumen);
+    const datos = JSON.stringify(datosPagina(g,url,resumen)).replaceAll("<","\\u003c");
     const head = `<title>${title}</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/assets/tecnokit-192.png">
   <script defer src="/src/pwa.js"></script>
+  <script defer src="/src/seo.js"></script>
   <link rel="canonical" href="${url}">
   <meta property="og:site_name" content="TecnoKit">
   <meta property="og:locale" content="es_AR">
@@ -91,12 +95,14 @@ function paginas() {
   <meta property="og:image" content="${sitio}/assets/tecnokit.png">
   <meta property="og:image:alt" content="Buscador y herramientas de diagnóstico de TecnoKit">
   <meta name="twitter:card" content="summary_large_image">
-  ${g?"":`<meta name="google-site-verification" content="ZDQLWHOPipmBhoBnSB00SnPb2G-hKb5IE7gBPNLFqLw" />
-  <script type="application/ld+json">${JSON.stringify({
-    "@context":"https://schema.org","@type":"WebSite",name:"TecnoKit",url,inLanguage:"es-AR"
-  })}</script>`}
+  ${g?"":`<meta name="google-site-verification" content="ZDQLWHOPipmBhoBnSB00SnPb2G-hKb5IE7gBPNLFqLw" />`}
+  <script type="application/ld+json">${datos}</script>
   <noscript><style>#primaryNav,.bar-actions,.skip,.footer-links,.hero,.toolbar,#facets{display:none!important}</style></noscript>`;
     let html = base.replace("<title>"+titulo+"</title>",()=>head)
+      .replace(/href="#(guia|probar)\/([\w-]+)"/g,(_,tipo,id)=>{
+        const fichas=tipo==="guia"?guias:utilidades;
+        return `href="${fichas.find(f=>f.id===id).ruta}"`;
+      })
       .replace('<div class="side-settings">','<div class="side-settings"><button id="pwaOpen" class="text-btn" hidden>Instalar TecnoKit</button>')
       .replace('<main id="app">','<main id="app"><p id="pwaStatus" hidden role="status">Sin conexión · Las descargas externas, las pruebas de red y el foro necesitan Internet.</p>')
       .replace('name="description" content="'+descripcion+'"',()=>`name="description" content="${desc}"`)
