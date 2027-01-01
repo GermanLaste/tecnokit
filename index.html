@@ -11,6 +11,10 @@
   <title>TecnoKit · Herramientas y guías para técnicos de PC</title>
   <link rel="icon" href="assets/tecnokit.svg">
   <link rel="stylesheet" href="src/estilos.css">
+  <script defer src="src/idioma.js"></script>
+  <script defer src="src/catalogo-en.js"></script>
+  <script defer src="src/guias-en.js"></script>
+  <script defer src="src/taller-en.js"></script>
   <script defer src="src/iconos.js"></script>
   <script defer src="src/descargas.js"></script>
   <script defer src="src/scripts.js"></script>
@@ -35,6 +39,7 @@
     </div>
     <div class="bar-actions">
       <button id="reviewButton" data-do="toggleReview" aria-controls="review" aria-expanded="false"><i data-icon="clipboard-list"></i>Revisar equipo</button>
+      <a id="language" href="?lang=en" lang="en" hreflang="en" aria-label="Switch to English" title="English">EN</a>
       <button class="icon-btn" data-do="theme" aria-label="Cambiar tema"></button>
       <button data-do="menu" class="icon-btn" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
     </div>
@@ -75,8 +80,8 @@
         <div class="suggested" aria-label="Búsquedas sugeridas">
           <a href="#sistemas/windows">Windows</a>
           <a href="#sistemas/linux">Linux</a>
-          <a href="#probar/teclado">Teclado</a>
-          <a href="#guia/wifi">Wi-Fi</a>
+          <a data-test href="#probar/teclado">Teclado</a>
+          <a data-guide href="#guia/wifi">Wi-Fi</a>
         </div>
       </section>
       <div id="shortcuts"></div>

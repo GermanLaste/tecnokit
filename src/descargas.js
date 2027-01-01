@@ -169,7 +169,7 @@ const descargas = (() => {
     return (r.variants||[]).filter(v=>!os||v.os===os);
   }
   function preferida(opciones,consulta) {
-    const palabras=consulta.toLowerCase().match(/\b(?:arm64|x64|x86|intel|zip|exe|deb|dmg|msi|portátil|xfce|mate|cinnamon|españa|méxico)\b/g);
+    const palabras=consulta.toLowerCase().match(/\b(?:arm64|x64|x86|intel|zip|exe|deb|dmg|msi|portátil|portable|xfce|mate|cinnamon|españa|méxico|spain|mexico)\b/g);
     if (palabras) {
       const coincide=opciones.find(v=>palabras.every(p=>v.label.toLowerCase().includes(p)));
       if (coincide) return coincide;

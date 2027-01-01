@@ -1,6 +1,6 @@
 # Compatible con Windows PowerShell 5.1. Las consultas usan datos simulados.
 $ErrorActionPreference = 'Stop'
-$data = node -e "process.stdout.write(Buffer.from(JSON.stringify(require('./src/scripts'))).toString('base64'))"
+$data = node -e "process.stdout.write(Buffer.from(JSON.stringify([...require('./src/scripts'),...require('./src/catalogo-en')(require('./src/catalogo')).lista.filter(r=>r.script)])).toString('base64'))"
 $scripts = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($data)) | ConvertFrom-Json
 foreach ($item in $scripts) {
     $parseErrors = $null
@@ -42,13 +42,14 @@ function Test-TecnoKitReports {
         'ps-reinicios' = 'Kernel-Power'
     }
     foreach ($id in $esperados.Keys) {
-        $item = $scripts | Where-Object { $_.id -eq $id }
-        $resultado = & ([scriptblock]::Create($item.script)) | Out-String -Width 180
-        if ($resultado -match 'Ignorar') { throw "Error de filtrado en $id" }
-        foreach ($valor in $esperados[$id]) {
-            if (!$resultado.Contains($valor)) { throw "Falta $valor en $id" }
+        foreach ($item in ($scripts | Where-Object { $_.id -eq $id })) {
+            $resultado = & ([scriptblock]::Create($item.script)) | Out-String -Width 180
+            if ($resultado -match 'Ignorar') { throw "Error de filtrado en $id" }
+            foreach ($valor in $esperados[$id]) {
+                if (!$resultado.Contains($valor)) { throw "Falta $valor en $id" }
+            }
+            Write-Output "OK $id $($item.title)"
         }
-        Write-Output "OK $id"
     }
 }
 Test-TecnoKitReports

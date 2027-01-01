@@ -1,8 +1,12 @@
 # TecnoKit
 
-**Herramientas en español para diagnosticar, reparar y entregar una PC.** Creado por [German Laste](https://github.com/GermanLaste).
+**Herramientas en español e inglés para diagnosticar, reparar y entregar una PC.** Creado por [German Laste](https://github.com/GermanLaste).
 
 [**Abrir TecnoKit**](https://tecnokit-pi.vercel.app/) · [Atajos de taller](https://tecnokit-pi.vercel.app/#recursos/taller) · [Scripts](https://tecnokit-pi.vercel.app/#recursos/scripts) · [Descargas](https://tecnokit-pi.vercel.app/#descargas) · [Modo cliente](https://tecnokit-pi.vercel.app/?cliente)
+
+[**Open TecnoKit in English**](https://tecnokit-pi.vercel.app/en.html) · TecnoKit opens in English when your browser’s primary language is English. Choose **EN** in the top bar to switch manually. Search for `USB keeps disconnecting` or `Windows won’t boot` to get started. For an offline copy that opens in English, run `node portatil.js` and open `dist/TecnoKit-EN.html`. Some third-party downloads are in Spanish. Check the file label before downloading.
+
+La barra superior permite cambiar entre **EN** y **ES** sin perder los pasos marcados ni las notas de la revisión. La elección se recuerda en el navegador, salvo en modo cliente. En la web compilada, `/en.html` abre directamente en inglés. Los enlaces anteriores en español siguen funcionando.
 
 Windows hace el sonido de desconexión cada cinco minutos. El cliente no sabe qué falla. Escribí `usb se desconecta` en TecnoKit y abrí **USBLogView**. La ficha explica cómo identificar el dispositivo, repetir la prueba sin el hub y distinguir un problema del cable de uno del puerto.
 
@@ -65,7 +69,7 @@ Probá el [teclado](https://tecnokit-pi.vercel.app/test-teclado.html), el [mouse
 
 [Descargas](https://tecnokit-pi.vercel.app/#descargas) reúne **91 fichas y 195 opciones de archivo**. Elegí sistema y arquitectura desde la tarjeta o usá la vista de lista del catálogo. Para preparar un USB, entrá en [Windows](https://tecnokit-pi.vercel.app/#sistemas/windows), [Linux](https://tecnokit-pi.vercel.app/#sistemas/linux), [macOS](https://tecnokit-pi.vercel.app/#sistemas/macos) o [Testeo y rescate](https://tecnokit-pi.vercel.app/#sistemas/testeo).
 
-- **Antes de salir al taller**, generá `dist/TecnoKit.html` con `node portatil.js`. Ese único archivo lleva el buscador, las fichas, los scripts, las guías y seis utilidades locales. Las descargas externas, las pruebas de Internet y el foro necesitan conexión.
+- **Antes de salir al taller**, generá `dist/TecnoKit.html` o su versión en inglés `dist/TecnoKit-EN.html` con `node portatil.js`. Cada archivo lleva el buscador, las fichas, los scripts, las guías y seis utilidades locales. Las descargas externas, las pruebas de Internet y el foro necesitan conexión.
 - **Antes de instalar**, comprobá la fuente, la firma y la licencia. Las ISO de Enterprise LTSC alojadas en [Internet Archive](https://tecnokit-pi.vercel.app/#sistemas/archivo) son copias comunitarias. La evaluación de Microsoft tiene su propia ficha. Consultá [fuentes y límites de la verificación](docs/FUENTES.md).
 
 ## Aportar a TecnoKit
@@ -89,10 +93,10 @@ Abrí [127.0.0.1:4173](http://127.0.0.1:4173/) y cerrá el servidor con Ctrl + C
 | Comando | Resultado |
 | --- | --- |
 | `node --test` | Comprueba catálogo, variantes de descarga, filtros, búsqueda, decisiones, cálculos, propuestas y archivos de publicación. |
-| `powershell.exe -NoProfile -File ./tests/scripts.ps1` | Valida la sintaxis de los seis scripts en Windows PowerShell 5.1 y prueba las cuatro consultas con datos simulados. |
+| `powershell.exe -NoProfile -File ./tests/scripts.ps1` | Valida la sintaxis de los seis scripts en ambos idiomas en Windows PowerShell 5.1 y prueba las cuatro consultas con datos simulados. |
 | `./tests/scripts.ps1` | Repite el control en la sesión de PowerShell actual. No genera informes reales ni exporta controladores. |
-| `node portatil.js` | Genera `dist/TecnoKit.html` para llevar en un USB. |
-| `./empaquetar.ps1` | Regenera el HTML y crea `dist/TecnoKit-web.zip` con los archivos de [publicos.json](publicos.json) verificados. Requiere PowerShell 7. |
+| `node portatil.js` | Genera `dist/TecnoKit.html` con selección automática y `dist/TecnoKit-EN.html` con inicio en inglés para llevar en un USB. |
+| `./empaquetar.ps1` | Regenera ambos HTML y crea `dist/TecnoKit-web.zip` con los archivos de [publicos.json](publicos.json) verificados. Requiere PowerShell 7. |
 | `npm ci` | Instala TypeScript desde la versión fijada en el archivo de bloqueo. |
 | `npm run check` | Comprueba el buscador, la instalación y el service worker en modo estricto. |
 | `npm run build` | Compila TypeScript, ejecuta las pruebas y prepara [Vercel](vercel.json) en `dist/web/`. |
@@ -117,7 +121,7 @@ node tests/pruebas-red.js
 
 ### Publicación
 
-El generador usa los mismos datos de [guías](src/guias.js) y [pruebas](src/taller.js) que la aplicación. Produce una portada, 17 guías, 6 pruebas, [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título.
+El generador usa los mismos datos de [guías](src/guias.js) y [pruebas](src/taller.js) que la aplicación. Produce 48 páginas con una portada, 17 guías y 6 pruebas por idioma. Genera también [robots.txt](https://tecnokit-pi.vercel.app/robots.txt) y un [mapa del sitio](https://tecnokit-pi.vercel.app/sitemap.xml). Conservá las rutas publicadas aunque cambie el título.
 
 Los enlaces de la web llevan a cada página directamente. El HTML portátil y el ZIP mantienen la navegación por fragmentos. La web también admite los enlaces anteriores con `#guia/` y `#probar/`. Los [datos estructurados](src/seo.js) describen el contenido público de cada URL y se actualizan al navegar. Las búsquedas, las notas y el parámetro `?cliente` quedan fuera de esos datos.
 
@@ -129,8 +133,12 @@ Para probar la publicación en Edge, instalá la dependencia opcional indicada a
 npm run build
 node tests/web.js
 node tests/pwa.js
+node portatil.js
+node tests/idioma.js
 node servidor.js --web
 ```
+
+La prueba `node tests/idioma.js` comprueba el idioma del navegador, los enlaces en inglés con y sin JavaScript, el selector, la revisión, los dos HTML portátiles y el uso sin conexión. Los textos en inglés del [catálogo](src/catalogo-en.js), las [guías](src/guias-en.js) y las [pruebas](src/taller-en.js) comparten los identificadores del contenido en español. Si agregás pasos o decisiones, mantené el mismo orden en los dos idiomas.
 
 La prueba `node tests/web.js` compara los enlaces y las direcciones canónicas con los datos estructurados de cada página, con y sin JavaScript. Para comprobar qué páginas de la versión pública aparecen en Google, revisá **Sitemaps** e **Inspección de URLs** en [Search Console](https://search.google.com/search-console?resource_id=https%3A%2F%2Ftecnokit-pi.vercel.app%2F). El total de páginas descubiertas puede superar el de páginas indexadas.
 

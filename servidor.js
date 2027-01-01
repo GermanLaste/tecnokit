@@ -8,7 +8,7 @@ const types = {html:"text/html; charset=utf-8",js:"text/javascript; charset=utf-
 const web=process.argv.includes("--web");
 const raiz=web?path.join(__dirname,"dist","web"):__dirname;
 const paginas=new Set(web?["/sitemap.xml","/robots.txt","/manifest.webmanifest","/sw.js",
-  "/"+require("./preparar-web").claveIndexNow+".txt",...require("./preparar-web").contenido.map(g=>g.ruta)]:[]);
+  "/"+require("./preparar-web").claveIndexNow+".txt","/manifest-en.webmanifest",...require("./preparar-web").rutasWeb]:[]);
 const server = http.createServer((request, response) => {
   const route = request.url.split("?")[0];
   const file = route === "/" ? "/index.html" : route;

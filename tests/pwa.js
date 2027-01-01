@@ -8,7 +8,7 @@ require("../servidor");
 const base="http://127.0.0.1:4184/";
 async function probar() {
   // Edge no ofrece instalación en incógnito. El perfil temporal no usa datos del usuario.
-  const contexto=await chromium.launchPersistentContext("",{channel:"msedge",headless:true,viewport:{width:360,height:800}});
+  const contexto=await chromium.launchPersistentContext("",{channel:"msedge",headless:true,locale:"es-AR",viewport:{width:360,height:800}});
   try {
     const invitado=await contexto.newPage();
     await invitado.goto(base+"?cliente");

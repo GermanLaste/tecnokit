@@ -517,6 +517,8 @@ dialog.keyboard-test{width:min(640px,95vw)}
 #primaryNav a{min-height:44px;font-weight:540;color:var(--muted);letter-spacing:-.22px}
 #primaryNav a:is(:hover,[aria-current]){color:var(--accent)}
 .bar-actions{justify-content:end;gap:9px}
+#language{font-size:12px;font-weight:650;letter-spacing:.035em;border:1px solid var(--line);border-radius:9px;min-width:35px;height:32px;justify-content:center;color:var(--muted)}
+#language:hover{background:var(--soft);border-color:var(--accent);color:var(--accent)}
 #reviewButton{color:var(--accent);gap:7px;font-size:13px;font-weight:590;min-height:38px;border-radius:20px;padding:0 13px;background:var(--soft);white-space:nowrap}
 #reviewButton .icon{width:16px}
 #reviewButton:hover,#reviewButton[aria-expanded=true]{background:#305bf4;color:white}
@@ -652,11 +654,14 @@ dialog.keyboard-test{width:min(640px,95vw)}
   .list .card-foot{grid-column:1/-1}
   .card .card-foot .go{padding-inline:7px;font-size:12px}
 }
-@media(max-width:410px){
+@media(max-width:470px){
   .bar-actions{gap:3px}
   #reviewButton .equipo{display:none}
 }
-@media(max-width:370px){
+@media(max-width:385px){
+  #topbar{padding-inline:10px}
+  #topbar .icon-btn{width:30px}
+  #language{min-width:30px}
   #topbar .brand{font-size:19px}
   #reviewButton .icon{display:none}
   #reviewButton{font-size:11px;padding:0 7px}

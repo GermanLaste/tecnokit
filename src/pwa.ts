@@ -1,4 +1,5 @@
 // La aplicación aporta el menú y el cuadro de diálogo accesible.
+declare function trad(es: string, en: string): string;
 declare function menu(open: boolean): void;
 declare function show(title: string, html: string): void;
 
@@ -22,12 +23,12 @@ type EstadoCopia = "pendiente" | "lista" | "error" | "actualizacion";
   if (new URLSearchParams(location.search).has("cliente")) return;
 
   const independiente = matchMedia("(display-mode: standalone)");
-  const textos: Record<EstadoCopia,string> = {
-    pendiente:"Preparando las guías y herramientas para usarlas sin conexión…",
-    lista:"Listo para usar sin conexión. Podés cerrar y volver a abrir TecnoKit.",
-    error:"No se pudo preparar la copia sin conexión. Comprobá Internet y el espacio disponible y volvé a abrir la página.",
-    actualizacion:"Hay una actualización lista. Copiá tus notas y cerrá todas las ventanas de TecnoKit para aplicarla."
-  };
+  const textos = (): Record<EstadoCopia,string> => ({
+    pendiente:trad("Preparando las guías y herramientas para usarlas sin conexión…","Preparing guides and tools for offline use…"),
+    lista:trad("Listo para usar sin conexión. Podés cerrar y volver a abrir TecnoKit.","Ready to use offline. You can close and reopen TecnoKit."),
+    error:trad("No se pudo preparar la copia sin conexión. Comprobá Internet y el espacio disponible y volvé a abrir la página.","Could not prepare the offline copy. Check your connection and available storage, then reopen the page."),
+    actualizacion:trad("Hay una actualización lista. Copiá tus notas y cerrá todas las ventanas de TecnoKit para aplicarla.","An update is ready. Copy your notes and close all TecnoKit windows to apply it.")
+  });
   let estado: EstadoCopia = "pendiente";
   let solicitud: SolicitudInstalacion | undefined;
   let instalada = independiente.matches;
@@ -35,14 +36,15 @@ type EstadoCopia = "pendiente" | "lista" | "error" | "actualizacion";
   function actualizar() {
     if (!boton) return;
     boton.hidden = false;
-    boton.textContent = instalada ? "Uso sin conexión" : "Instalar TecnoKit";
+    boton.textContent = instalada ? trad("Uso sin conexión","Offline access") : trad("Instalar TecnoKit","Install TecnoKit");
     const estadoVisible = document.querySelector("#pwaCopy");
-    if (estadoVisible) estadoVisible.textContent = textos[estado];
+    if (estadoVisible) estadoVisible.textContent = textos()[estado];
     const instalar = document.querySelector<HTMLButtonElement>("#pwaInstall");
     const ayuda = document.querySelector<HTMLElement>("#pwaHelp");
     if (instalar) instalar.hidden = !solicitud || instalada;
     if (ayuda) ayuda.hidden = !!solicitud || instalada;
   }
+  window.addEventListener("tecnokit-idioma",actualizar);
   function cambiar(valor: EstadoCopia) {
     estado = valor;
     actualizar();
@@ -50,13 +52,13 @@ type EstadoCopia = "pendiente" | "lista" | "error" | "actualizacion";
 
   boton.onclick = () => {
     menu(false);
-    show(instalada ? "TecnoKit sin conexión" : "Instalar TecnoKit",`
+    show(instalada ? trad("TecnoKit sin conexión","TecnoKit offline") : trad("Instalar TecnoKit","Install TecnoKit"),`
       <p id="pwaCopy" role="status"></p>
-      <button class="btn primary" id="pwaInstall" hidden>Instalar en este equipo</button>
-      <p id="pwaHelp" hidden>En Chrome o Edge, buscá la opción de instalar en el menú del navegador. En iPhone o iPad, usá Compartir y elegí Agregar a inicio.</p>
-      <h3>Qué funciona sin Internet</h3>
-      <p>El buscador, las guías, las fichas, los scripts y las pruebas locales. Las descargas externas, las mediciones de red y el foro necesitan conexión.</p>
-      <small>La copia incluye solo archivos públicos. Las notas de revisión se borran al recargar o cerrar.</small>`);
+      <button class="btn primary" id="pwaInstall" hidden>${trad("Instalar en este equipo","Install on this device")}</button>
+      <p id="pwaHelp" hidden>${trad("En Chrome o Edge, buscá la opción de instalar en el menú del navegador. En iPhone o iPad, usá Compartir y elegí Agregar a inicio.","In Chrome or Edge, look for Install in the browser menu. On iPhone or iPad, tap Share and choose Add to Home Screen.")}</p>
+      <h3>${trad("Qué funciona sin Internet","What works offline")}</h3>
+      <p>${trad("El buscador, las guías, las fichas, los scripts y las pruebas locales. Las descargas externas, las mediciones de red y el foro necesitan conexión.","Search, guides, resource cards, scripts and local tests. External downloads, network measurements and the forum require internet access.")}</p>
+      <small>${trad("La copia incluye solo archivos públicos. Las notas de revisión se borran al recargar o cerrar.","Only public files are cached. Checkup notes are cleared when you reload or close the tab.")}</small>`);
     const instalar = document.querySelector<HTMLButtonElement>("#pwaInstall")!;
     instalar.onclick = async () => {
       if (!solicitud) return;

@@ -171,7 +171,7 @@ const rutasGuias = {
   impresora:"impresora-no-imprime", pantalla:"pc-enciende-sin-imagen", bateria:"bateria-notebook-dura-poco",
   audio:"sin-sonido-windows", mac:"mac-no-inicia"
 };
-const guias = [
+const guiasES = [
   ["no-arranca", "Windows no arranca", "power", "pc computadora inicio no inicia bucle reparación automática winre 10 11", [
     ["Comprobá si llega al logo", "Anotá el mensaje exacto y el último cambio. Con el equipo apagado retirale los medios externos de arranque. Si arranca, revisá el orden de inicio sin modificar el disco.", "screen"],
     ["Protegé los datos", "Confirmá que hay respaldo y que el titular tiene la clave si usa BitLocker. Si el disco hace ruidos o desaparece, frená las pruebas.", "bitlocker","ddrescue"],
@@ -271,4 +271,4 @@ const guias = [
   const [caso,explicacion,criterio,cierre]=lecturas[id];
   return {id,title,icon,tags,steps,question,choices,caso,explicacion,criterio,cierre,ruta:"/"+rutasGuias[id]+".html"};
 });
-if (typeof module !== "undefined") module.exports = guias;
+if (typeof module !== "undefined") module.exports = guiasES;

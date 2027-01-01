@@ -47,7 +47,7 @@ async function probar() {
     const errores=[];
     const ruta=id=>guias.find(g=>g.id===id).ruta;
     for (const javaScriptEnabled of [false,true]) {
-      const page=await browser.newPage({javaScriptEnabled,viewport:{width:320,height:710}});
+      const page=await browser.newPage({javaScriptEnabled,locale:"es-AR",viewport:{width:320,height:710}});
       page.on("pageerror",e=>errores.push(e.message));
       page.on("console",e=>{if(e.type()==="error") errores.push(e.text().slice(0,180));});
       page.on("response",r=>{if(r.status()>=400) errores.push([r.status(),r.url()]);});

@@ -1,5 +1,9 @@
 [
   "index.html",
+  "src/idioma.js",
+  "src/catalogo-en.js",
+  "src/guias-en.js",
+  "src/taller-en.js",
   "src/app.js",
   "src/busqueda.js",
   "src/taller.js",

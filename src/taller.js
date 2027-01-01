@@ -1,5 +1,5 @@
 // Las herramientas trabajan con los valores ingresados, sin leer archivos del equipo.
-const taller = (() => {
+const tallerES = (() => {
   // Cada prueba tiene una dirección estable y una explicación que se puede leer sin JavaScript.
   const pruebas = {
     teclado:["test-teclado","Test de teclado online para PC y notebook",
@@ -37,33 +37,34 @@ const taller = (() => {
     const value=String(input).trim().replace(",",".");
     return /^\d+(\.\d+)?$/.test(value) && Number.isFinite(+value) && +value>0 ? +value : null;
   }
-  function calcular(id,a,b,unit) {
+  function calcular(id,a,b,unit,en=false) {
     const x=numero(a), y=numero(b);
-    if (!x || !y) return "Usá valores positivos y sin separadores de miles.";
+    if (!x || !y) return en?"Enter positive values without thousands separators.":"Usá valores positivos y sin separadores de miles.";
     if (id==="bateria") {
       const ratio=100*y/x;
-      if (ratio>100) return "Supera el diseño. Revisá las unidades y el informe antes de sacar conclusiones.";
-      return ratio.toLocaleString("es-AR",{maximumFractionDigits:1})+" % de capacidad respecto del diseño.";
+      if (ratio>100) return en?"Above design capacity. Check the units and report before drawing conclusions.":"Supera el diseño. Revisá las unidades y el informe antes de sacar conclusiones.";
+      return ratio.toLocaleString(en?"en-US":"es-AR",{maximumFractionDigits:1})+(en?"% of design capacity.":" % de capacidad respecto del diseño.");
     }
     const seconds=Math.ceil(x*1000*(unit==="Mbps"?8:1)/y);
-    if (!Number.isSafeInteger(seconds) || seconds<=0) return "Revisá el tamaño y la velocidad.";
-    return "Tiempo estimado · "+Math.floor(seconds/3600)+" h "+Math.floor(seconds/60)%60+" min "+seconds%60+" s";
+    if (!Number.isSafeInteger(seconds) || seconds<=0) return en?"Check the size and speed.":"Revisá el tamaño y la velocidad.";
+    return (en?"Estimated time · ":"Tiempo estimado · ")+Math.floor(seconds/3600)+" h "+Math.floor(seconds/60)%60+" min "+seconds%60+" s";
   }
 
   const metricas = [["Ping","ms"],["Jitter","ms"],["Pérdida","%"]];
-  function compararRed(valores) {
+  function compararRed(valores,en=false) {
     const lineas=[];
-    const formato=n=>n.toLocaleString("es-AR",{maximumFractionDigits:3});
-    for (const [i,[nombre,unidad]] of metricas.entries()) {
+    const formato=n=>n.toLocaleString(en?"en-US":"es-AR",{maximumFractionDigits:3});
+    for (const [i,[etiqueta,unidad]] of metricas.entries()) {
+      const nombre=en && unidad==="%"?"Loss":etiqueta;
       const par=[valores["cable"+i],valores["wifi"+i]].map(s=>String(s??"").trim().replace(",","."));
       if (par.every(s=>!s)) continue;
       if (par.some(s=>!/^\d{1,6}(\.\d{1,3})?$/.test(s) || (unidad==="%" && +s>100))) {
-        return {error:"Completá ambos valores de "+nombre.toLowerCase()+" con hasta tres decimales. La pérdida va de 0 a 100 %."};
+        return {error:en?"Enter both "+nombre.toLowerCase()+" values with up to three decimal places. Loss must be between 0 and 100%.":"Completá ambos valores de "+nombre.toLowerCase()+" con hasta tres decimales. La pérdida va de 0 a 100 %."};
       }
       const [cable,wifi]=par.map(Number);
       const delta=Math.round((wifi-cable)*1000)/1000;
-      const diferencia=!delta?"sin diferencia":(delta>0?"+":"−")+formato(Math.abs(delta))+(unidad==="%"?" puntos porcentuales":" ms")+" en Wi-Fi";
-      lineas.push(`${nombre} · Cable ${formato(cable)} ${unidad} · Wi-Fi ${formato(wifi)} ${unidad} · ${diferencia}`);
+      const diferencia=!delta?(en?"no difference":"sin diferencia"):(delta>0?"+":"−")+formato(Math.abs(delta))+(unidad==="%"?(en?" percentage points":" puntos porcentuales"):" ms")+(en?" on Wi-Fi":" en Wi-Fi");
+      lineas.push(`${nombre} · ${en?"Ethernet":"Cable"} ${formato(cable)} ${unidad} · Wi-Fi ${formato(wifi)} ${unidad} · ${diferencia}`);
     }
     return {texto:lineas.join("\n")};
   }
@@ -83,4 +84,4 @@ const taller = (() => {
   ].map(([id,title,icon,tags,desc,lectura,source,guide,credit])=>({id,title,icon,tags,desc,lectura,source,guide,credit}));
   return {utilidades,trucos,calcular,metricas,compararRed};
 })();
-if (typeof module!=="undefined") module.exports=taller;
+if (typeof module!=="undefined") module.exports = tallerES;

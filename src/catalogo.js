@@ -1,6 +1,6 @@
 // Ficha: identificador, título, descripción, fuente, plataformas, búsqueda, descarga y aviso opcionales.
 // Las descargas tienen un enlace de respaldo a la página del editor.
-const catalogo = (() => {
+const catalogoES = (() => {
   const archivos=typeof module==="undefined"?descargas:require("./descargas");
   const categorias = {
     sistemas: ["Sistemas operativos", "monitor", "blue"],
@@ -445,4 +445,4 @@ const catalogo = (() => {
   const grupos=tareas.concat(otras);
   return { categorias, lista:recursos, grupos, familias, coleccion };
 })();
-if (typeof module !== "undefined") module.exports = catalogo;
+if (typeof module !== "undefined") module.exports = catalogoES;

@@ -11,7 +11,7 @@ require("../servidor");
 async function run() {
   const browser=await chromium.launch({channel:"msedge",headless:true});
   try {
-    const page=await browser.newPage({viewport:{width:1366,height:768}});
+    const page=await browser.newPage({locale:"es-AR",viewport:{width:1366,height:768}});
     page.setDefaultTimeout(4000);
     const errors=[];
     page.on("pageerror",e=>errors.push(e.message));

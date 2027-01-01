@@ -3,15 +3,15 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const archivos = require("../publicos.json");
-const {paginas,contenido,claveIndexNow,sitio} = require("../preparar-web");
+const {paginas,contenido,contenidoEn,claveIndexNow,sitio} = require("../preparar-web");
 const guias = require("../src/guias");
 
-test("El mapa incluye solo la portada y una página canónica por guía y prueba", () => {
+test("El mapa incluye las dos portadas y las páginas canónicas de cada idioma", () => {
   const web=paginas();
   assert.equal(sitio,"https://tecnokit-pi.vercel.app");
   const urls=Array.from(web["sitemap.xml"].matchAll(/<loc>([^<]+)<\/loc>/g), m=>m[1]);
-  assert.deepEqual(urls,[sitio+"/",...contenido.map(g=>sitio+g.ruta)]);
-  assert.equal(new Set(urls).size,contenido.length+1);
+  assert.deepEqual(urls,[sitio+"/",...contenido.map(g=>sitio+g.ruta),sitio+"/en.html",...contenidoEn.map(g=>sitio+g.ruta)]);
+  assert.equal(new Set(urls).size,2*(contenido.length+1));
   assert.equal(web[claveIndexNow+".txt"],claveIndexNow);
   assert.ok(web["robots.txt"].includes("Sitemap: "+sitio+"/sitemap.xml"));
   const identidad=JSON.parse(web["index.html"].match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
